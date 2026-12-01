@@ -13,12 +13,15 @@
     // GHL "Coaching Applications" workflow: saves the contact, Application Answers and tags.
     GHL_APPLY_WEBHOOK_URL: "https://services.leadconnectorhq.com/hooks/lEqWwjtkibEh35SiVbMP/webhook-trigger/633d54ae-a15e-4aad-8d4c-8012b2ca2626",
     // GHL "Group Manifesting - sign-ups" workflow. SEAT_TAGS sends the contact down its "book the seat" branch.
-    // Switch the dated tag when the workflow books the next session (Jan 7) instead of Dec 8.
+    // One-click booking only runs until SEAT_BOOKING_ENDS. After that the button opens /live/, so nobody is booked
+    // into a past session. At the Jan 7 switchover: update SEAT_TAGS and SEAT_BOOKING_ENDS together with site.js.
     GHL_SEAT_WEBHOOK_URL: "https://services.leadconnectorhq.com/hooks/lEqWwjtkibEh35SiVbMP/webhook-trigger/dc7d083d-9973-4ae2-9729-8179e7d9ff19",
     SEAT_TAGS: "manifesting-live,live-register-dec8",
+    SEAT_BOOKING_ENDS: "2026-12-08T21:00:00+04:00",
+    LIVE_URL: "/live/",
     PRIVATE_BOOKING_URL: "https://api.leadconnectorhq.com/widget/booking/T5FW8VnbAbvoi3C1zAuA",
-    // Founders Group call calendar (30 min). Not created yet: while empty, the group screen says Rola will email a time.
-    GROUP_BOOKING_URL: "",
+    // Founders Group call calendar (30 min). While empty, the group screen says Rola will email a time.
+    GROUP_BOOKING_URL: "https://api.leadconnectorhq.com/widget/booking/OCjutB7cg1DJrEL0WPix",
     GROUND_CLEAR_URL: "/products/ground-and-clear/"
   };
 
@@ -185,7 +188,6 @@
     // "apply-group" is NOT used: it would fire the old "Application reply - group" waitlist email.
     var tags = ["applied", route === "group" ? "apply-group-call" : "apply-" + route];
     if (route === "private") tags.push("apply-qualified");   // keeps the existing "Application reply - qualified" email
-    if (route === "own-pace") tags.push("apply-not-yet");    // keeps the existing "Application reply - not yet" email
     if (utm.utm_source) tags.push("src-" + utm.utm_source.toLowerCase().replace(/[^a-z0-9-]/g, ""));
     var text = summary(route);
     var jobs = [
@@ -229,7 +231,7 @@
         '<h2 class="q-title">Thank you, ' + name + '.</h2>' +
         '<p class="q-help">Here\'s a beautiful place to begin, at your own pace.</p>' +
         '<div class="card"><p class="eyebrow">Begin today</p><h3>Ground &amp; Clear</h3><p>A 15-minute guided practice to ground your energy and clear what you\'ve been carrying.</p><a class="btn" href="' + CONFIG.GROUND_CLEAR_URL + '?utm_source=apply">See Ground &amp; Clear</a></div>' +
-        '<div class="card"><p class="eyebrow">Your invitation</p><h3>Group Manifesting Live</h3><p>Join Rola live, with your group, as she holds the vision with you.</p><button class="btn ghost" id="seat" type="button">Save my seat</button><p id="seat-done" class="small" hidden>Your seat is saved for the next session. Your confirmation and Zoom link come by email.</p></div>' +
+        '<div class="card"><p class="eyebrow">Your invitation</p><h3>Group Manifesting Live</h3><p>Join Rola live, with your group, as she holds the vision with you.</p>' + (seatOpen() ? '<button class="btn ghost" id="seat" type="button">Save my seat</button>' : '<a class="btn ghost" href="' + CONFIG.LIVE_URL + '?utm_source=apply">Save my seat</a>') + '<p id="seat-done" class="small" hidden>Your seat is saved for the next session. Your confirmation and Zoom link come by email.</p></div>' +
         '<p class="small">You\'ll hear from Rola by email over the next few days. If your situation is different from what you shared, simply reply to that email. Rola reads every one.</p>';
     }
     root.innerHTML = '<div class="q-inner">' + html + '</div>';
@@ -243,6 +245,8 @@
     };
     window.scrollTo(0, 0);
   }
+
+  function seatOpen() { return Date.now() < Date.parse(CONFIG.SEAT_BOOKING_ENDS); }
 
   track("apply_view");
   intro();
