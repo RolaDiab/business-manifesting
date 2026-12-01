@@ -114,7 +114,7 @@
         '<p class="small">Used only to reply to you. See our <a href="/privacy/" target="_blank" rel="noopener">Privacy Policy</a>.</p>';
     } else if (q.type === "goals") {
       body = [0, 1, 2].map(function (i) {
-        return '<label class="fld">' + (i + 1) + '<input id="g' + i + '" maxlength="300" value="' + esc(v.goals[i]) + '"' + (i ? '' : ' placeholder="For example: a team that leads without me"') + '></label>';
+        return '<label class="fld">' + (i + 1) + '<input id="g' + i + '" maxlength="300" value="' + esc(v.goals[i]) + '"' + (i ? '' : ' placeholder="e.g. A team that leads without me"') + '></label>';
       }).join("") +
         '<div class="nav-row"><button class="back" id="back" type="button">Back</button><button class="go" id="next" type="button">Continue</button></div>';
     } else {
