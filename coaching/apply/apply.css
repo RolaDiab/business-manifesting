@@ -35,8 +35,8 @@
 .card .eyebrow { color:#F2C75C; margin:0 0 6px; }
 .card h3 { margin:0 0 8px; font-size:21px; color:#fff; font-weight:600; letter-spacing:-0.02em; }
 .card p { margin:0 0 16px; color:rgba(255,255,255,.85); font-size:16px; }
-.card .btn { background:#F2C75C; color:#0F2544; font-weight:600; height:46px; font-size:16px; }
-.card .btn.ghost { background:transparent; color:#F2C75C; border:1px solid #F2C75C; }
+.card .btn { background:#F2C75C; color:#0F2544; font-weight:600; height:46px; font-size:16px; display:flex; align-items:center; justify-content:center; width:fit-content; margin:0 auto; border:0; }
+.card .btn.ghost { background:#F2C75C; color:#0F2544; border:0; }
   
 .q-wrap { min-height: calc(100vh - 140px); }
 .cal iframe { width:100%; height:760px; border:0; border-radius:12px; }
