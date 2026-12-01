@@ -2,7 +2,7 @@
   "use strict";
   // Application for working with Rola (rebuilt 2026-12-01, approved flow in the ReLearn podcast session).
   // Five screens. Routes:
-  //   call with Rola = $150K to $500K beginning now; $500K+ beginning within 3 months (any format)
+  //   call with Rola = $150K to $500K beginning now or within 30 days; $500K+ beginning within 3 months (any format)
   //   own pace      = everyone else -> Ground & Clear + Group Manifesting Live
   // Every application: alert email to Rola + GHL "Coaching Applications" webhook with route and source tags.
   var CONFIG = {
@@ -157,7 +157,7 @@
   function decide() {
     var rev = Q[2].opts.indexOf(v.revenue), fmt = Q[3].opts.indexOf(v.format), when = Q[4].opts.indexOf(v.start);
     if (rev < 1) return "own-pace";
-    if (rev === 1 && when !== 0) return "own-pace"; // $150K to $500K must start now (Rola 2026-12-02)
+    if (rev === 1 && when >= 2) return "own-pace"; // $150K to $500K must start now or within 30 days (Rola 2026-12-02)
     if (when >= 3) return "own-pace";             // $500K+ must start within 3 months
     return "private"; // every qualified applicant books the same call; Rola decides on the call what fits (Rola 2026-12-02)
   }
