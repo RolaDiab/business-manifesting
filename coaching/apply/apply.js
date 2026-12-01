@@ -156,7 +156,7 @@
 
   function decide() {
     var rev = Q[2].opts.indexOf(v.revenue), fmt = Q[3].opts.indexOf(v.format), when = Q[4].opts.indexOf(v.start);
-    if (rev < 1 || fmt === 3 || when >= 2) return "own-pace";
+    if (rev < 1 || when >= 3) return "own-pace"; // $150K+ and starting within 3 months gets the call (Rola 2026-12-02)
     return "private"; // every qualified applicant books the same call; Rola decides on the call what fits (Rola 2026-12-02)
   }
 
