@@ -25,6 +25,11 @@
     .next-session .ns-date { margin: 4px 0 6px; font-size: 26px; color: #fff; }
     .next-session .ns-times { margin: 0 0 20px; font-size: 16px; color: rgba(255,255,255,.82); }
     .next-session .fine { margin: 14px 0 0; font-size: 13px; color: rgba(255,255,255,.65); }
+    .next-session .line { grid-template-columns: 1fr 1fr; }
+    .next-session .line input[type=email] { grid-column: 1 / -1; }
+    .next-session .line button { grid-column: 1 / -1; }
+    .next-session .consent { text-align: left; }
+    @media (max-width: 760px) { .next-session .line { grid-template-columns: 1fr; } }
     .live-host { max-width: 900px; margin: 0 auto; padding: 96px 22px; display: flex; gap: 44px; align-items: center; flex-wrap: wrap; justify-content: center; }
     .live-host img { width: 280px; max-width: 100%; border-radius: 18px; border: 2px solid #E8C468; }
     .live-host .txt { flex: 1; min-width: 260px; }
@@ -55,8 +60,23 @@
       <p class="eyebrow">Next session</p>
       <p class="ns-date">Tuesday, December 8</p>
       <p class="ns-times">8pm Dubai &nbsp;·&nbsp; 4pm London &nbsp;·&nbsp; 11am New York &nbsp;·&nbsp; 8am Los Angeles</p>
-      <a class="btn btn-gold-cta" href="https://api.leadconnectorhq.com/widget/bookings/business-manifesting-live?utm_source=live-page">Save my seat</a>
-      <p class="fine">Free. Seats are limited to 100. Your Zoom link and calendar invite arrive by email as soon as you book.</p>
+      <div class="signup" data-list="live-register">
+        <form novalidate>
+          <div class="line">
+            <input name="first_name" type="text" placeholder="First name" autocomplete="given-name" aria-label="First name" required>
+            <input name="last_name" type="text" placeholder="Last name" autocomplete="family-name" aria-label="Last name" required>
+            <input name="email" type="email" placeholder="Email" autocomplete="email" aria-label="Email" required>
+            <button type="submit">Register for December 8</button>
+          </div>
+          <label class="consent"><input name="consent" type="checkbox" required> Email me my Zoom link and reminders for Group Manifesting Live. Unsubscribe anytime. <a href="/privacy/" target="_blank" rel="noopener">Privacy Policy</a></label>
+          <p class="error" role="alert"></p>
+        </form>
+        <div class="done" hidden>
+          <p class="eyebrow">You're registered</p>
+          <p class="done-line">Welcome in, <span class="done-name"></span>. Your Zoom link and calendar invite are on their way to your inbox.</p>
+        </div>
+      </div>
+      <p class="fine">Free. Your Zoom link and calendar invite arrive by email within a few minutes.</p>
     </div>
 
     <div class="reg-box">
@@ -130,7 +150,7 @@
 
   <section class="closing hero-dark">
     <h2>Your seat is waiting.</h2>
-    <p style="margin:0 auto 26px;" id="closing-book"><a class="btn btn-gold-cta" href="https://api.leadconnectorhq.com/widget/bookings/business-manifesting-live?utm_source=live-page">Save my seat for December 8</a></p>
+    <p style="margin:0 auto 26px;" id="closing-book"><a class="btn btn-gold-cta" href="#save-seat">Register for December 8</a></p>
     <div class="signup" data-list="live">
       <form novalidate>
         <div class="line">
@@ -171,7 +191,7 @@
     }).catch(function () {});
   })();
   </script>
-  <script src="/site.js?v=40"></script>
+  <script src="/site.js?v=41"></script>
   <script src="/nav.js?v=1"></script>
 </body>
 </html>

@@ -6,6 +6,9 @@
   var CONFIG = {
     GHL_WEBHOOKS: {
       live: "https://services.leadconnectorhq.com/hooks/lEqWwjtkibEh35SiVbMP/webhook-trigger/dc7d083d-9973-4ae2-9729-8179e7d9ff19",
+      // Same GHL workflow ("Group Manifesting - sign-ups"). The live-register-dec8 tag sends the contact down the
+      // "book the seat" branch: GHL books the Dec 8 session, which sends the confirmation and reminders. 2026-12-01.
+      "live-register": "https://services.leadconnectorhq.com/hooks/lEqWwjtkibEh35SiVbMP/webhook-trigger/dc7d083d-9973-4ae2-9729-8179e7d9ff19",
       // GHL workflows "Summit / Certification / Conviction Code Waitlist (website)": create the contact
       // and tag it summit-waitlist, certification-waitlist or conviction-code-waitlist. Added 2026-11-24.
       summit: "https://services.leadconnectorhq.com/hooks/lEqWwjtkibEh35SiVbMP/webhook-trigger/IiSaMJXdkUMH7yfxpHHC",
@@ -28,7 +31,7 @@
         templateName: "application-submission",
         templateData: {
           name: v.first_name + " " + v.last_name, email: v.email, phone: "", role: "Not given",
-          message: (list === "live" ? "LIVE LIST" : list.toUpperCase() + " WAITLIST") + " signup from businessmanifesting.com" + location.pathname + ". Source: " + source + "."
+          message: (list === "live" ? "LIVE LIST" : list === "live-register" ? "GROUP MANIFESTING DEC 8 REGISTRATION" : list.toUpperCase() + " WAITLIST") + " signup from businessmanifesting.com" + location.pathname + ". Source: " + source + "."
         }
       }),
       keepalive: true
@@ -38,7 +41,7 @@
       jobs.push(fetch(hook, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ first_name: v.first_name, last_name: v.last_name, email: v.email, list: list, utm_source: source, tags: list === "live" ? "manifesting-live" : list + "-waitlist" }),
+        body: JSON.stringify({ first_name: v.first_name, last_name: v.last_name, email: v.email, list: list, utm_source: source, tags: list === "live" ? "manifesting-live" : list === "live-register" ? "manifesting-live,live-register-dec8" : list + "-waitlist" }),
         keepalive: true
       }).catch(function () {}));
     }
