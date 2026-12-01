@@ -218,14 +218,14 @@
       html += '<p class="q-step">Application received</p>' +
         '<h2 class="q-title">You\'re a fit, ' + name + '.</h2>' +
         '<p class="q-help">Choose a time for your private call with Rola. 45 minutes, by video.</p>' +
-        '<div class="cal live"><iframe src="' + CONFIG.PRIVATE_BOOKING_URL + '" title="Book your private call with Rola" loading="lazy"></iframe></div>' +
-        '<p class="small">Calendar not loading? <a href="' + CONFIG.PRIVATE_BOOKING_URL + '" target="_blank" rel="noopener">Open it in a new tab</a>. If you don\'t book today, Rola will follow up by email.</p>';
+        '<div class="cal live"><iframe src="' + withYou(CONFIG.PRIVATE_BOOKING_URL) + '" title="Book your private call with Rola" loading="lazy"></iframe></div>' +
+        '<p class="small">Calendar not loading? <a href="' + withYou(CONFIG.PRIVATE_BOOKING_URL) + '" target="_blank" rel="noopener">Open it in a new tab</a>. If you don\'t book today, Rola will follow up by email.</p>';
     } else if (route === "group") {
       html += '<p class="q-step">Application received</p>' +
         '<h2 class="q-title">You\'re a fit, ' + name + '.</h2>' +
         '<p class="q-help">Your best next step is Founders Group: 12 weeks, live with Rola, starting February 8. ' +
         (CONFIG.GROUP_BOOKING_URL ? 'Choose a time for a short call to see if it\'s right for you. 30 minutes, by video.' : 'Rola will email you within one business day with a time for a short call.') + '</p>' +
-        (CONFIG.GROUP_BOOKING_URL ? '<div class="cal live"><iframe src="' + CONFIG.GROUP_BOOKING_URL + '" title="Book your Founders Group call" loading="lazy"></iframe></div>' : '') +
+        (CONFIG.GROUP_BOOKING_URL ? '<div class="cal live"><iframe src="' + withYou(CONFIG.GROUP_BOOKING_URL) + '" title="Book your Founders Group call" loading="lazy"></iframe></div>' : '') +
         '<p class="small">Meanwhile, see <a href="/founders/?utm_source=apply">Founders Group</a>.</p>';
     } else {
       html += '<p class="q-step">Application received</p>' +
@@ -247,6 +247,10 @@
     window.scrollTo(0, 0);
   }
 
+  // Pre-fills the booking form with what they already typed, so they only pick a time.
+  function withYou(url) {
+    return url + "?" + new URLSearchParams({ first_name: v.first_name, last_name: v.last_name, email: v.email, phone: v.phone }).toString();
+  }
   function seatOpen() { return Date.now() < Date.parse(CONFIG.SEAT_BOOKING_ENDS); }
 
   track("apply_view");
