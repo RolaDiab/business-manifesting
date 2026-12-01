@@ -3,8 +3,8 @@
   // Application for working with Rola (rebuilt 2026-12-01, approved flow in the ReLearn podcast session).
   // Five screens. Routes:
   //   private call  = one to one or open to either, $250K+ revenue/income, beginning now or within 30 days
-  //   group call    = small group, same minimums
-  //   own pace      = under $250K, "on my own", or not beginning within 30 days -> Ground & Clear + Group Manifesting Live
+  //   group call    = small group at $250K+, or any choice except "on my own" at $150K-$250K
+  //   own pace      = under $150K, "on my own", or not beginning within 30 days -> Ground & Clear + Group Manifesting Live
   // Every application: alert email to Rola + GHL "Coaching Applications" webhook with route and source tags.
   var CONFIG = {
     EMAIL_FUNCTION_URL: "https://zyonpiskcpoiwhkgxdjp.supabase.co/functions/v1/send-transactional-email",
@@ -53,7 +53,7 @@
   var Q = [
     { key: "contact", title: "First, where should Rola reach you?", type: "contact" },
     { key: "goals", title: "What are the three things you most want to create or change in the next 12 months?", help: "Please share all three.", type: "goals" },
-    { key: "revenue", title: "Your business's annual revenue (USD)", help: "If you don't own a business, choose your personal income.", opts: ["Under $250K", "$250K to $1M", "$1M to $5M", "$5M to $25M", "$25M+"] },
+    { key: "revenue", title: "Your business's annual revenue (USD)", help: "If you don't own a business, choose your personal income.", opts: ["Under $150K", "$150K to $250K", "$250K to $1M", "$1M to $5M", "$5M to $25M", "$25M+"] },
     { key: "format", title: "How would you like to work with Rola?", opts: ["Privately, one to one", "In a small group of founders", "I'm open to either", "On my own for now, with guided practices"] },
     { key: "start", title: "If it's the right fit, when would you like to begin?", opts: ["Now", "Within 30 days", "In 1 to 3 months", "Later this year", "I'm exploring for now"] }
   ];
@@ -158,6 +158,7 @@
   function decide() {
     var rev = Q[2].opts.indexOf(v.revenue), fmt = Q[3].opts.indexOf(v.format), when = Q[4].opts.indexOf(v.start);
     if (rev < 1 || fmt === 3 || when >= 2) return "own-pace";
+    if (rev === 1) return "group"; // $150K-$250K: Founders Group call ($3K), private can be offered on the call
     return fmt === 0 || fmt === 2 ? "private" : "group";
   }
 
