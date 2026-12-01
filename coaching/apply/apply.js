@@ -2,9 +2,8 @@
   "use strict";
   // Application for working with Rola (rebuilt 2026-12-01, approved flow in the ReLearn podcast session).
   // Five screens. Routes:
-  //   private call  = one to one or open to either, $250K+ revenue/income, beginning now or within 30 days
-  //   group call    = small group at $250K+, or any choice except "on my own" at $150K-$250K
-  //   own pace      = under $150K, "on my own", or not beginning within 30 days -> Ground & Clear + Group Manifesting Live
+  //   call with Rola = $150K+ revenue/income, beginning now or within 30 days, any format except "on my own"
+    //   own pace      = under $150K, "on my own", or not beginning within 30 days -> Ground & Clear + Group Manifesting Live
   // Every application: alert email to Rola + GHL "Coaching Applications" webhook with route and source tags.
   var CONFIG = {
     EMAIL_FUNCTION_URL: "https://zyonpiskcpoiwhkgxdjp.supabase.co/functions/v1/send-transactional-email",
@@ -92,7 +91,7 @@
       '<div class="hero-intro" style="margin-top:48px">' +
         '<p class="q-step">Apply to work with Rola</p>' +
         '<h1>Make success <span class="gold">inevitable.</span></h1>' +
-        '<p class="lede">Five quick questions. If it\'s a fit, you\'ll book a private call with Rola right away.</p>' +
+        '<p class="lede">Five quick questions. If it\'s a fit, you\'ll book a call with Rola right away.</p>' +
         '<button class="go" id="start" type="button">Start</button>' +
         '<p class="small">Takes about 2 minutes.</p>' +
       '</div></div>';
@@ -158,14 +157,13 @@
   function decide() {
     var rev = Q[2].opts.indexOf(v.revenue), fmt = Q[3].opts.indexOf(v.format), when = Q[4].opts.indexOf(v.start);
     if (rev < 1 || fmt === 3 || when >= 2) return "own-pace";
-    if (rev === 1) return "group"; // $150K-$250K: Founders Group call ($3K), private can be offered on the call
-    return fmt === 0 || fmt === 2 ? "private" : "group";
+    return "private"; // every qualified applicant books the same call; Rola decides on the call what fits (Rola 2026-12-02)
   }
 
   function summary(route) {
     return [
       "APPLICATION from businessmanifesting.com",
-      "ROUTE: " + (route === "private" ? "Private call (shown the calendar)" : route === "group" ? "Founders Group call" : "Own pace (Ground & Clear + Group Manifesting Live)"),
+      "ROUTE: " + (route === "private" ? "Call with Rola (shown the calendar). Wants: " + v.format : route === "group" ? "Founders Group call" : "Own pace (Ground & Clear + Group Manifesting Live)"),
       "",
       "Revenue or income: " + v.revenue,
       "Wants to work: " + v.format,
@@ -218,8 +216,8 @@
     if (route === "private") {
       html += '<p class="q-step">Application received</p>' +
         '<h2 class="q-title">You\'re a fit, ' + name + '.</h2>' +
-        '<p class="q-help">Choose a time for your private call with Rola. 45 minutes, by video.</p>' +
-        '<div class="cal live"><iframe src="' + withYou(CONFIG.PRIVATE_BOOKING_URL) + '" title="Book your private call with Rola" loading="lazy"></iframe></div>' +
+        '<p class="q-help">Choose a time for your call with Rola. 45 minutes, by video. We&rsquo;ll look at what you want to create and the best way to work together.</p>' +
+        '<div class="cal live"><iframe src="' + withYou(CONFIG.PRIVATE_BOOKING_URL) + '" title="Book your call with Rola" loading="lazy"></iframe></div>' +
         '<p class="small">Calendar not loading? <a href="' + withYou(CONFIG.PRIVATE_BOOKING_URL) + '" target="_blank" rel="noopener">Open it in a new tab</a>. If you don\'t book today, Rola will follow up by email.</p>';
     } else if (route === "group") {
       html += '<p class="q-step">Application received</p>' +
