@@ -53,7 +53,7 @@
   var Q = [
     { key: "contact", title: "First, where should Rola reach you?", type: "contact" },
     { key: "goals", title: "What are the three things you most want to create or change in the next 12 months?", help: "Please share all three.", type: "goals" },
-    { key: "revenue", title: "Your business's annual revenue (USD)", help: "If you don't own a business, choose your personal income.", opts: ["Under $250K", "$250K to $500K", "$500K to $1M", "$1M to $10M", "$10M to $50M", "$50M+"] },
+    { key: "revenue", title: "Your business's annual revenue (USD)", help: "If you don't own a business, choose your personal income.", opts: ["Under $250K", "$250K to $500K", "$500K to $1M", "$1M to $5M", "$5M to $25M", "$25M+"] },
     { key: "format", title: "How would you like to work with Rola?", opts: ["Privately, one to one", "In a small group of founders", "I'm open to either", "On my own for now, with guided practices"] },
     { key: "start", title: "If it's the right fit, when would you like to begin?", opts: ["Now", "Within 30 days", "In 1 to 3 months", "Later this year", "I'm exploring for now"] }
   ];
