@@ -1,26 +1,42 @@
 (function () {
   "use strict";
-  // Qualifying application for one-to-one coaching. Same questions and gate as
-  // quiz.convictioncode.com/apply. Every application is emailed to Rola; only qualified
-  // applicants ($150K+ income or revenue, starting within 3 months, ready to invest) see the calendar.
+  // Application for working with Rola (rebuilt 2026-12-01, approved flow in the ReLearn podcast session).
+  // Five screens. Routes:
+  //   private call  = one to one (or open to either at $500K+), $150K+ revenue/income, beginning now or within 30 days
+  //   group call    = small group (or open to either under $500K), same minimums
+  //   own pace      = under $150K, "on my own", or not beginning within 30 days -> Ground & Clear + Group Manifesting Live
+  // Every application: alert email to Rola + GHL "Coaching Applications" webhook with route and source tags.
   var CONFIG = {
     EMAIL_FUNCTION_URL: "https://zyonpiskcpoiwhkgxdjp.supabase.co/functions/v1/send-transactional-email",
     EVENTS_URL: "https://zyonpiskcpoiwhkgxdjp.supabase.co/rest/v1/quiz_events",
     PUBLIC_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp5b25waXNrY3BvaXdoa2d4ZGpwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Njg2NTM0MDgsImV4cCI6MjA4NDIyOTQwOH0.2AdGgTflahS0Y_jO66BmH4b8n5PwDp-0wtQPtFPh_BI",
-    // GHL "Coaching Applications" workflow (same one the quiz apply form uses): saves the contact,
-    // Application Answers, and tags applied + apply-qualified or apply-not-yet.
+    // GHL "Coaching Applications" workflow: saves the contact, Application Answers and tags.
     GHL_APPLY_WEBHOOK_URL: "https://services.leadconnectorhq.com/hooks/lEqWwjtkibEh35SiVbMP/webhook-trigger/633d54ae-a15e-4aad-8d4c-8012b2ca2626",
-    // GHL "Group Coaching Waitlist (website)" workflow, the same webhook /coaching/group/ uses.
-    // Group applicants go here instead of the 1:1 Discovery Call calendar.
-    GHL_GROUP_WEBHOOK_URL: "https://services.leadconnectorhq.com/hooks/lEqWwjtkibEh35SiVbMP/webhook-trigger/19128bc3-55c3-4f53-9a31-e54405792812",
-    BOOKING_URL: "https://api.leadconnectorhq.com/widget/booking/T5FW8VnbAbvoi3C1zAuA",
-    QUIZ_URL: "https://quiz.convictioncode.com/?utm_source=businessmanifesting.com"
+    // GHL "Group Manifesting - sign-ups" workflow. SEAT_TAGS sends the contact down its "book the seat" branch.
+    // Switch the dated tag when the workflow books the next session (Jan 7) instead of Dec 8.
+    GHL_SEAT_WEBHOOK_URL: "https://services.leadconnectorhq.com/hooks/lEqWwjtkibEh35SiVbMP/webhook-trigger/dc7d083d-9973-4ae2-9729-8179e7d9ff19",
+    SEAT_TAGS: "manifesting-live,live-register-dec8",
+    PRIVATE_BOOKING_URL: "https://api.leadconnectorhq.com/widget/booking/T5FW8VnbAbvoi3C1zAuA",
+    // Founders Group call calendar (30 min). Not created yet: while empty, the group screen says Rola will email a time.
+    GROUP_BOOKING_URL: "",
+    GROUND_CLEAR_URL: "/products/ground-and-clear/"
   };
+
+  // Local previews never send anything: posts are logged to the console instead.
+  var DRY_RUN = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  var sent = window.__applySent = [];
+
   var root = document.getElementById("apply");
   var params = new URLSearchParams(location.search);
-  var source = "businessmanifesting.com" + (params.get("utm_source") ? " / " + params.get("utm_source") : "");
+  var utm = {
+    utm_source: (params.get("utm_source") || "").slice(0, 60),
+    utm_medium: (params.get("utm_medium") || "").slice(0, 60),
+    utm_campaign: (params.get("utm_campaign") || "").slice(0, 60)
+  };
+  var source = "businessmanifesting.com" + (utm.utm_source ? " / " + utm.utm_source : "");
 
   function track(event) {
+    if (DRY_RUN) { sent.push({ track: event }); return; }
     try {
       fetch(CONFIG.EVENTS_URL, {
         method: "POST",
@@ -31,265 +47,203 @@
     } catch (e) {}
   }
 
-  var TYPE = ["1:1 private coaching", "Group coaching", "Not sure yet, help me choose"];
-  var ROLE = ["Founder or CEO", "Business owner or entrepreneur", "C-suite executive", "VP or director", "Senior manager", "Consultant or advisor", "Other"];
-  var START = ["Right away", "In the next 30 days", "In 1 to 3 months", "I'm just exploring"];
-  var ENERGY = ["Very open. I've done energy work before", "Open and curious", "Not sure yet", "I prefer only the science-backed performance work"];
-  var INCOME = ["Under $150K", "$150K to $500K", "$500K to $1M", "$1M to $5M", "$5M+"];
-  var INVEST = ["Yes, if it's the right fit", "I'd need to discuss it with someone first", "Not right now"];
+  var Q = [
+    { key: "contact", title: "First, where should Rola reach you?", type: "contact" },
+    { key: "goals", title: "What are the three things you most want to create or change in the next 12 months?", help: "Please share all three.", type: "goals" },
+    { key: "revenue", title: "Your business's annual revenue (USD)", help: "If you don't own a business, choose your personal income.", opts: ["Under $150K", "$150K to $500K", "$500K to $1M", "$1M to $10M", "$10M to $50M", "$50M+"] },
+    { key: "format", title: "How would you like to work with Rola?", opts: ["Privately, one to one", "In a small group of founders", "I'm open to either", "On my own for now, with guided practices"] },
+    { key: "start", title: "If it's the right fit, when would you like to begin?", opts: ["Now", "Within 30 days", "In 1 to 3 months", "Later this year", "I'm exploring for now"] }
+  ];
 
-  function esc(s) {
-    return String(s).replace(/[&<>"']/g, function (c) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
-    });
-  }
+  var v = { first_name: "", last_name: "", email: "", phone: "", goals: ["", "", ""] };
+  var step = 0;
+  var shownAt = Date.now();
 
-  // Bot filter. Flagged applications still see the thank-you screen, but nothing is sent.
-  // Bots fill the hidden "website" field, submit within seconds, and use random-letter text
-  // like "aRnNXxTxwNRjLaOjAxFZ" and dotted Gmail addresses like "m.ariq.4.e.rvenko.v.a@gmail.com".
-  var formShownAt = 0;
+  function esc(s) { return String(s || "").replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+
+  // Bot filter (same rules as before): hidden field, too fast, random-case names, dotted Gmail.
   function gibberish(text) {
-    // Split on anything but letters, so "O'Brien-LeBlanc" is checked as O, Brien, LeBlanc.
     return String(text).split(/[^A-Za-z]+/).some(function (w) {
-      // Random case mix only: ALL-CAPS names like "ANGELICA" are real people.
       return (w.slice(1).match(/[A-Z]/g) || []).length >= 3 && (w.match(/[a-z]/g) || []).length >= 3;
     });
   }
-  function looksLikeBot(v, f) {
-    if (f.website && f.website.value) return true;
-    if (Date.now() - formShownAt < 8000) return true;
+  function looksLikeBot() {
+    var trap = document.getElementById("website");
+    if (trap && trap.value) return true;
+    if (Date.now() - shownAt < 8000) return true;
     if (gibberish(v.first_name + " " + v.last_name)) return true;
-    if ([v.goal].concat(v.challenges).filter(gibberish).length >= 2) return true;
+    if (v.goals.filter(gibberish).length >= 2) return true;
     var parts = v.email.split("@");
     if (/^(gmail|googlemail)\.com$/.test(parts[1] || "") && (parts[0].match(/\./g) || []).length >= 3) return true;
     return false;
   }
 
-  function radios(name, options, value) {
-    return '<div class="opts">' + options.map(function (o) {
-      return '<label class="opt"><input type="radio" name="' + name + '" value="' + esc(o) + '"' + (o === value ? " checked" : "") + '> <span>' + esc(o) + '</span></label>';
-    }).join("") + '</div>';
+  function top(pct) {
+    return '<div class="q-top"><span class="mark">Business <span>Manifesting</span></span><span>' + (pct === null ? "" : Math.round(pct) + "%") + '</span></div>' +
+      (pct === null ? "" : '<div class="bar"><i style="width:' + pct + '%"></i></div>');
   }
 
-  function renderForm(v, error) {
-    v = v || {};
-    root.innerHTML =
-      '<header class="hero hero-short hero-dark">' +
-        '<p class="eyebrow">Apply for 1:1 coaching</p>' +
-        '<h1>Let\'s clear the path to <span class="gold">your biggest wins.</span></h1>' +
-        '<p class="lede">Private 1:1 coaching with Rola.<br>A few questions first, and if it\'s a fit, you\'ll book a 45-minute Discovery Call right away.</p>' +
-        '<p class="meta">Looking for group coaching? <a class="link link-light" href="/founders/?utm_source=apply-top">See Business Manifesting for Founders</a></p>' +
-      '</header>' +
-      '<section class="apply-wrap"><form id="app-form" class="apply-form" novalidate>' +
-        '<fieldset><legend>Which coaching are you interested in?</legend>' + radios("type", TYPE, v.type) + '</fieldset>' +
-        '<div class="two">' +
-          '<label>First name<input name="first_name" autocomplete="given-name" maxlength="60" value="' + esc(v.first_name || "") + '"></label>' +
-          '<label>Last name<input name="last_name" autocomplete="family-name" maxlength="60" value="' + esc(v.last_name || "") + '"></label>' +
-        '</div>' +
-        '<div class="two">' +
-          '<label>Email<input name="email" type="email" autocomplete="email" maxlength="255" value="' + esc(v.email || "") + '"></label>' +
-          '<label>Phone or WhatsApp<input name="phone" type="tel" autocomplete="tel" maxlength="40" value="' + esc(v.phone || "") + '"></label>' +
-        '</div>' +
-        '<label>Your role and company<input name="company" maxlength="150" placeholder="For example: CEO, Acme Group" value="' + esc(v.company || "") + '"></label>' +
-        '<fieldset><legend>Which best describes your role?</legend>' + radios("role", ROLE, v.role) +
-          '<input class="other-input" name="role_other" maxlength="100" placeholder="Tell us your role" aria-label="Your role"' + (v.role === "Other" ? "" : " hidden") + ' value="' + esc(v.role_other || "") + '">' +
-        '</fieldset>' +
-        '<fieldset><legend>What\'s going on for you right now? Share your top 3 challenges, with as much detail as you can.</legend>' +
-          [1, 2, 3].map(function (n) { return '<textarea name="c' + n + '" rows="3" maxlength="1000" aria-label="Challenge ' + n + '" placeholder="' + n + '.' + (n === 1 ? ' For example: I second-guess big decisions, so I delay them for weeks and my team waits on me.' : '') + '">' + esc((v.challenges || [])[n - 1] || "") + '</textarea>'; }).join("") +
-        '</fieldset>' +
-        '<label>What do you want to be true 90 days from now?<textarea name="goal" rows="3" maxlength="1000">' + esc(v.goal || "") + '</textarea></label>' +
-        '<fieldset><legend>Our work combines science-backed performance tools with energy clearing. How open are you to energy clearing?</legend>' + radios("energy", ENERGY, v.energy) + '</fieldset>' +
-        '<fieldset><legend>When do you want to start?</legend>' + radios("start", START, v.start) + '</fieldset>' +
-        '<fieldset><legend>What is your annual income, or your business revenue if you own one (USD)?</legend>' + radios("income", INCOME, v.income) + '</fieldset>' +
-        '<fieldset><legend>Business Manifesting Coaching is a private, premium engagement. If it\'s the right fit, are you ready to invest now?</legend>' + radios("invest", INVEST, v.invest) + '</fieldset>' +
-        (error ? '<p class="error">' + esc(error) + '</p>' : "") +
-        '<div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;"><label>Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>' +
-        '<button type="submit">Submit my application</button>' +
-        '<p class="consent">We\'ll use your details only to reply to you. See our <a href="/privacy/" target="_blank" rel="noopener">Privacy Policy</a>.</p>' +
-        '<p class="apply-alt">Not ready yet? <a class="link" href="' + CONFIG.QUIZ_URL + '">Take the free Performance Profile</a></p>' +
-      '</form></section>';
-    if (!formShownAt) formShownAt = Date.now();
+  function intro() {
+    step = 0;
+    root.innerHTML = '<div class="q-inner">' + top(null) +
+      '<div class="hero-intro" style="margin-top:48px">' +
+        '<p class="q-step">Apply to work with Rola</p>' +
+        '<h1>Make success <span class="gold">inevitable.</span></h1>' +
+        '<p class="lede">Five quick questions. If it\'s a fit, you\'ll book a private call with Rola right away.</p>' +
+        '<button class="go" id="start" type="button">Start</button>' +
+        '<p class="small">Takes about 2 minutes.</p>' +
+      '</div></div>';
+    document.getElementById("start").onclick = function () { shownAt = Date.now(); step = 1; render(); track("apply_start"); };
   }
 
-  function sendApplication(v, qualified, group) {
-    var message =
-      "COACHING APPLICATION from businessmanifesting.com\n" +
-      (group ? "GROUP COACHING: added to the group coaching waitlist (not shown the 1:1 calendar)\n" :
-        "QUALIFIED: " + (qualified ? "YES, shown the booking calendar" : "NO, not shown the calendar") + "\n") +
-      "Interested in: " + v.type + "\n\n" +
-      "Role: " + (v.role === "Other" ? "Other: " + v.role_other : v.role) + "\n" +
-      "Wants to start: " + v.start + "\n" +
-      "Income or revenue: " + v.income + "\n" +
-      "Ready to invest: " + v.invest + "\n\n" +
-      "Open to energy clearing: " + v.energy + "\n\n" +
-      "Top challenges:\n" + v.challenges.filter(Boolean).map(function (c, i) { return (i + 1) + ". " + c; }).join("\n") + "\n\n" +
-      "90-day goal:\n" + v.goal + "\n\n" +
-      "Source: " + source;
-    return fetch(CONFIG.EMAIL_FUNCTION_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + CONFIG.PUBLIC_KEY, "apikey": CONFIG.PUBLIC_KEY },
-      body: JSON.stringify({
-        templateName: "application-submission",
-        templateData: { name: v.first_name + " " + v.last_name, email: v.email, phone: v.phone, role: v.company, message: message }
-      }),
-      keepalive: true
-    }).catch(function () {});
-  }
-
-  // Same plain-text format as the quiz's notes.js, so the booking invite reads the same either way.
-  // Only the applicant's own answers: they see the invite too.
-  // Group applicants: tagged apply-group, not apply-qualified/apply-not-yet, so the 1:1
-  // "Application reply" workflows (Discovery Call email / not-yet email) don't fire for them.
-  function sendToGhl(v, qualified, group) {
-    if (!CONFIG.GHL_APPLY_WEBHOOK_URL) return Promise.resolve();
-    var lines = ["COACHING APPLICATION", "",
-      "Interested in: " + v.type,
-      "Role and company: " + v.company,
-      "Role: " + (v.role === "Other" ? "Other: " + v.role_other : v.role),
-      "Wants to start: " + v.start,
-      "Income or revenue: " + v.income,
-      "Ready to invest: " + v.invest,
-      "Open to energy clearing: " + v.energy,
-      "", "Top challenges:"];
-    v.challenges.filter(Boolean).forEach(function (c, i) { lines.push((i + 1) + ". " + c); });
-    lines.push("", "90-day goal:", v.goal);
-    return fetch(CONFIG.GHL_APPLY_WEBHOOK_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        first_name: v.first_name, last_name: v.last_name, email: v.email, phone: v.phone, company_name: v.company,
-        qualified: group ? "group" : (qualified ? "yes" : "no"), application_summary: lines.join("\n"), result_url: "",
-        tags: "applied," + (group ? "apply-group" : (qualified ? "apply-qualified" : "apply-not-yet"))
-      }),
-      keepalive: true
-    }).catch(function () {});
-  }
-
-  function sendToGroupWaitlist(v) {
-    return fetch(CONFIG.GHL_GROUP_WEBHOOK_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        first_name: v.first_name, last_name: v.last_name, email: v.email, list: "group",
-        utm_source: "apply-form", tags: "group-waitlist"
-      }),
-      keepalive: true
-    }).catch(function () {});
-  }
-
-  function renderGroup(v) {
-    root.innerHTML =
-      '<header class="hero hero-short hero-dark">' +
-        '<p class="eyebrow">Application received</p>' +
-        '<h1>Thank you, <span class="gold">' + esc(v.first_name) + '.</span></h1>' +
-        '<p class="lede">Group coaching is Business Manifesting for Founders: 12 weeks of live coaching with Rola, starting February 8.</p>' +
-      '</header>' +
-      '<section class="apply-wrap apply-center">' +
-        '<a class="btn" href="/founders/?utm_source=apply-group">See the group program</a>' +
-        '<p class="apply-alt">Want to start before then? Join <a class="link" href="/live/?utm_source=apply-group">Group Manifesting Live</a>, free every month.</p>' +
-      '</section>';
-    window.scrollTo(0, 0);
-  }
-
-  function renderQualified(v) {
-    root.innerHTML =
-      '<header class="hero hero-short hero-dark">' +
-        '<p class="eyebrow">Application received</p>' +
-        '<h1>You\'re a fit, <span class="gold">' + esc(v.first_name) + '.</span></h1>' +
-        '<p class="lede">Pick a time for your Discovery Call. You\'ll get a confirmation by email.</p>' +
-      '</header>' +
-      '<section class="apply-wrap">' +
-        '<div class="calendar"><iframe src="' + CONFIG.BOOKING_URL + '" title="Book your Discovery Call with Rola Diab" loading="lazy"></iframe></div>' +
-        '<p class="apply-alt">Calendar not loading? <a class="link" href="' + CONFIG.BOOKING_URL + '" target="_blank" rel="noopener">Open it in a new tab</a></p>' +
-      '</section>';
-    window.scrollTo(0, 0);
-  }
-
-  function renderNotYet(v) {
-    root.innerHTML =
-      '<header class="hero hero-short hero-dark">' +
-        '<p class="eyebrow">Application received</p>' +
-        '<h1>Thank you, <span class="gold">' + esc(v.first_name) + '.</span></h1>' +
-        '<p class="lede">Based on your answers, a private Discovery Call isn\'t the right next step just yet. I read every application, and the door stays open.</p>' +
-      '</header>' +
-      '<section class="apply-wrap apply-center">' +
-        '<p>Until then, start with a guided practice you can use today. Think of it as grounding yourself before you build.</p>' +
-        '<a class="btn" href="/products/?utm_source=apply-next-step">Explore the digital products</a>' +
-        '<p class="apply-alt">Follow along on <a class="link" href="https://www.instagram.com/rolaspeaks/" target="_blank" rel="noopener">Instagram</a> and <a class="link" href="https://www.youtube.com/@Rolaspeaks" target="_blank" rel="noopener">YouTube</a></p>' +
-      '</section>';
-    window.scrollTo(0, 0);
-  }
-
-  root.addEventListener("submit", function (e) {
-    if (e.target.id !== "app-form") return;
-    e.preventDefault();
-    var f = e.target;
-    var pick = function (name) { var el = f.querySelector('input[name="' + name + '"]:checked'); return el ? el.value : ""; };
-    var v = {
-      first_name: f.first_name.value.trim().slice(0, 60),
-      last_name: f.last_name.value.trim().slice(0, 60),
-      email: f.email.value.trim().toLowerCase().slice(0, 255),
-      phone: f.phone.value.trim().slice(0, 40),
-      company: f.company.value.trim().slice(0, 150),
-      type: pick("type"),
-      role: pick("role"),
-      role_other: (f.role_other ? f.role_other.value : "").trim().slice(0, 100),
-      goal: f.goal.value.trim().slice(0, 1000),
-      challenges: [f.c1.value, f.c2.value, f.c3.value].map(function (c) { return c.trim().slice(0, 1000); }),
-      energy: pick("energy"),
-      start: pick("start"),
-      income: pick("income"),
-      invest: pick("invest")
-    };
-    var err = !v.type ? "Please choose 1:1 or group coaching." :
-      !v.first_name ? "Please enter your first name." :
-      !v.last_name ? "Please enter your last name." :
-      !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.email) ? "Please enter a valid email." :
-      v.phone.replace(/\D/g, "").length < 7 ? "Please enter a phone or WhatsApp number." :
-      !v.company ? "Please share your role and company." :
-      !v.role ? "Please choose your role." :
-      v.role === "Other" && !v.role_other ? "Please tell us your role." :
-      v.challenges.filter(Boolean).length < 3 ? "Please share your top 3 challenges." :
-      !v.goal ? "Please tell us what you want to be true in 90 days." :
-      !v.energy ? "Please answer the energy clearing question." :
-      !v.start ? "Please choose when you want to start." :
-      !v.income ? "Please choose your income or revenue." :
-      !v.invest ? "Please answer the investment question." : "";
-    if (err) {
-      renderForm(v, err);
-      var errEl = root.querySelector(".error");
-      if (errEl) errEl.scrollIntoView({ block: "center" });
-      return;
+  function render(err) {
+    var q = Q[step - 1];
+    var pct = ((step - 1) / Q.length) * 100 + 4;
+    var body = "";
+    if (q.type === "contact") {
+      body =
+        '<div class="two"><label class="fld">First name<input id="first_name" autocomplete="given-name" maxlength="60" value="' + esc(v.first_name) + '"></label>' +
+        '<label class="fld">Last name<input id="last_name" autocomplete="family-name" maxlength="60" value="' + esc(v.last_name) + '"></label></div>' +
+        '<label class="fld">Email<input id="email" type="email" autocomplete="email" maxlength="255" value="' + esc(v.email) + '"></label>' +
+        '<label class="fld">Phone (optional)<input id="phone" type="tel" autocomplete="tel" maxlength="40" value="' + esc(v.phone) + '"></label>' +
+        '<div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;"><label>Website<input id="website" type="text" tabindex="-1" autocomplete="off"></label></div>' +
+        '<div class="nav-row"><button class="go" id="next" type="button">Continue</button></div>' +
+        '<p class="small">Used only to reply to you. See our <a href="/privacy/" target="_blank" rel="noopener">Privacy Policy</a>.</p>';
+    } else if (q.type === "goals") {
+      body = [0, 1, 2].map(function (i) {
+        return '<label class="fld">' + (i + 1) + '<input id="g' + i + '" maxlength="300" value="' + esc(v.goals[i]) + '"' + (i ? '' : ' placeholder="For example: a team that leads without me"') + '></label>';
+      }).join("") +
+        '<div class="nav-row"><button class="back" id="back" type="button">Back</button><button class="go" id="next" type="button">Continue</button></div>';
+    } else {
+      body = q.opts.map(function (o, i) { return '<button class="choice' + (v[q.key] === o ? " on" : "") + '" type="button" data-i="' + i + '">' + esc(o) + '</button>'; }).join("") +
+        '<div class="nav-row"><button class="back" id="back" type="button">Back</button></div>';
     }
+    root.innerHTML = '<div class="q-inner">' + top(pct) +
+      '<p class="q-step">Question ' + step + ' of ' + Q.length + '</p>' +
+      '<h2 class="q-title">' + esc(q.title) + '</h2>' +
+      (q.help ? '<p class="q-help">' + esc(q.help) + '</p>' : '<div style="height:16px"></div>') +
+      body + '<p class="err" role="alert">' + esc(err || "") + '</p></div>';
 
-    var earnsEnough = INCOME.indexOf(v.income) >= 1;
-    var qualified = earnsEnough && v.start !== START[3] && v.invest !== INVEST[2];
-    var group = v.type === TYPE[1];
-    if (looksLikeBot(v, f)) { track("apply_blocked"); renderNotYet(v); return; }
-    track("apply_submit");
-    if (group) track("apply_group");
-    else if (qualified) track("apply_qualified");
-    var btn = f.querySelector("button[type=submit]");
-    btn.disabled = true;
-    btn.textContent = "Submitting...";
-    var jobs = [sendApplication(v, qualified, group), sendToGhl(v, qualified, group)];
-    if (group) jobs.push(sendToGroupWaitlist(v));
-    Promise.race([Promise.all(jobs), new Promise(function (r) { setTimeout(r, 4000); })]).then(function () {
-      if (group) renderGroup(v);
-      else if (qualified) renderQualified(v);
-      else renderNotYet(v);
+    var back = document.getElementById("back");
+    if (back) back.onclick = function () { step -= 1; if (step === 0) intro(); else render(); };
+    Array.prototype.forEach.call(root.querySelectorAll(".choice"), function (b) {
+      b.onclick = function () { v[q.key] = q.opts[+b.getAttribute("data-i")]; next(); };
     });
-  });
+    var nx = document.getElementById("next");
+    if (nx) nx.onclick = function () {
+      if (q.type === "contact") {
+        v.first_name = document.getElementById("first_name").value.trim().slice(0, 60);
+        v.last_name = document.getElementById("last_name").value.trim().slice(0, 60);
+        v.email = document.getElementById("email").value.trim().toLowerCase().slice(0, 255);
+        v.phone = document.getElementById("phone").value.trim().slice(0, 40);
+        if (!v.first_name) return render("Please add your first name.");
+        if (!v.last_name) return render("Please add your last name.");
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.email)) return render("Please add a valid email.");
+      } else {
+        v.goals = [0, 1, 2].map(function (i) { return document.getElementById("g" + i).value.trim().slice(0, 300); });
+        if (v.goals.filter(Boolean).length < 3) return render("Please share all three.");
+      }
+      next();
+    };
+    var firstInput = root.querySelector("input");
+    if (firstInput && !err) firstInput.focus();
+  }
 
-  // Show the "Other" role box only when Other is picked.
-  root.addEventListener("change", function (e) {
-    if (e.target.name !== "role") return;
-    var box = root.querySelector('input[name="role_other"]');
-    if (!box) return;
-    box.hidden = e.target.value !== "Other";
-    if (!box.hidden) box.focus();
-  });
+  function next() { if (step < Q.length) { step += 1; render(); window.scrollTo(0, 0); } else { finish(); } }
+
+  function decide() {
+    var rev = Q[2].opts.indexOf(v.revenue), fmt = Q[3].opts.indexOf(v.format), when = Q[4].opts.indexOf(v.start);
+    if (rev < 1 || fmt === 3 || when >= 2) return "own-pace";
+    return fmt === 0 || (fmt === 2 && rev >= 2) ? "private" : "group";
+  }
+
+  function summary(route) {
+    return [
+      "APPLICATION from businessmanifesting.com",
+      "ROUTE: " + (route === "private" ? "Private call (shown the calendar)" : route === "group" ? "Founders Group call" : "Own pace (Ground & Clear + Group Manifesting Live)"),
+      "",
+      "Revenue or income: " + v.revenue,
+      "Wants to work: " + v.format,
+      "Wants to begin: " + v.start,
+      "",
+      "Next 12 months:",
+      "1. " + v.goals[0], "2. " + v.goals[1], "3. " + v.goals[2],
+      "",
+      "Source: " + source + (utm.utm_campaign ? " / " + utm.utm_campaign : "")
+    ].join("\n");
+  }
+
+  function post(url, payload, headers) {
+    if (DRY_RUN) { sent.push({ url: url, payload: payload }); console.log("DRY RUN post", url, payload); return Promise.resolve(); }
+    return fetch(url, { method: "POST", headers: headers || { "Content-Type": "application/json" }, body: JSON.stringify(payload), keepalive: true }).catch(function () {});
+  }
+
+  function finish() {
+    var route = decide();
+    if (looksLikeBot()) { track("apply_blocked"); return result(route, true); }
+    track("apply_submit"); track("apply_route_" + route);
+    // "apply-group" is NOT used: it would fire the old "Application reply - group" waitlist email.
+    var tags = ["applied", route === "group" ? "apply-group-call" : "apply-" + route];
+    if (route === "private") tags.push("apply-qualified");   // keeps the existing "Application reply - qualified" email
+    if (route === "own-pace") tags.push("apply-not-yet");    // keeps the existing "Application reply - not yet" email
+    if (utm.utm_source) tags.push("src-" + utm.utm_source.toLowerCase().replace(/[^a-z0-9-]/g, ""));
+    var text = summary(route);
+    var jobs = [
+      post(CONFIG.EMAIL_FUNCTION_URL, {
+        templateName: "application-submission",
+        templateData: { name: v.first_name + " " + v.last_name, email: v.email, phone: v.phone, role: v.revenue, message: text }
+      }, { "Content-Type": "application/json", "Authorization": "Bearer " + CONFIG.PUBLIC_KEY, "apikey": CONFIG.PUBLIC_KEY }),
+      post(CONFIG.GHL_APPLY_WEBHOOK_URL, {
+        first_name: v.first_name, last_name: v.last_name, email: v.email, phone: v.phone,
+        qualified: route === "own-pace" ? "no" : route, route: route,
+        revenue: v.revenue, format: v.format, start: v.start,
+        goal_1: v.goals[0], goal_2: v.goals[1], goal_3: v.goals[2],
+        application_summary: text, result_url: "",
+        utm_source: utm.utm_source || "direct", utm_medium: utm.utm_medium, utm_campaign: utm.utm_campaign,
+        tags: tags.join(",")
+      })
+    ];
+    var btns = root.querySelectorAll("button");
+    Array.prototype.forEach.call(btns, function (b) { b.disabled = true; });
+    Promise.race([Promise.all(jobs), new Promise(function (r) { setTimeout(r, 4000); })]).then(function () { result(route, false); });
+  }
+
+  function result(route, isBot) {
+    var name = esc(v.first_name);
+    var html = top(100);
+    if (route === "private") {
+      html += '<p class="q-step">Application received</p>' +
+        '<h2 class="q-title">You\'re a fit, ' + name + '.</h2>' +
+        '<p class="q-help">Choose a time for your private call with Rola. 45 minutes, by video.</p>' +
+        '<div class="cal live"><iframe src="' + CONFIG.PRIVATE_BOOKING_URL + '" title="Book your private call with Rola" loading="lazy"></iframe></div>' +
+        '<p class="small">Calendar not loading? <a href="' + CONFIG.PRIVATE_BOOKING_URL + '" target="_blank" rel="noopener">Open it in a new tab</a>. If you don\'t book today, Rola will follow up by email.</p>';
+    } else if (route === "group") {
+      html += '<p class="q-step">Application received</p>' +
+        '<h2 class="q-title">You\'re a fit, ' + name + '.</h2>' +
+        '<p class="q-help">Your best next step is Founders Group: 12 weeks, live with Rola, starting February 8. ' +
+        (CONFIG.GROUP_BOOKING_URL ? 'Choose a time for a short call to see if it\'s right for you. 30 minutes, by video.' : 'Rola will email you within one business day with a time for a short call.') + '</p>' +
+        (CONFIG.GROUP_BOOKING_URL ? '<div class="cal live"><iframe src="' + CONFIG.GROUP_BOOKING_URL + '" title="Book your Founders Group call" loading="lazy"></iframe></div>' : '') +
+        '<p class="small">Meanwhile, see <a href="/founders/?utm_source=apply">Founders Group</a>.</p>';
+    } else {
+      html += '<p class="q-step">Application received</p>' +
+        '<h2 class="q-title">Thank you, ' + name + '.</h2>' +
+        '<p class="q-help">Here\'s a beautiful place to begin, at your own pace.</p>' +
+        '<div class="card"><p class="eyebrow">Begin today</p><h3>Ground &amp; Clear</h3><p>A 15-minute guided practice to ground your energy and clear what you\'ve been carrying.</p><a class="btn" href="' + CONFIG.GROUND_CLEAR_URL + '?utm_source=apply">See Ground &amp; Clear</a></div>' +
+        '<div class="card"><p class="eyebrow">Your invitation</p><h3>Group Manifesting Live</h3><p>Join Rola live, with your group, as she holds the vision with you.</p><button class="btn ghost" id="seat" type="button">Save my seat</button><p id="seat-done" class="small" hidden>Your seat is saved for the next session. Your confirmation and Zoom link come by email.</p></div>' +
+        '<p class="small">You\'ll hear from Rola by email over the next few days. If your situation is different from what you shared, simply reply to that email. Rola reads every one.</p>';
+    }
+    root.innerHTML = '<div class="q-inner">' + html + '</div>';
+    var seat = document.getElementById("seat");
+    if (seat) seat.onclick = function () {
+      seat.disabled = true;
+      var done = function () { seat.hidden = true; document.getElementById("seat-done").hidden = false; };
+      if (isBot) return done();
+      track("apply_seat");
+      post(CONFIG.GHL_SEAT_WEBHOOK_URL, { first_name: v.first_name, last_name: v.last_name, email: v.email, list: "live-register", utm_source: utm.utm_source || "apply", tags: CONFIG.SEAT_TAGS }).then(done);
+    };
+    window.scrollTo(0, 0);
+  }
 
   track("apply_view");
-  renderForm();
+  intro();
 })();
