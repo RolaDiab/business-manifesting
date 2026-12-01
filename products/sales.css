@@ -197,10 +197,10 @@
 @media (max-width: 760px) { .sp .story .t-video, .sp .story .t-video-copy { text-align: center; } }
 .hero-x .h-cta .vary-note { margin: 8px 0 0; font-size: 12px; color: rgba(255,255,255,0.5); }
 
-/* Get Over Your Ex (BOND) page in brand blue, no plum (2026-12-01). Only this page has body.bond. */
-.sp.bond { --plum: #172F55; background: var(--plum); }
-.sp.bond .nav { background: rgba(23,47,85,0.86); }
-.sp.bond .hero-x { background: radial-gradient(80% 70% at 70% 10%, #2B5590 0%, var(--plum) 70%); }
-.sp.bond .navy { background: #21457A; }
-.sp.bond .finalx { background: radial-gradient(90% 120% at 50% 0%, #2B5590 0%, var(--plum) 70%); }
-@media (max-width: 640px) { .sp.bond .buybar { background: rgba(23,47,85,0.94); } }
+/* Brand-blue theme, no plum (2026-12-01). Opt-in with body.blue: Get Over Your Ex, Ground & Clear. */
+.sp.blue { --plum: #172F55; background: var(--plum); }
+.sp.blue .nav { background: rgba(23,47,85,0.86); }
+.sp.blue .hero-x { background: radial-gradient(80% 70% at 70% 10%, #2B5590 0%, var(--plum) 70%); }
+.sp.blue .navy { background: #21457A; }
+.sp.blue .finalx { background: radial-gradient(90% 120% at 50% 0%, #2B5590 0%, var(--plum) 70%); }
+@media (max-width: 640px) { .sp.blue .buybar { background: rgba(23,47,85,0.94); } }

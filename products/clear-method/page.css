@@ -1,6 +1,6 @@
 /* Get Over Your Ex sales page (2026-11-17). Scoped to body.clr so it never touches other pages. */
-.clr { --plum: #0A1A38; --gold: #F2C75C; --gold-deep: #D8962A; --rose: #9D7BFF; --ivory: #FAF7F0; --navy: #0F2544; background: var(--plum); }
-.clr .nav { background: rgba(10,26,56,0.85); border-bottom-color: rgba(255,255,255,0.06); }
+.clr { --plum: #172F55; --gold: #F2C75C; --gold-deep: #D8962A; --rose: #9D7BFF; --ivory: #FAF7F0; --navy: #0F2544; background: var(--plum); }
+.clr .nav { background: rgba(23,47,85,0.86); border-bottom-color: rgba(255,255,255,0.06); }
 .clr h1, .clr h2, .clr h3 { font-family: "Archivo", "Inter", -apple-system, sans-serif; font-weight: 900; font-stretch: 112%; font-variation-settings: "wdth" 112; letter-spacing: -0.025em; margin: 0; }
 .clr .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
 .clr .kicker { font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin: 0 0 16px; }
@@ -15,7 +15,7 @@
 .clr .micro span + span::before { content: "·"; margin: 0 8px; color: var(--gold); }
 
 /* Hero: the existing cover image, untouched, then the headline block */
-.clr .hero-x { padding: 28px 0 88px; background: radial-gradient(80% 60% at 50% 0%, #1E4A85 0%, var(--plum) 70%); }
+.clr .hero-x { padding: 28px 0 88px; background: radial-gradient(80% 60% at 50% 0%, #2B5590 0%, var(--plum) 70%); }
 .clr .hero-x .cover { display: block; width: 100%; max-width: 1000px; height: auto; margin: 0 auto; border-radius: 26px; box-shadow: 0 30px 80px rgba(0,0,0,0.45); }
 .clr .hero-x .copy { max-width: 760px; margin: 52px auto 0; text-align: center; }
 .clr .hero-x h1 { font-size: clamp(36px, 5.4vw, 64px); line-height: 1.04; color: #fff; }
@@ -32,7 +32,7 @@
 .clr .ivory .kicker { color: #9A7B35; }
 .clr .dark { background: var(--plum); color: #fff; }
 .clr .dark .lead { color: rgba(255,255,255,0.82); }
-.clr .navy { background: #12335C; color: #fff; }
+.clr .navy { background: #21457A; color: #fff; }
 .clr .navy .lead { color: rgba(255,255,255,0.82); }
 
 /* Pain */
@@ -106,7 +106,7 @@
 .clr .faq-head { text-align: center; }
 
 /* Final */
-.clr .final { text-align: center; background: radial-gradient(90% 120% at 50% 0%, #1E4A85 0%, var(--plum) 70%); }
+.clr .final { text-align: center; background: radial-gradient(90% 120% at 50% 0%, #2B5590 0%, var(--plum) 70%); }
 .clr .final .lead { margin-left: auto; margin-right: auto; }
 .clr .final .cta { margin-top: 34px; }
 .clr .final .fine { margin: 26px auto 0; max-width: 560px; font-size: 13px; color: rgba(255,255,255,0.5); }
@@ -129,7 +129,7 @@
   .clr .cta { width: 100%; }
   .clr .steps, .clr .inside, .clr .results, .clr .fit { grid-template-columns: 1fr; }
   .clr .step .letter { font-size: 52px; }
-  .clr .buybar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(10,26,56,0.94); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-top: 1px solid rgba(255,255,255,0.1); transform: translateY(110%); transition: transform .25s ease; }
+  .clr .buybar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(23,47,85,0.94); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-top: 1px solid rgba(255,255,255,0.1); transform: translateY(110%); transition: transform .25s ease; }
   .clr .buybar.show { transform: none; }
   .clr .buybar .bb-price { color: #fff; font-weight: 700; font-size: 18px; }
   .clr .buybar .bb-price small { display: block; font-weight: 400; font-size: 12px; color: rgba(255,255,255,0.6); }
