@@ -2,7 +2,7 @@
   "use strict";
   // Application for working with Rola (rebuilt 2026-12-01, approved flow in the ReLearn podcast session).
   // Five screens. Routes:
-  //   call with Rola = $150K+ revenue/income, beginning now, within 30 days or in 1 to 3 months (any format)
+  //   call with Rola = $150K+ revenue or net worth, beginning now, within 30 days or in 1 to 3 months (any format)
   //   own pace      = under $150K, or beginning later than 3 months -> Ground & Clear + Group Manifesting Live
   // Every application: alert email to Rola + GHL "Coaching Applications" webhook with route and source tags.
   var CONFIG = {
@@ -52,7 +52,7 @@
   var Q = [
     { key: "contact", title: "First, where should Rola reach you?", type: "contact" },
     { key: "goals", title: "What are the three things you most want to create or change in the next 12 months?", help: "Please share all three.", type: "goals" },
-    { key: "revenue", title: "Your business's annual revenue (USD)", help: "If you don't own a business, choose your personal income.", opts: ["Under $150K", "$150K to $250K", "$250K to $1M", "$1M to $5M", "$5M to $25M", "$25M+"] },
+    { key: "revenue", title: "Your annual business revenue, or personal net worth if higher (USD)", opts: ["Under $150K", "$150K to $500K", "$500K to $1M", "$1M to $10M", "$10M to $50M", "$50M+"] },
     { key: "format", title: "How would you like to work with Rola?", opts: ["Privately, one to one", "In a small group of founders", "I'm open to either", "On my own for now, with guided practices"] },
     { key: "start", title: "If it's the right fit, when would you like to begin?", opts: ["Now", "Within 30 days", "In 1 to 3 months", "Later this year", "I'm exploring for now"] }
   ];
@@ -165,7 +165,7 @@
       "APPLICATION from businessmanifesting.com",
       "ROUTE: " + (route === "private" ? "Call with Rola (shown the calendar). Wants: " + v.format : route === "group" ? "Founders Group call" : "Own pace (Ground & Clear + Group Manifesting Live)"),
       "",
-      "Revenue or income: " + v.revenue,
+      "Revenue or net worth: " + v.revenue,
       "Wants to work: " + v.format,
       "Wants to begin: " + v.start,
       "",
