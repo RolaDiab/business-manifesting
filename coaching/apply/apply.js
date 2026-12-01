@@ -2,8 +2,8 @@
   "use strict";
   // Application for working with Rola (rebuilt 2026-12-01, approved flow in the ReLearn podcast session).
   // Five screens. Routes:
-  //   call with Rola = $150K+ revenue/income, beginning now or within 30 days, any format except "on my own"
-    //   own pace      = under $150K, "on my own", or not beginning within 30 days -> Ground & Clear + Group Manifesting Live
+  //   call with Rola = $150K+ revenue/income, beginning now, within 30 days or in 1 to 3 months (any format)
+  //   own pace      = under $150K, or beginning later than 3 months -> Ground & Clear + Group Manifesting Live
   // Every application: alert email to Rola + GHL "Coaching Applications" webhook with route and source tags.
   var CONFIG = {
     EMAIL_FUNCTION_URL: "https://zyonpiskcpoiwhkgxdjp.supabase.co/functions/v1/send-transactional-email",
