@@ -58,6 +58,7 @@
     { key: "start", title: "If it's the right fit, when would you like to begin?", opts: ["Now", "Within 30 days", "In 1 to 3 months", "Later this year", "I'm exploring for now"] }
   ];
 
+  var trapped = false; // the hidden "Website" field lives on screen 1, so remember it when that screen closes
   var v = { first_name: "", last_name: "", email: "", phone: "", goals: ["", "", ""] };
   var step = 0;
   var shownAt = Date.now();
@@ -71,8 +72,7 @@
     });
   }
   function looksLikeBot() {
-    var trap = document.getElementById("website");
-    if (trap && trap.value) return true;
+    if (trapped) return true;
     if (Date.now() - shownAt < 8000) return true;
     if (gibberish(v.first_name + " " + v.last_name)) return true;
     if (v.goals.filter(gibberish).length >= 2) return true;
@@ -136,6 +136,7 @@
     if (nx) nx.onclick = function () {
       if (q.type === "contact") {
         v.first_name = document.getElementById("first_name").value.trim().slice(0, 60);
+        if (document.getElementById("website").value) trapped = true;
         v.last_name = document.getElementById("last_name").value.trim().slice(0, 60);
         v.email = document.getElementById("email").value.trim().toLowerCase().slice(0, 255);
         v.phone = document.getElementById("phone").value.trim().slice(0, 40);
