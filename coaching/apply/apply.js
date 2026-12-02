@@ -98,6 +98,7 @@
         '<p class="q-step">Apply to work with Rola</p>' +
         '<h1>Make success <span class="gold">inevitable.</span></h1>' +
         '<p class="lede">Five quick questions. If it\'s a fit, you\'ll book a call with Rola right away.</p>' +
+        '<div class="intro-video"><video controls playsinline preload="metadata" poster="/video/business-manifesting-promo-poster.jpg"><source src="/video/business-manifesting-promo.mp4" type="video/mp4"></video></div>' +
         '<button class="go" id="start" type="button">Start</button>' +
         '<p class="small">Takes about 2 minutes.</p>' +
       '</div></div>';
