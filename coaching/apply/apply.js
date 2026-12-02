@@ -58,7 +58,7 @@
   ];
 
   var trapped = false; // the hidden "Website" field lives on screen 1, so remember it when that screen closes
-  var v = { first_name: "", last_name: "", email: "", phone: "", goals: ["", "", ""] };
+  var v = { first_name: "", last_name: "", title: "", email: "", phone: "", goals: ["", "", ""] };
   var step = 0;
   var shownAt = Date.now();
 
@@ -106,6 +106,7 @@
       body =
         '<div class="two"><label class="fld">First name<input id="first_name" autocomplete="given-name" maxlength="60" value="' + esc(v.first_name) + '"></label>' +
         '<label class="fld">Last name<input id="last_name" autocomplete="family-name" maxlength="60" value="' + esc(v.last_name) + '"></label></div>' +
+        '<label class="fld">Title and company<input id="title" autocomplete="organization-title" maxlength="120" placeholder="e.g. Founder &amp; CEO, Atlas Group" value="' + esc(v.title) + '"></label>' +
         '<label class="fld">Email<input id="email" type="email" autocomplete="email" maxlength="255" value="' + esc(v.email) + '"></label>' +
         '<label class="fld">Phone (optional)<input id="phone" type="tel" autocomplete="tel" maxlength="40" value="' + esc(v.phone) + '"></label>' +
         '<div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;"><label>Website<input id="website" type="text" tabindex="-1" autocomplete="off"></label></div>' +
@@ -137,10 +138,12 @@
         v.first_name = document.getElementById("first_name").value.trim().slice(0, 60);
         if (document.getElementById("website").value) trapped = true;
         v.last_name = document.getElementById("last_name").value.trim().slice(0, 60);
+        v.title = document.getElementById("title").value.trim().slice(0, 120);
         v.email = document.getElementById("email").value.trim().toLowerCase().slice(0, 255);
         v.phone = document.getElementById("phone").value.trim().slice(0, 40);
         if (!v.first_name) return render("Please add your first name.");
         if (!v.last_name) return render("Please add your last name.");
+        if (!v.title) return render("Please add your title and company.");
         if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.email)) return render("Please add a valid email.");
       } else {
         v.goals = [0, 1, 2].map(function (i) { return document.getElementById("g" + i).value.trim().slice(0, 300); });
@@ -167,6 +170,7 @@
       "APPLICATION from businessmanifesting.com",
       "ROUTE: " + (route === "private" ? "Call with Rola (shown the calendar). Wants: " + v.format : route === "group" ? "Founders Group call" : "Own pace (Ground & Clear + Group Manifesting Live)"),
       "",
+      "Title and company: " + v.title,
       "Revenue or net worth: " + v.revenue,
       "Wants to work: " + v.format,
       "Wants to begin: " + v.start,
@@ -195,10 +199,10 @@
     var jobs = [
       post(CONFIG.EMAIL_FUNCTION_URL, {
         templateName: "application-submission",
-        templateData: { name: v.first_name + " " + v.last_name, email: v.email, phone: v.phone, role: v.revenue, message: text }
+        templateData: { name: v.first_name + " " + v.last_name, email: v.email, phone: v.phone, role: v.title, message: text }
       }, { "Content-Type": "application/json", "Authorization": "Bearer " + CONFIG.PUBLIC_KEY, "apikey": CONFIG.PUBLIC_KEY }),
       post(CONFIG.GHL_APPLY_WEBHOOK_URL, {
-        first_name: v.first_name, last_name: v.last_name, email: v.email, phone: v.phone,
+        first_name: v.first_name, last_name: v.last_name, email: v.email, phone: v.phone, title_company: v.title,
         qualified: route === "own-pace" ? "no" : route, route: route,
         revenue: v.revenue, format: v.format, start: v.start,
         goal_1: v.goals[0], goal_2: v.goals[1], goal_3: v.goals[2],
