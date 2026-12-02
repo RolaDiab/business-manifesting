@@ -64,7 +64,7 @@
   // Someone who booked a call without applying gets an email linking here with ?booked=1 and their details.
   // They finish the application, keep their call, and get no route emails or second calendar (Rola 2026-12-02).
   var BOOKED = params.get("booked") === "1";
-  ["first_name", "last_name", "email"].forEach(function (k) { var x = params.get(k); if (x) v[k] = x.trim().slice(0, k === "email" ? 120 : 60); });
+  ["first_name", "last_name", "email"].forEach(function (k) { var x = params.get(k); if (k === "email" && x) x = x.replace(/ /g, "+"); if (x && x.indexOf("{{") < 0) v[k] = x.trim().slice(0, k === "email" ? 120 : 60); });
   var step = 0;
   var shownAt = Date.now();
 
