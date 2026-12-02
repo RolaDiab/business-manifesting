@@ -943,3 +943,8 @@ html, body { overflow-x: clip; }
 .nav-sub .soon { margin-left: 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #F2C75C; opacity: 0.85; }
 /* Nav "Coming soon": plain gold text, no pill (dark-page pill rule made it unreadable), 2026-11-20 */
 .nav .nav-sub .soon { background: none; padding: 0; border-radius: 0; color: #F2C75C; vertical-align: 0; }
+
+/* Home: Business Manifesting video under the hero */
+.home-video { padding: 56px 24px 8px; text-align: center; }
+.home-video video { display: block; width: 100%; max-width: 920px; height: auto; aspect-ratio: 16 / 9; margin: 0 auto; border-radius: 18px; background: #0d2748; box-shadow: 0 18px 50px rgba(18,51,92,.22); }
+.t-video video::cue { font-size: 15px; line-height: 1.3; }
