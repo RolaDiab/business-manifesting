@@ -243,7 +243,7 @@
       html += '<p class="q-step">Application received</p>' +
         '<h2 class="q-title">Thank you, ' + name + '.</h2>' +
         '<p class="q-help">Here\'s a beautiful place to begin, at your own pace.</p>' +
-        '<div class="card"><p class="eyebrow">Begin today</p><h3>Ground &amp; Clear</h3><p>A 15-minute guided practice to ground your energy and clear what you\'ve been carrying.</p><a class="btn" href="' + CONFIG.GROUND_CLEAR_URL + '?utm_source=apply">See Ground &amp; Clear</a></div>' +
+        '<div class="card"><p class="eyebrow">Begin today</p><h3>Ground &amp; Clear</h3><p>A 15-minute guided practice to ground your energy and clear the energy that may not be serving you.</p><a class="btn" href="' + CONFIG.GROUND_CLEAR_URL + '?utm_source=apply">See Ground &amp; Clear</a></div>' +
         '<div class="card"><p class="eyebrow">Your invitation</p><h3>Group Manifesting Live</h3><p>Join Rola live, with your group, as she holds the vision with you.' + (route === "group" ? ' Rola will also share what\'s coming next for founders.' : '') + '</p>' + (seatOpen() ? '<button class="btn ghost" id="seat" type="button">Save my seat</button>' : '<a class="btn ghost" href="' + CONFIG.LIVE_URL + '?utm_source=apply">Save my seat</a>') + '<p id="seat-done" class="small" hidden>Your seat is saved for the next session. Your confirmation and Zoom link come by email.</p></div>' +
         '<p class="small">You\'ll hear from Rola by email over the next few days. If your situation is different from what you shared, simply reply to that email. Rola reads every one.</p>';
     }
