@@ -61,6 +61,10 @@
 
   var trapped = false; // the hidden "Website" field lives on screen 1, so remember it when that screen closes
   var v = { first_name: "", last_name: "", title: "", email: "", phone: "", goals: ["", "", ""] };
+  // Someone who booked a call without applying gets an email linking here with ?booked=1 and their details.
+  // They finish the application, keep their call, and get no route emails or second calendar (Rola 2026-12-02).
+  var BOOKED = params.get("booked") === "1";
+  ["first_name", "last_name", "email"].forEach(function (k) { var x = params.get(k); if (x) v[k] = x.trim().slice(0, k === "email" ? 120 : 60); });
   var step = 0;
   var shownAt = Date.now();
 
@@ -170,6 +174,7 @@
   function summary(route) {
     return [
       "APPLICATION from businessmanifesting.com",
+      BOOKED ? "ALREADY BOOKED A CALL. The form alone would have routed them to:" : null,
       "ROUTE: " + (route === "private" ? "Call with Rola (shown the calendar). Wants: " + v.format : route === "group" ? "Founders Group (warm screen + Founders Group emails, no call)" : "Own pace (Ground & Clear + Group Manifesting Live)"),
       "",
       "Title and company: " + v.title,
@@ -181,7 +186,7 @@
       "1. " + v.goals[0], "2. " + v.goals[1], "3. " + v.goals[2],
       "",
       "Source: " + source + (utm.utm_campaign ? " / " + utm.utm_campaign : "")
-    ].join("\n");
+    ].filter(function (l) { return l !== null; }).join("\n");
   }
 
   function post(url, payload, headers) {
@@ -194,8 +199,8 @@
     if (looksLikeBot()) { track("apply_blocked"); return result(route, true); }
     track("apply_submit"); track("apply_route_" + route);
     // "apply-group" is NOT used: it would fire the old "Application reply - group" waitlist email.
-    var tags = ["applied", route === "group" ? "apply-group-call" : "apply-" + route];
-    if (route === "private") tags.push("apply-qualified");   // keeps the existing "Application reply - qualified" email
+    var tags = BOOKED ? ["applied", "applied-after-booking"] : ["applied", route === "group" ? "apply-group-call" : "apply-" + route];
+    if (route === "private" && !BOOKED) tags.push("apply-qualified");   // keeps the existing "Application reply - qualified" email
     if (utm.utm_source) tags.push("src-" + utm.utm_source.toLowerCase().replace(/[^a-z0-9-]/g, ""));
     var text = summary(route);
     var jobs = [
@@ -205,7 +210,7 @@
       }, { "Content-Type": "application/json", "Authorization": "Bearer " + CONFIG.PUBLIC_KEY, "apikey": CONFIG.PUBLIC_KEY }),
       post(CONFIG.GHL_APPLY_WEBHOOK_URL, {
         first_name: v.first_name, last_name: v.last_name, email: v.email, phone: v.phone, title_company: v.title,
-        qualified: route === "own-pace" ? "no" : route, route: route,
+        qualified: BOOKED ? "booked" : route === "own-pace" ? "no" : route, route: BOOKED ? "booked" : route,
         revenue: v.revenue, format: v.format, start: v.start,
         goal_1: v.goals[0], goal_2: v.goals[1], goal_3: v.goals[2],
         application_summary: text, result_url: "",
@@ -221,6 +226,13 @@
   function result(route, isBot) {
     var name = esc(v.first_name);
     var html = top(100);
+    if (BOOKED && !isBot) {
+      html += '<p class="q-step">Application received</p>' +
+        '<h2 class="q-title">Thank you, ' + name + '.</h2>' +
+        '<p class="q-help">Your call is still booked. Rola will read your answers before you speak, so your time together goes straight to what you want to create.</p>' +
+        '<p class="small">Your link to join is in your calendar confirmation. To move the time, simply reply to that email.</p>';
+      root.innerHTML = '<div class="q-inner">' + html + '</div>'; window.scrollTo(0, 0); return;
+    }
     if (route === "private") {
       html += '<p class="q-step">Application received</p>' +
         '<h2 class="q-title">You\'re a fit, ' + name + '.</h2>' +
