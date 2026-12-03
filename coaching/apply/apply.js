@@ -3,9 +3,9 @@
   // Application for working with Rola (rebuilt 2026-12-01, approved flow in the ReLearn podcast session).
   // Five screens. Routes:
   //   call with Rola = $150K+ (any format, any timing; Rola 2026-12-03)
-  //   Founders Group = not qualified, unless "On my own" or "I'm exploring": warm screen (Ground & Clear + Group
+  //   Founders Group = under $150K who chose 1:1, group or either, any timing (Rola 2026-12-03): warm screen (Ground & Clear + Group
   //                    Manifesting Live), then the Founders Group email sequence (tag apply-group-call). No call.
-  //   own pace      = those two -> Ground & Clear + Group Manifesting Live
+  //   own pace      = under $150K who chose "On my own" -> Ground & Clear + Group Manifesting Live
   // Every application: alert email to Rola + GHL "Coaching Applications" webhook with route and source tags.
   var CONFIG = {
     EMAIL_FUNCTION_URL: "https://zyonpiskcpoiwhkgxdjp.supabase.co/functions/v1/send-transactional-email",
@@ -167,7 +167,7 @@
     var rev = Q[2].opts.indexOf(v.revenue), fmt = Q[3].opts.indexOf(v.format), when = Q[4].opts.indexOf(v.start);
     var qualified = rev >= 1; // $150K+ gets a call whatever the timing, "exploring" included (Rola 2026-12-03)
     if (qualified) return "private";
-    if (fmt === 3 || when === 4) return "own-pace"; // "On my own" or "I'm exploring for now" (Rola 2026-12-02)
+    if (fmt === 3) return "own-pace"; // only "On my own"; anyone who asked to work with Rola goes to the group (Rola 2026-12-03)
     return "group";                                 // everyone else is invited to Founders Group ($3K)
   }
 
