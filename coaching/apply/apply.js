@@ -2,7 +2,7 @@
   "use strict";
   // Application for working with Rola (rebuilt 2026-12-01, approved flow in the ReLearn podcast session).
   // Five screens. Routes:
-  //   call with Rola = $150K+ beginning within 3 months (any format)
+  //   call with Rola = $150K+ (any format, any timing; Rola 2026-12-03)
   //   Founders Group = not qualified, unless "On my own" or "I'm exploring": warm screen (Ground & Clear + Group
   //                    Manifesting Live), then the Founders Group email sequence (tag apply-group-call). No call.
   //   own pace      = those two -> Ground & Clear + Group Manifesting Live
@@ -166,7 +166,7 @@
 
   function decide() {
     var rev = Q[2].opts.indexOf(v.revenue), fmt = Q[3].opts.indexOf(v.format), when = Q[4].opts.indexOf(v.start);
-    var qualified = rev >= 1 && when <= 2; // $150K+ starting now, within 30 days or in 1 to 3 months (Rola 2026-12-02)
+    var qualified = rev >= 1; // $150K+ gets a call whatever the timing, "exploring" included (Rola 2026-12-03)
     if (qualified) return "private";
     if (fmt === 3 || when === 4) return "own-pace"; // "On my own" or "I'm exploring for now" (Rola 2026-12-02)
     return "group";                                 // everyone else is invited to Founders Group ($3K)
