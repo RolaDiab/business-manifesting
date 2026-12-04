@@ -3,8 +3,8 @@
   // Application for working with Rola (rebuilt 2026-12-01, approved flow in the ReLearn podcast session).
   // Five screens. Routes:
   //   call with Rola = $150K+ (any format, any timing; Rola 2026-12-03)
-  //   Founders Group = under $150K who chose 1:1, group or either, any timing (Rola 2026-12-03): warm screen (Ground & Clear + Group
-  //                    Manifesting Live), then the Founders Group email sequence (tag apply-group-call). No call.
+  //   Founders Group = under $150K who chose 1:1, group or either, any timing (Rola 2026-12-03): Founders Group call invite
+  //                    (calendar OCjut..., Rola 2026-12-04), then Ground & Clear + Group Manifesting Live, then the Founders Group emails.
   //   own pace      = under $150K who chose "On my own" -> Ground & Clear + Group Manifesting Live
   // Every application: alert email to Rola + GHL "Coaching Applications" webhook with route and source tags.
   var CONFIG = {
@@ -175,7 +175,7 @@
     return [
       "APPLICATION from businessmanifesting.com",
       BOOKED ? "ALREADY BOOKED A CALL. The form alone would have routed them to:" : null,
-      "ROUTE: " + (route === "private" ? "Call with Rola (shown the calendar). Wants: " + v.format : route === "group" ? "Founders Group (warm screen + Founders Group emails, no call)" : "Own pace (Ground & Clear + Group Manifesting Live)"),
+      "ROUTE: " + (route === "private" ? "Call with Rola (shown the calendar). Wants: " + v.format : route === "group" ? "Founders Group (shown the Founders Group call calendar + Founders Group emails)" : "Own pace (Ground & Clear + Group Manifesting Live)"),
       "",
       "Title and company: " + v.title,
       "Revenue or net worth: " + v.revenue,
@@ -242,12 +242,18 @@
     } else {
       html += '<p class="q-step">Application received</p>' +
         '<h2 class="q-title">Thank you, ' + name + '.</h2>' +
-        '<p class="q-help">Here\'s a beautiful place to begin, at your own pace.</p>' +
+        (route === "group"
+          ? '<p class="q-help">You\'re invited to a short call about the Founders Group.</p>' +
+            '<div class="card"><p class="eyebrow">Your invitation</p><h3>The Founders Group</h3><p>Twelve weeks of live coaching with Rola, with a small group of founders.</p><p>Choose a time for a 30-minute call to see if it\'s right for you.</p><a class="btn" id="group-call" href="' + withYou(CONFIG.GROUP_BOOKING_URL) + '" target="_blank" rel="noopener">Choose your time</a></div>' +
+            '<p class="q-help">While you wait, here\'s a beautiful place to begin.</p>'
+          : '<p class="q-help">Here\'s a beautiful place to begin, at your own pace.</p>') +
         '<div class="card"><p class="eyebrow">Begin today</p><h3>Ground &amp; Clear</h3><p>A 15-minute guided practice to ground your energy and clear the energy that may not be serving you.</p><a class="btn" href="' + CONFIG.GROUND_CLEAR_URL + '?utm_source=apply">See Ground &amp; Clear</a></div>' +
-        '<div class="card"><p class="eyebrow">Your invitation</p><h3>Group Manifesting Live</h3><p>Join Rola live, with your group, as she holds the vision with you.' + (route === "group" ? ' Rola will also share what\'s coming next for founders.' : '') + '</p>' + (seatOpen() ? '<button class="btn ghost" id="seat" type="button">Save my seat</button>' : '<a class="btn ghost" href="' + CONFIG.LIVE_URL + '?utm_source=apply">Save my seat</a>') + '<p id="seat-done" class="small" hidden>Your seat is saved for the next session. Your confirmation and Zoom link come by email.</p></div>' +
+        '<div class="card"><p class="eyebrow">' + (route === "group" ? 'Also for you' : 'Your invitation') + '</p><h3>Group Manifesting Live</h3><p>Join Rola live, with your group, as she holds the vision with you.' + (route === "group" ? ' Rola will also share what\'s coming next for founders.' : '') + '</p>' + (seatOpen() ? '<button class="btn ghost" id="seat" type="button">Save my seat</button>' : '<a class="btn ghost" href="' + CONFIG.LIVE_URL + '?utm_source=apply">Save my seat</a>') + '<p id="seat-done" class="small" hidden>Your seat is saved for the next session. Your confirmation and Zoom link come by email.</p></div>' +
         '<p class="small">You\'ll hear from Rola by email over the next few days. If your situation is different from what you shared, simply reply to that email. Rola reads every one.</p>';
     }
     root.innerHTML = '<div class="q-inner">' + html + '</div>';
+    var gc = document.getElementById("group-call");
+    if (gc) gc.onclick = function () { if (!isBot) track("apply_group_call"); };
     var seat = document.getElementById("seat");
     if (seat) seat.onclick = function () {
       seat.disabled = true;
