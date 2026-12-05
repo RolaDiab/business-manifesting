@@ -73,10 +73,10 @@
         </form>
         <div class="done" hidden>
           <p class="eyebrow">You're registered</p>
-          <p class="done-line">Welcome in, <span class="done-name"></span>. Your Zoom link and calendar invite are on their way to your inbox.</p>
+          <p class="done-line">Welcome in, <span class="done-name"></span>. Your Zoom link is on its way to your inbox.</p>
         </div>
       </div>
-      <p class="fine">Free. Your Zoom link and calendar invite arrive by email within a few minutes.</p>
+      <p class="fine">Free. Your Zoom link arrives by email within a few minutes.</p>
     </div>
 
     <div class="reg-box">
@@ -141,7 +141,7 @@
   <section class="live-faq">
     <h2>Before you join</h2>
     <h3>Is it really free?</h3><p>Yes. It's a gift to the community.</p>
-    <h3>How do I get the Zoom link?</h3><p><a href="#save-seat">Save your seat</a> and your Zoom link arrives by email right away, with a calendar invite. If you join the invitation list instead, you'll receive an invitation before each future session.</p>
+    <h3>How do I get the Zoom link?</h3><p><a href="#save-seat">Save your seat</a> and your Zoom link arrives by email right away. If you join the invitation list instead, you'll receive an invitation before each future session.</p>
     <h3>Will there be a replay?</h3><p>No. Group Manifesting Live happens live only, so be there live. Sessions are recorded for the archive and are not shared.</p>
     <h3>Do I need my camera on?</h3><p>Yes. Camera on is part of the experience, because the connection in your group depends on it. Participants who are off camera will be removed so your group stays whole.</p>
     <h3>What happens after?</h3><p>You'll receive a short follow-up note. You're welcome to explore more, including <a href="/coaching/apply/">group coaching for founders</a> and the <a href="/products/">programs</a>.</p>
@@ -170,27 +170,6 @@
   </section>
 
   <footer class="foot">Business Manifesting &copy; 2026 &nbsp;·&nbsp; <a href="/privacy/">Privacy</a> &nbsp;·&nbsp; <a href="/terms/">Terms</a></footer>
-  <script>
-  (function () {
-    // Swap the booking block for a "full" note when the Dec 8 session has no seats left.
-    // Fails open: on any error the Save my seat button stays.
-    var SESSION_END = Date.parse("2026-12-08T21:00:00+04:00");
-    var url = "https://backend.leadconnectorhq.com/calendars/cyjCw6Wr3d6KThhdRBmw/free-slots?startDate=" +
-      Date.parse("2026-12-07T00:00:00+04:00") + "&endDate=" + Date.parse("2026-12-09T00:00:00+04:00") + "&timezone=Asia/Dubai";
-    fetch(url).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
-      if (!d) return;
-      var day = d["2026-12-08"];
-      if (day && day.slots && day.slots.length) return;
-      var box = document.getElementById("save-seat");
-      var past = Date.now() > SESSION_END;
-      if (box) box.innerHTML = '<p class="eyebrow">' + (past ? "Next session" : "December 8 is full") + '</p>' +
-        '<p class="ns-times" style="margin:10px 0 0;">' + (past ? "The next date is coming soon. Leave your email below and your invitation arrives first." :
-        "Every seat for this session is taken. Leave your email below and your invitation to the next session arrives first.") + '</p>';
-      var c = document.getElementById("closing-book");
-      if (c) c.style.display = "none";
-    }).catch(function () {});
-  })();
-  </script>
   <script src="/site.js?v=41"></script>
   <script src="/nav.js?v=1"></script>
 </body>
