@@ -21,8 +21,8 @@
     SEAT_BOOKING_ENDS: "2026-12-08T21:00:00+04:00",
     LIVE_URL: "/live/",
     PRIVATE_BOOKING_URL: "https://api.leadconnectorhq.com/widget/booking/T5FW8VnbAbvoi3C1zAuA",
-    // Founders Group call calendar (30 min). While empty, the group screen says Rola will email a time.
-    GROUP_BOOKING_URL: "https://api.leadconnectorhq.com/widget/booking/OCjutB7cg1DJrEL0WPix",
+    // Founders Group call calendar: "Founders Group Call with Renas", 45 min, Mon-Fri 3-8pm Dubai (Rola 2026-12-05).
+    GROUP_BOOKING_URL: "https://api.leadconnectorhq.com/widget/booking/TIYf8lz1zfdSCZGeaKwO",
     GROUND_CLEAR_URL: "/products/ground-and-clear/"
   };
 
@@ -53,14 +53,16 @@
 
   var Q = [
     { key: "contact", title: "First, where should Rola reach you?", type: "contact" },
-    { key: "goals", title: "What are the three things you most want to create or change in the next 12 months?", help: "Please share all three.", type: "goals" },
+    { key: "goals", title: "What are your top three challenges right now?", help: "Please share all three.", type: "goals" },
+    { key: "win", title: "What one win would make this year feel like a success for you?", type: "win" },
     { key: "revenue", title: "Your annual business revenue, or personal net worth if higher (USD)", opts: ["Under $150K", "$150K to $500K", "$500K to $1M", "$1M to $10M", "$10M to $50M", "$50M+"] },
     { key: "format", title: "How would you like to work with Rola?", opts: ["Privately, one to one", "In a group with other founders", "I'm open to either", "On my own for now, with guided practices"] },
-    { key: "start", title: "If it's the right fit, when would you like to begin?", opts: ["Now", "Within 30 days", "In 1 to 3 months", "Later this year", "I'm exploring for now"] }
+    { key: "start", title: "If it's the right fit, when would you like to begin?", opts: ["Now", "Within 30 days", "In 1 to 3 months", "Later this year", "I'm exploring for now"] },
+    { key: "heard", title: "How did you hear about Rola?", opts: ["Podcast", "YouTube", "Instagram", "LinkedIn", "Mindvalley", "Referral", "Website", "Google search", "Other"] }
   ];
 
   var trapped = false; // the hidden "Website" field lives on screen 1, so remember it when that screen closes
-  var v = { first_name: "", last_name: "", title: "", email: "", phone: "", goals: ["", "", ""] };
+  var v = { first_name: "", last_name: "", title: "", email: "", phone: "", goals: ["", "", ""], win: "" };
   // Someone who booked a call without applying gets an email linking here with ?booked=1 and their details.
   // They finish the application, keep their call, and get no route emails or second calendar (Rola 2026-12-02).
   var BOOKED = params.get("booked") === "1";
@@ -97,9 +99,9 @@
       '<div class="hero-intro" style="margin-top:48px">' +
         '<p class="q-step">Apply to work with Rola</p>' +
         '<h1>Make success <span class="gold">inevitable.</span></h1>' +
-        '<p class="lede">Five quick questions. If it\'s a fit, you\'ll book a call with Rola right away.</p>' +
+        '<p class="lede">Seven quick questions. If it\'s a fit, you\'ll book your call right away.</p>' +
         '<button class="go" id="start" type="button">Start</button>' +
-        '<p class="small">Takes about 2 minutes.</p>' +
+        '<p class="small">Takes about 3 minutes.</p>' +
       '</div></div>';
     document.getElementById("start").onclick = function () { shownAt = Date.now(); step = 1; render(); track("apply_start"); };
   }
@@ -120,8 +122,11 @@
         '<p class="small">Used only to reply to you. See our <a href="/privacy/" target="_blank" rel="noopener">Privacy Policy</a>.</p>';
     } else if (q.type === "goals") {
       body = [0, 1, 2].map(function (i) {
-        return '<label class="fld">' + (i + 1) + '<input id="g' + i + '" maxlength="300" value="' + esc(v.goals[i]) + '"' + (i ? '' : ' placeholder="e.g. A team that leads without me"') + '></label>';
+        return '<label class="fld">' + (i + 1) + '<input id="g' + i + '" maxlength="300" value="' + esc(v.goals[i]) + '"' + (i ? '' : ' placeholder="e.g. Every decision still runs through me"') + '></label>';
       }).join("") +
+        '<div class="nav-row"><button class="back" id="back" type="button">Back</button><button class="go" id="next" type="button">Continue</button></div>';
+    } else if (q.type === "win") {
+      body = '<label class="fld">Your one win<input id="win" maxlength="300" placeholder="e.g. Hire a leader so I can step out of operations" value="' + esc(v.win) + '"></label>' +
         '<div class="nav-row"><button class="back" id="back" type="button">Back</button><button class="go" id="next" type="button">Continue</button></div>';
     } else {
       body = q.opts.map(function (o, i) { return '<button class="choice' + (v[q.key] === o ? " on" : "") + '" type="button" data-i="' + i + '">' + esc(o) + '</button>'; }).join("") +
@@ -151,6 +156,9 @@
         if (!v.last_name) return render("Please add your last name.");
         if (!v.title) return render("Please add your title and company.");
         if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.email)) return render("Please add a valid email.");
+      } else if (q.type === "win") {
+        v.win = document.getElementById("win").value.trim().slice(0, 300);
+        if (!v.win) return render("Please share your one win.");
       } else {
         v.goals = [0, 1, 2].map(function (i) { return document.getElementById("g" + i).value.trim().slice(0, 300); });
         if (v.goals.filter(Boolean).length < 3) return render("Please share all three.");
@@ -164,11 +172,12 @@
   function next() { if (step < Q.length) { step += 1; render(); window.scrollTo(0, 0); } else { finish(); } }
 
   function decide() {
-    var rev = Q[2].opts.indexOf(v.revenue), fmt = Q[3].opts.indexOf(v.format), when = Q[4].opts.indexOf(v.start);
+    var opts = function (k) { return Q.filter(function (q) { return q.key === k; })[0].opts; };
+    var rev = opts("revenue").indexOf(v.revenue), fmt = opts("format").indexOf(v.format), when = opts("start").indexOf(v.start);
     var qualified = rev >= 1; // $150K+ gets a call whatever the timing, "exploring" included (Rola 2026-12-03)
     if (qualified) return "private";
     if (fmt === 3) return "own-pace"; // only "On my own"; anyone who asked to work with Rola goes to the group (Rola 2026-12-03)
-    return "group";                                 // everyone else is invited to Founders Group ($3K)
+    return "group";                                 // everyone else is invited to Founders Group (call with Renas)
   }
 
   function summary(route) {
@@ -182,8 +191,11 @@
       "Wants to work: " + v.format,
       "Wants to begin: " + v.start,
       "",
-      "Next 12 months:",
+      "Top three challenges:",
       "1. " + v.goals[0], "2. " + v.goals[1], "3. " + v.goals[2],
+      "",
+      "One win this year: " + v.win,
+      "Heard about Rola: " + v.heard,
       "",
       "Source: " + source + (utm.utm_campaign ? " / " + utm.utm_campaign : "")
     ].filter(function (l) { return l !== null; }).join("\n");
@@ -212,7 +224,7 @@
         first_name: v.first_name, last_name: v.last_name, email: v.email, phone: v.phone, title_company: v.title,
         qualified: BOOKED ? "booked" : route === "own-pace" ? "no" : route, route: BOOKED ? "booked" : route,
         revenue: v.revenue, format: v.format, start: v.start,
-        goal_1: v.goals[0], goal_2: v.goals[1], goal_3: v.goals[2],
+        goal_1: v.goals[0], goal_2: v.goals[1], goal_3: v.goals[2], one_win: v.win, heard_from: v.heard,
         application_summary: text, result_url: "",
         utm_source: utm.utm_source || "direct", utm_medium: utm.utm_medium, utm_campaign: utm.utm_campaign,
         tags: tags.join(",")
@@ -244,7 +256,7 @@
         '<h2 class="q-title">Thank you, ' + name + '.</h2>' +
         (route === "group"
           ? '<p class="q-help">You\'re invited to a short call about the Founders Group.</p>' +
-            '<div class="card"><p class="eyebrow">Your invitation</p><h3>The Founders Group</h3><p>Twelve weeks of live coaching with Rola, with a small group of founders.</p><p>Choose a time for a 30-minute call to see if it\'s right for you.</p><a class="btn" id="group-call" href="' + withYou(CONFIG.GROUP_BOOKING_URL) + '" target="_blank" rel="noopener">Choose your time</a></div>' +
+            '<div class="card"><p class="eyebrow">Your invitation</p><h3>The Founders Group</h3><p>Twelve weeks of live coaching with Rola, with a small group of founders.</p><p>Choose a time for a 45-minute call with our team to see if it\'s right for you.</p><a class="btn" id="group-call" href="' + withYou(CONFIG.GROUP_BOOKING_URL) + '" target="_blank" rel="noopener">Choose your time</a></div>' +
             '<p class="q-help">While you wait, here\'s a beautiful place to begin.</p>'
           : '<p class="q-help">Here\'s a beautiful place to begin, at your own pace.</p>') +
         '<div class="card"><p class="eyebrow">Begin today</p><h3>Ground &amp; Clear</h3><p>A 15-minute guided practice to ground your energy and clear the energy that may not be serving you.</p><a class="btn" href="' + CONFIG.GROUND_CLEAR_URL + '?utm_source=apply">See Ground &amp; Clear</a></div>' +
