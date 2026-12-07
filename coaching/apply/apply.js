@@ -51,18 +51,35 @@
     } catch (e) {}
   }
 
-  var Q = [
+  var Q = [  // default set (1:1 coaching)
     { key: "contact", title: "First, where should Rola reach you?", type: "contact" },
     { key: "goals", title: "What are your top three challenges right now?", help: "Please share all three.", type: "goals" },
-    { key: "win", title: "What one win would make this year feel like a success for you?", type: "win" },
+    { key: "win", title: "What one win would make this year feel like a success for you?", type: "text", ph: "e.g. Hire a leader so I can step out of operations" },
     { key: "revenue", title: "Your annual business revenue, or personal net worth if higher (USD)", opts: ["Under $150K", "$150K to $500K", "$500K to $1M", "$1M to $10M", "$10M to $50M", "$50M+"] },
     { key: "format", title: "How would you like to work with Rola?", opts: ["Privately, one to one", "In a group with other founders", "I'm open to either", "On my own for now, with guided practices"] },
     { key: "start", title: "If it's the right fit, when would you like to begin?", opts: ["Now", "Within 30 days", "In 1 to 3 months", "Later this year", "I'm exploring for now"] },
     { key: "heard", title: "How did you hear about Rola?", opts: ["Podcast", "YouTube", "Instagram", "LinkedIn", "Mindvalley", "Referral", "Website", "Google search", "Other"] }
   ];
 
+  // Founders page "Book a call" (utm_source=founders) gets a longer qualifying set (Rola 2026-12-07).
+  var FOUNDERS = utm.utm_source.toLowerCase() === "founders";
+  if (FOUNDERS) Q = [
+    { key: "contact", title: "First, where should we reach you?", type: "contact" },
+    { key: "role", title: "What's your role?", opts: ["Founder / CEO", "Co-founder", "Executive", "Solo business owner", "Other"] },
+    { key: "business", title: "What does your business do?", help: "One line is enough.", type: "text", ph: "e.g. B2B software for logistics companies" },
+    { key: "years", title: "How long have you been in business?", opts: ["Under 1 year", "1 to 3 years", "3 to 10 years", "10+ years"] },
+    { key: "team", title: "How big is your team?", opts: ["Just me", "2 to 10", "11 to 50", "50+"] },
+    { key: "revenue", title: "Your annual business revenue (USD)", opts: ["Under $150K", "$150K to $500K", "$500K to $1M", "$1M to $10M", "$10M+"] },
+    { key: "income", title: "Your personal annual income (USD)", opts: ["Under $100K", "$100K to $250K", "$250K to $500K", "$500K to $1M", "$1M+"] },
+    { key: "goals", title: "What are your top three challenges right now?", help: "Please share all three.", type: "goals" },
+    { key: "win", title: "What one win would make this year feel like a success for you?", type: "text", ph: "e.g. Hire a leader so I can step out of operations" },
+    { key: "coached", title: "Have you invested in coaching before?", opts: ["No", "Yes, under $5K", "Yes, $5K to $20K", "Yes, $20K+"] },
+    { key: "ready", title: "If it's the right fit, are you ready to invest $3,500 to $5,500 in the next 30 days?", opts: ["Yes", "I'd need to talk to my partner first", "Not right now"] },
+    { key: "heard", title: "How did you hear about Rola?", opts: ["Podcast", "YouTube", "Instagram", "LinkedIn", "Mindvalley", "Referral", "Website", "Google search", "Other"] }
+  ];
+
   var trapped = false; // the hidden "Website" field lives on screen 1, so remember it when that screen closes
-  var v = { first_name: "", last_name: "", title: "", email: "", phone: "", goals: ["", "", ""], win: "" };
+  var v = { first_name: "", last_name: "", title: "", email: "", phone: "", goals: ["", "", ""], win: "", business: "" };
   // Someone who booked a call without applying gets an email linking here with ?booked=1 and their details.
   // They finish the application, keep their call, and get no route emails or second calendar (Rola 2026-12-02).
   var BOOKED = params.get("booked") === "1";
@@ -97,11 +114,11 @@
     step = 0;
     root.innerHTML = '<div class="q-inner">' + top(null) +
       '<div class="hero-intro" style="margin-top:48px">' +
-        '<p class="q-step">Apply to work with Rola</p>' +
+        '<p class="q-step">' + (FOUNDERS ? 'The Founders Group' : 'Apply to work with Rola') + '</p>' +
         '<h1>Make success <span class="gold">inevitable.</span></h1>' +
-        '<p class="lede">Seven quick questions. If it\'s a fit, you\'ll book your call right away.</p>' +
+        '<p class="lede">' + Q.length + ' quick questions. If it\'s a fit, you\'ll book your call right away.</p>' +
         '<button class="go" id="start" type="button">Start</button>' +
-        '<p class="small">Takes about 3 minutes.</p>' +
+        '<p class="small">Takes about ' + (FOUNDERS ? 4 : 3) + ' minutes.</p>' +
       '</div></div>';
     document.getElementById("start").onclick = function () { shownAt = Date.now(); step = 1; render(); track("apply_start"); };
   }
@@ -125,8 +142,8 @@
         return '<label class="fld">' + (i + 1) + '<input id="g' + i + '" maxlength="300" value="' + esc(v.goals[i]) + '"' + (i ? '' : ' placeholder="e.g. Every decision still runs through me"') + '></label>';
       }).join("") +
         '<div class="nav-row"><button class="back" id="back" type="button">Back</button><button class="go" id="next" type="button">Continue</button></div>';
-    } else if (q.type === "win") {
-      body = '<label class="fld">Your one win<input id="win" maxlength="300" placeholder="e.g. Hire a leader so I can step out of operations" value="' + esc(v.win) + '"></label>' +
+    } else if (q.type === "text") {
+      body = '<label class="fld">' + (q.key === "win" ? "Your one win" : "Your answer") + '<input id="txt" maxlength="300" placeholder="' + esc(q.ph || "") + '" value="' + esc(v[q.key]) + '"></label>' +
         '<div class="nav-row"><button class="back" id="back" type="button">Back</button><button class="go" id="next" type="button">Continue</button></div>';
     } else {
       body = q.opts.map(function (o, i) { return '<button class="choice' + (v[q.key] === o ? " on" : "") + '" type="button" data-i="' + i + '">' + esc(o) + '</button>'; }).join("") +
@@ -156,9 +173,9 @@
         if (!v.last_name) return render("Please add your last name.");
         if (!v.title) return render("Please add your title and company.");
         if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.email)) return render("Please add a valid email.");
-      } else if (q.type === "win") {
-        v.win = document.getElementById("win").value.trim().slice(0, 300);
-        if (!v.win) return render("Please share your one win.");
+      } else if (q.type === "text") {
+        v[q.key] = document.getElementById("txt").value.trim().slice(0, 300);
+        if (!v[q.key]) return render(q.key === "win" ? "Please share your one win." : "Please add a short answer.");
       } else {
         v.goals = [0, 1, 2].map(function (i) { return document.getElementById("g" + i).value.trim().slice(0, 300); });
         if (v.goals.filter(Boolean).length < 3) return render("Please share all three.");
@@ -172,7 +189,7 @@
   function next() { if (step < Q.length) { step += 1; render(); window.scrollTo(0, 0); } else { finish(); } }
 
   function decide() {
-    var opts = function (k) { return Q.filter(function (q) { return q.key === k; })[0].opts; };
+    var opts = function (k) { var q = Q.filter(function (q) { return q.key === k; })[0]; return q ? q.opts : []; };
     var rev = opts("revenue").indexOf(v.revenue), fmt = opts("format").indexOf(v.format), when = opts("start").indexOf(v.start);
     var qualified = rev >= 1; // $150K+ gets a call whatever the timing, "exploring" included (Rola 2026-12-03)
     if (qualified) return "private";
@@ -184,12 +201,20 @@
     return [
       "APPLICATION from businessmanifesting.com",
       BOOKED ? "ALREADY BOOKED A CALL. The form alone would have routed them to:" : null,
-      "ROUTE: " + (route === "private" ? "Call with Rola (shown the calendar). Wants: " + v.format : route === "group" ? "Founders Group (shown the Founders Group call calendar + Founders Group emails)" : "Own pace (Ground & Clear + Group Manifesting Live)"),
+      "ROUTE: " + (route === "private" ? "Call with Rola (shown the calendar)." + (v.format ? " Wants: " + v.format : "") : route === "group" ? "Founders Group (shown the Founders Group call calendar + Founders Group emails)" : "Own pace (Ground & Clear + Group Manifesting Live)"),
       "",
       "Title and company: " + v.title,
-      "Revenue or net worth: " + v.revenue,
-      "Wants to work: " + v.format,
-      "Wants to begin: " + v.start,
+      FOUNDERS ? "FROM THE FOUNDERS PAGE" : null,
+      FOUNDERS ? "Role: " + v.role : null,
+      FOUNDERS ? "Business: " + v.business : null,
+      FOUNDERS ? "In business: " + v.years : null,
+      FOUNDERS ? "Team size: " + v.team : null,
+      (FOUNDERS ? "Business revenue: " : "Revenue or net worth: ") + v.revenue,
+      FOUNDERS ? "Personal income: " + v.income : null,
+      FOUNDERS ? "Coaching invested before: " + v.coached : null,
+      FOUNDERS ? "Ready to invest $3,500 to $5,500 in 30 days: " + v.ready : null,
+      FOUNDERS ? null : "Wants to work: " + v.format,
+      FOUNDERS ? null : "Wants to begin: " + v.start,
       "",
       "Top three challenges:",
       "1. " + v.goals[0], "2. " + v.goals[1], "3. " + v.goals[2],
@@ -223,7 +248,9 @@
       post(CONFIG.GHL_APPLY_WEBHOOK_URL, {
         first_name: v.first_name, last_name: v.last_name, email: v.email, phone: v.phone, title_company: v.title,
         qualified: BOOKED ? "booked" : route === "own-pace" ? "no" : route, route: BOOKED ? "booked" : route,
-        revenue: v.revenue, format: v.format, start: v.start,
+        revenue: v.revenue, format: v.format || "", start: v.start || "",
+        role: v.role || "", business: v.business || "", years_in_business: v.years || "", team_size: v.team || "",
+        personal_income: v.income || "", coaching_invested: v.coached || "", ready_to_invest: v.ready || "",
         goal_1: v.goals[0], goal_2: v.goals[1], goal_3: v.goals[2], one_win: v.win, heard_from: v.heard,
         application_summary: text, result_url: "",
         utm_source: utm.utm_source || "direct", utm_medium: utm.utm_medium, utm_campaign: utm.utm_campaign,
