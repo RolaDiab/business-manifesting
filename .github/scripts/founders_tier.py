@@ -1,7 +1,7 @@
 """Set founders/tier.json from GoHighLevel seats left.
 Tier 1 while "Pay in full, $3,500" has seats; tier 2 while "Pay in full, $4,500 (seats 11-20)" has seats; else tier 3.
 Needs env GHL_TOKEN (read-only Private Integration token, products scope). Never moves backwards."""
-import json, os, sys, urllib.request
+import json, os, sys, urllib.request, urllib.error
 
 LOCATION = "lEqWwjtkibEh35SiVbMP"
 PRODUCT = "6b0fcea84f26f15a100dca66"  # Founders Group
@@ -9,8 +9,12 @@ URL = f"https://services.leadconnectorhq.com/products/{PRODUCT}/price?locationId
 PATH = "founders/tier.json"
 
 req = urllib.request.Request(URL, headers={"Authorization": "Bearer " + os.environ["GHL_TOKEN"],
-                                           "Version": "2021-07-28", "Accept": "application/json"})
-data = json.load(urllib.request.urlopen(req, timeout=30))
+                                           "Version": "2021-07-28", "Accept": "application/json",
+                                           "User-Agent": "founders-tier/1.0"})  # default Python UA is blocked (Cloudflare 1010)
+try:
+    data = json.load(urllib.request.urlopen(req, timeout=30))
+except urllib.error.HTTPError as e:
+    sys.exit(f"GHL said {e.code}: {e.read()[:300]!r}")
 prices = data.get("prices") or data.get("data") or []
 
 def seats_left(amount):
