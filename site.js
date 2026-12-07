@@ -19,6 +19,11 @@
     PUBLIC_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp5b25waXNrY3BvaXdoa2d4ZGpwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Njg2NTM0MDgsImV4cCI6MjA4NDIyOTQwOH0.2AdGgTflahS0Y_jO66BmH4b8n5PwDp-0wtQPtFPh_BI"
   };
 
+  // Group Manifesting session switch: Dec 8 until the Dec 8 call ends (9 PM Dubai), then Dec 29 (Rola 2026-12-07).
+  var GM_DEC29 = Date.now() >= Date.parse("2026-12-08T21:00:00+04:00");
+  var GM_TAG = GM_DEC29 ? "live-register-dec29" : "live-register-dec8";
+  var GM_LABEL = GM_DEC29 ? "DEC 29" : "DEC 8";
+
   var params = new URLSearchParams(location.search);
   var source = params.get("utm_source") || (document.referrer ? new URL(document.referrer).hostname : "direct");
 
@@ -31,7 +36,7 @@
         templateName: "application-submission",
         templateData: {
           name: v.first_name + " " + v.last_name, email: v.email, phone: "", role: "Not given",
-          message: (list === "live" ? "LIVE LIST" : list === "live-register" ? "GROUP MANIFESTING DEC 8 REGISTRATION" : list.toUpperCase() + " WAITLIST") + " signup from businessmanifesting.com" + location.pathname + ". Source: " + source + "."
+          message: (list === "live" ? "LIVE LIST" : list === "live-register" ? "GROUP MANIFESTING " + GM_LABEL + " REGISTRATION" : list.toUpperCase() + " WAITLIST") + " signup from businessmanifesting.com" + location.pathname + ". Source: " + source + "."
         }
       }),
       keepalive: true
@@ -41,7 +46,7 @@
       jobs.push(fetch(hook, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ first_name: v.first_name, last_name: v.last_name, email: v.email, list: list, utm_source: source, tags: list === "live" ? "manifesting-live" : list === "live-register" ? "manifesting-live,live-register-dec8" : list + "-waitlist" }),
+        body: JSON.stringify({ first_name: v.first_name, last_name: v.last_name, email: v.email, list: list, utm_source: source, tags: list === "live" ? "manifesting-live" : list === "live-register" ? "manifesting-live," + GM_TAG : list + "-waitlist" }),
         keepalive: true
       }).catch(function () {}));
     }
