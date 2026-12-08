@@ -417,12 +417,12 @@
        row:'Seats 11&ndash;20: $4,500, paid in full. Then $5,000.',rowb:'$4,500',
        srow:'Prefer to split it? $5,000 in 2 monthly payments of $2,500.',srowb:'2 &times; $2,500',
        lede:'Seats 11&ndash;20 join at $4,500, paid in full.'},
-    3:{buy:['Join the Founders Group · $5,000',L+'6b16f7bf5655bbe50c8cdb7c'],split:SPLIT,
-       meta:'$5,000, paid in full, or 2 payments of $2,500',label:'Your investment',
-       full:'Join for $5,000, paid in full, or in 2 payments of $2,500. Not sure yet? Book a 45-minute call with our team first.',
+    3:{buy:['Join the Founders Group · $5,000',L+'6b16f7bf5655bbe50c8cdb7c'],split:['$5,500 in 2 payments',L+'6b17aa1d5655bbe50c8cde88'],
+       meta:'$5,000, paid in full, or $5,500 in 2 payments of $2,750',label:'Your investment',
+       full:'Join for $5,000, paid in full, or $5,500 in 2 payments of $2,750. Not sure yet? Book a 45-minute call with our team first.',
        row:'$5,000, paid in full.',rowb:'$5,000',
-       srow:'Prefer to split it? 2 monthly payments of $2,500.',srowb:'2 &times; $2,500',
-       lede:'Join at $5,000, paid in full, or in 2 payments of $2,500.'}
+       srow:'Prefer to split it? $5,500 in 2 monthly payments of $2,750.',srowb:'2 &times; $2,750',
+       lede:'Join at $5,000, paid in full, or $5,500 in 2 payments of $2,750.'}
   };
   fetch('/founders/tier.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
     var t=T[d&&d.tier]; if(!t) return;
