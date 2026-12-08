@@ -76,7 +76,7 @@
     { key: "goals", title: "What are your top three challenges right now?", help: "Please share all three.", type: "goals" },
     { key: "win", title: "What one win would make this year feel like a success for you?", type: "text", ph: "e.g. Hire a leader so I can step out of operations" },
     { key: "coached", title: "Have you invested in coaching before?", opts: ["No", "Yes, under $5K", "Yes, $5K to $20K", "Yes, $20K+"] },
-    { key: "ready", title: "If it's the right fit, are you ready to invest $3,500 to $5,500 in the next 30 days?", opts: ["Yes", "I'd need to talk to my partner first", "Not right now"] },
+    { key: "ready", title: "If it's the right fit, are you ready to invest $3,500 to $5,000 in the next 30 days?", opts: ["Yes", "I'd need to talk to my partner first", "Not right now"] },
     { key: "heard", title: "How did you hear about Rola?", opts: ["Podcast", "YouTube", "Instagram", "LinkedIn", "Mindvalley", "Referral", "Website", "Google search", "Other"] }
   ];
 
@@ -214,7 +214,7 @@
       (FOUNDERS ? "Business revenue: " : "Revenue or net worth: ") + v.revenue,
       FOUNDERS ? "Personal income: " + v.income : null,
       FOUNDERS ? "Coaching invested before: " + v.coached : null,
-      FOUNDERS ? "Ready to invest $3,500 to $5,500 in 30 days: " + v.ready : null,
+      FOUNDERS ? "Ready to invest $3,500 to $5,000 in 30 days: " + v.ready : null,
       FOUNDERS ? null : "Wants to work: " + v.format,
       FOUNDERS ? null : "Wants to begin: " + v.start,
       "",
