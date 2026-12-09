@@ -284,40 +284,8 @@
     <a class="btn btn-gold-cta" data-fg="buy" href="https://link.fastpaydirect.com/payment-link/6b0feba221a48a3872d2b496">Join the Founders Group · $3,500</a>
     <p class="f-alt">Not sure yet? <a href="/coaching/apply/?utm_source=founders">Book a call</a></p>
     <p class="f-alt">Prefer to split it? <a data-fg="split" href="https://link.fastpaydirect.com/payment-link/6b1684db5655bbe50c8cd944">$4,000 in 2 payments</a></p>
-    <p class="lede" style="margin-top:28px;">Not sure yet? Tell us what you&rsquo;re building, and Rola will reply.</p>
-    <form id="apply-form" class="apply-form inquiry-form" novalidate>
-      <div class="two">
-        <label>First name<input name="first_name" type="text" autocomplete="given-name" maxlength="60"></label>
-        <label>Last name<input name="last_name" type="text" autocomplete="family-name" maxlength="60"></label>
-      </div>
-      <label>Email<input name="email" type="email" autocomplete="email" maxlength="255"></label>
-      <label>Which way do you want to join?
-        <select name="tier">
-          <option value="">Choose one</option>
-          <option value="Group">Founders Group</option>
-          <option value="Not sure">Not sure yet</option>
-        </select>
-      </label>
-      <label>Where is your business or project today?
-        <select name="stage">
-          <option value="">Choose one</option>
-          <option>I have an idea and haven't launched yet</option>
-          <option>I'm working on a project, not a business yet</option>
-          <option>I've launched in the last year</option>
-          <option>I've been in business 1 to 3 years</option>
-          <option>I've been in business more than 3 years</option>
-        </select>
-      </label>
-      <label>What are you building, and what feels like it&rsquo;s holding you back?<textarea name="building" rows="4" maxlength="1500"></textarea></label>
-      <input class="f-trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <label class="consent"><input name="consent" type="checkbox"> Rola Diab may contact me about Business Manifesting for Founders and send occasional emails. Unsubscribe anytime. <a href="/privacy/" target="_blank" rel="noopener">Privacy Policy</a></label>
-      <p class="error" id="apply-error" role="alert"></p>
-      <button type="submit">Send</button>
-    </form>
-    <div class="done" id="apply-done" hidden>
-      <p class="eyebrow">Application received</p>
-      <p class="done-line">Thank you, <span id="done-name"></span>. Rola will be in touch with next steps for the February 9 group.</p>
-    </div>
+    <p class="lede" style="margin-top:28px;">Not sure yet? Apply for a call. It takes two minutes.</p>
+    <a class="btn" href="/coaching/apply/?utm_source=founders">Apply for a call</a>
   </section>
 
   <p class="f-small">Results depend on your effort, your business and your market. This program offers coaching and education. Apart from the two-call refund, it makes no financial, legal or business guarantees.</p>
@@ -325,83 +293,6 @@
   <footer class="foot">Business Manifesting &copy; 2026 &nbsp;·&nbsp; <a href="/privacy/">Privacy</a> &nbsp;·&nbsp; <a href="/terms/">Terms</a></footer>
   <script>(function(){var v=document.getElementById("kash-video");if(!v)return;function go(){if(!v.controls){v.removeAttribute("role");v.controls=true;v.play();}}v.addEventListener("click",go);v.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}});})();</script>
 
-  <script>
-  // Applications: (1) lead alert email to Rola via the convictioncode.com email function (same as site.js),
-  // (2) GoHighLevel inbound webhook. It currently points at the Group Coaching Waitlist workflow (tags group-waitlist).
-  // Swap GHL_WEBHOOK_URL for a dedicated group program workflow when it exists.
-  (function () {
-    var CONFIG = {
-      GHL_WEBHOOK_URL: "https://services.leadconnectorhq.com/hooks/lEqWwjtkibEh35SiVbMP/webhook-trigger/19128bc3-55c3-4f53-9a31-e54405792812",
-      EMAIL_FUNCTION_URL: "https://zyonpiskcpoiwhkgxdjp.supabase.co/functions/v1/send-transactional-email",
-      PUBLIC_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp5b25waXNrY3BvaXdoa2d4ZGpwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Njg2NTM0MDgsImV4cCI6MjA4NDIyOTQwOH0.2AdGgTflahS0Y_jO66BmH4b8n5PwDp-0wtQPtFPh_BI"
-    };
-    var form = document.getElementById("apply-form");
-    var err = document.getElementById("apply-error");
-    var loadedAt = Date.now();
-    var params = new URLSearchParams(location.search);
-    var source = params.get("utm_source") || (document.referrer ? new URL(document.referrer).hostname : "direct");
-
-    function looksLikeBot(v) {
-      if (form.website.value) return true;
-      if (Date.now() - loadedAt < 3000) return true;
-      var names = (v.first_name + " " + v.last_name).split(/\s+/);
-      if (names.some(function (w) { return (w.slice(1).match(/[A-Z]/g) || []).length >= 2; })) return true;
-      return false;
-    }
-
-    function send(v) {
-      var jobs = [];
-      jobs.push(fetch(CONFIG.EMAIL_FUNCTION_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "apikey": CONFIG.PUBLIC_KEY, "Authorization": "Bearer " + CONFIG.PUBLIC_KEY },
-        body: JSON.stringify({
-          templateName: "application-submission",
-          templateData: {
-            name: v.first_name + " " + v.last_name, email: v.email, phone: "", role: v.stage,
-            message: "BUSINESS MANIFESTING FOR FOUNDERS APPLICATION (Feb 9, 2027) from businessmanifesting.com/founders/. Source: " + source + ". Tier: " + v.tier + ". Stage: " + v.stage + ". Building: " + v.building
-          }
-        }),
-        keepalive: true
-      }).catch(function () {}));
-      if (CONFIG.GHL_WEBHOOK_URL) {
-        jobs.push(fetch(CONFIG.GHL_WEBHOOK_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ first_name: v.first_name, last_name: v.last_name, email: v.email, list: "founders", tier: v.tier, stage: v.stage, building: v.building, utm_source: source, tags: "founders-feb-2027" }),
-          keepalive: true
-        }).catch(function () {}));
-      }
-      return Promise.race([Promise.all(jobs), new Promise(function (r) { setTimeout(r, 4000); })]);
-    }
-
-    Array.prototype.forEach.call(document.querySelectorAll("a[data-tier]"), function (a) {
-      a.addEventListener("click", function () { form.tier.value = a.getAttribute("data-tier"); });
-    });
-
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var v = {
-        first_name: form.first_name.value.trim(), last_name: form.last_name.value.trim(), email: form.email.value.trim(),
-        tier: form.tier.value, stage: form.stage.value, building: form.building.value.trim()
-      };
-      err.textContent = "";
-      if (!v.first_name) { err.textContent = "Please add your first name."; return; }
-      if (!v.last_name) { err.textContent = "Please add your last name."; return; }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) { err.textContent = "Please add a valid email."; return; }
-      if (!v.tier) { err.textContent = "Please choose one."; return; }
-      if (!v.stage) { err.textContent = "Please choose where your business or project is today."; return; }
-      if (!v.building) { err.textContent = "Please tell us a little about what you're building."; return; }
-      if (!form.consent.checked) { err.textContent = "Please tick the box so Rola can contact you."; return; }
-      var btn = form.querySelector("button");
-      btn.disabled = true; btn.textContent = "Sending...";
-      (looksLikeBot(v) ? Promise.resolve() : send(v)).then(function () {
-        document.getElementById("done-name").textContent = v.first_name;
-        form.hidden = true;
-        document.getElementById("apply-done").hidden = false;
-      });
-    });
-  })();
-  </script>
   <script src="/nav.js?v=1"></script>
 <script>
 /* Founders price steps: $3,500 (seats 1-10), $4,500 (seats 11-20), then $5,000. founders/tier.json is updated by

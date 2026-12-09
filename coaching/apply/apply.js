@@ -21,10 +21,9 @@
     SEAT_BOOKING_ENDS: "2026-12-08T21:00:00+04:00",
     LIVE_URL: "/live/",
     PRIVATE_BOOKING_URL: "https://api.leadconnectorhq.com/widget/booking/T5FW8VnbAbvoi3C1zAuA",
-    // Founders Group call calendar: "Founders Group Call with Renas", 45 min, Mon-Fri 3-8pm Dubai (Rola 2026-12-05).
-    // Paused Renas's calendar (Rola 2026-12-08): Founders Group calls book on Rola's calendar for now.
-    // Renas calendar: https://api.leadconnectorhq.com/widget/booking/TIYf8lz1zfdSCZGeaKwO
-    GROUP_BOOKING_URL: "https://api.leadconnectorhq.com/widget/booking/T5FW8VnbAbvoi3C1zAuA",
+    // Founders Group call = Renas's calendar "Founders Call with Renas Dean" (KhkXz..., assigned to Renas), 45 min.
+    // Rola 2026-12-09: under $150K go to Renas, $150K+ go to Rola. Do not point this at a Rola calendar.
+    GROUP_BOOKING_URL: "https://api.leadconnectorhq.com/widget/booking/KhkXz09AOHBTKeOdFhMN",
     GROUND_CLEAR_URL: "/products/ground-and-clear/"
   };
 
@@ -285,7 +284,7 @@
         '<h2 class="q-title">Thank you, ' + name + '.</h2>' +
         (route === "group"
           ? '<p class="q-help">You\'re invited to a short call about the Founders Group.</p>' +
-            '<div class="card"><p class="eyebrow">Your invitation</p><h3>The Founders Group</h3><p>Twelve weeks of live coaching with Rola, with a small group of founders.</p><p>Choose a time for a call with Rola to see if it\'s right for you.</p><a class="btn" id="group-call" href="' + withYou(CONFIG.GROUP_BOOKING_URL) + '" target="_blank" rel="noopener">Choose your time</a></div>' +
+            '<div class="card"><p class="eyebrow">Your invitation</p><h3>The Founders Group</h3><p>Twelve weeks of live coaching with Rola, with a small group of founders.</p><p>Choose a time for a 45-minute call with Renas from Rola\'s team to see if it\'s right for you.</p><a class="btn" id="group-call" href="' + withYou(CONFIG.GROUP_BOOKING_URL) + '" target="_blank" rel="noopener">Choose your time</a></div>' +
             '<p class="q-help">While you wait, here\'s a beautiful place to begin.</p>'
           : '<p class="q-help">Here\'s a beautiful place to begin, at your own pace.</p>') +
         '<div class="card"><p class="eyebrow">Begin today</p><h3>Ground &amp; Clear</h3><p>A 15-minute guided practice to ground your energy and clear the energy that may not be serving you.</p><a class="btn" href="' + CONFIG.GROUND_CLEAR_URL + '?utm_source=apply">See Ground &amp; Clear</a></div>' +
