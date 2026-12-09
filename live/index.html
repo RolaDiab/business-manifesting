@@ -58,7 +58,7 @@
 
     <div class="next-session" id="save-seat">
       <p class="eyebrow">Next session</p>
-      <p class="ns-date">Tuesday, December 8</p>
+      <p class="ns-date">Tuesday, December 29</p>
       <p class="ns-times">8pm Dubai &nbsp;·&nbsp; 4pm London &nbsp;·&nbsp; 11am New York &nbsp;·&nbsp; 8am Los Angeles</p>
       <div class="signup" data-list="live-register">
         <form novalidate>
@@ -66,7 +66,7 @@
             <input name="first_name" type="text" placeholder="First name" autocomplete="given-name" aria-label="First name" required>
             <input name="last_name" type="text" placeholder="Last name" autocomplete="family-name" aria-label="Last name" required>
             <input name="email" type="email" placeholder="Email" autocomplete="email" aria-label="Email" required>
-            <button type="submit">Register for December 8</button>
+            <button type="submit">Register for December 29</button>
           </div>
           <label class="consent"><input name="consent" type="checkbox" required> Email me my Zoom link and reminders for Group Manifesting Live. Unsubscribe anytime. <a href="/privacy/" target="_blank" rel="noopener">Privacy Policy</a></label>
           <p class="error" role="alert"></p>
@@ -150,7 +150,7 @@
 
   <section class="closing hero-dark">
     <h2>Your seat is waiting.</h2>
-    <p style="margin:0 auto 26px;" id="closing-book"><a class="btn btn-gold-cta" href="#save-seat">Register for December 8</a></p>
+    <p style="margin:0 auto 26px;" id="closing-book"><a class="btn btn-gold-cta" href="#save-seat">Register for December 29</a></p>
     <div class="signup" data-list="live">
       <form novalidate>
         <div class="line">
@@ -172,18 +172,40 @@
   <footer class="foot">Business Manifesting &copy; 2026 &nbsp;·&nbsp; <a href="/privacy/">Privacy</a> &nbsp;·&nbsp; <a href="/terms/">Terms</a></footer>
   <script>
   // Show the next Group Manifesting session: each date stays until its call ends (9 PM Dubai). Rola 2026-12-07.
+  // Add new dates to S (keep site.js GM_SESSIONS and coaching/apply/apply.js in step).
+  // When every date has passed, the page shows "Next date coming soon" and signs people up to the invitation list. Rola 2026-12-09.
   (function () {
     var S = [["2026-12-08T21:00:00+04:00", "December 8"], ["2026-12-29T21:00:00+04:00", "December 29"],
       ["2027-01-12T21:00:00+04:00", "January 12"], ["2027-02-02T21:00:00+04:00", "February 2"]];
-    var next = S.filter(function (x) { return Date.now() < Date.parse(x[0]); })[0] || S[S.length - 1];
-    if (next[1] === "December 8") return;
-    var d = document.querySelector("#save-seat .ns-date"); if (d) d.textContent = "Tuesday, " + next[1];
-    Array.prototype.forEach.call(document.querySelectorAll("button, a.btn"), function (el) {
-      if (el.textContent.indexOf("December 8") > -1) el.textContent = el.textContent.replace("December 8", next[1]);
-    });
+    var STATIC = "December 29"; // the date written into the HTML above
+    var next = S.filter(function (x) { return Date.now() < Date.parse(x[0]); })[0];
+    var box = document.getElementById("save-seat");
+    function swap(from, to) {
+      Array.prototype.forEach.call(document.querySelectorAll("button, a.btn"), function (el) {
+        if (el.textContent.indexOf(from) > -1) el.textContent = to(el.textContent);
+      });
+    }
+    if (next) {
+      if (next[1] === STATIC) return;
+      box.querySelector(".ns-date").textContent = "Tuesday, " + next[1];
+      swap(STATIC, function (t) { return t.replace(STATIC, next[1]); });
+      return;
+    }
+    // No date set yet: never show a past date.
+    box.querySelector(".ns-date").textContent = "Next date coming soon";
+    box.querySelector(".ns-times").textContent = "Leave your name and email and your invitation arrives as soon as the date is set.";
+    var form = box.querySelector(".signup");
+    form.setAttribute("data-list", "live");
+    form.querySelector("button[type=submit]").textContent = "Send me the invitation";
+    form.querySelector(".consent").childNodes[1].textContent = " Email me the Group Manifesting Live invitations. Unsubscribe anytime. ";
+    form.querySelector(".done .eyebrow").textContent = "You're on the list";
+    form.querySelector(".done-line").lastChild.textContent = ". Your invitation arrives before the next session.";
+    box.querySelector(".fine").textContent = "Free. One invitation a month. Unsubscribe anytime.";
+    var other = document.querySelector(".reg-box"); if (other) other.hidden = true;
+    swap("Register for " + STATIC, function () { return "Get the next invitation"; });
   })();
   </script>
-  <script src="/site.js?v=44"></script>
+  <script src="/site.js?v=45"></script>
   <script src="/nav.js?v=1"></script>
 </body>
 </html>

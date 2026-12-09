@@ -22,7 +22,7 @@
   // Group Manifesting session schedule: each date takes registrations until its call ends (9 PM Dubai). Rola 2026-12-07.
   var GM_SESSIONS = [["2026-12-08T21:00:00+04:00", "dec8", "DEC 8"], ["2026-12-29T21:00:00+04:00", "dec29", "DEC 29"],
     ["2027-01-12T21:00:00+04:00", "jan12", "JAN 12"], ["2027-02-02T21:00:00+04:00", "feb2", "FEB 2"]];
-  var GM_NOW = GM_SESSIONS.filter(function (x) { return Date.now() < Date.parse(x[0]); })[0] || GM_SESSIONS[GM_SESSIONS.length - 1];
+  var GM_NOW = GM_SESSIONS.filter(function (x) { return Date.now() < Date.parse(x[0]); })[0] || ["", "next", "NEXT"]; // no date set yet
   var GM_TAG = "live-register-" + GM_NOW[1];
   var GM_LABEL = GM_NOW[2];
 

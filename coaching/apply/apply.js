@@ -17,7 +17,7 @@
     // One-click booking only runs until SEAT_BOOKING_ENDS. After that the button opens /live/, so nobody is booked
     // into a past session. At the Jan 7 switchover: update SEAT_TAGS and SEAT_BOOKING_ENDS together with site.js.
     GHL_SEAT_WEBHOOK_URL: "https://services.leadconnectorhq.com/hooks/lEqWwjtkibEh35SiVbMP/webhook-trigger/dc7d083d-9973-4ae2-9729-8179e7d9ff19",
-    SEAT_TAGS: "manifesting-live,live-register-" + ([["2026-12-08T21:00:00+04:00","dec8"],["2026-12-29T21:00:00+04:00","dec29"],["2027-01-12T21:00:00+04:00","jan12"],["2027-02-02T21:00:00+04:00","feb2"]].filter(function (x) { return Date.now() < Date.parse(x[0]); })[0] || [0,"feb2"])[1], // next Group Manifesting session (Rola 2026-12-07)
+    SEAT_TAGS: "manifesting-live,live-register-" + ([["2026-12-08T21:00:00+04:00","dec8"],["2026-12-29T21:00:00+04:00","dec29"],["2027-01-12T21:00:00+04:00","jan12"],["2027-02-02T21:00:00+04:00","feb2"]].filter(function (x) { return Date.now() < Date.parse(x[0]); })[0] || [0,"next"])[1], // next Group Manifesting session (Rola 2026-12-07)
     SEAT_BOOKING_ENDS: "2026-12-08T21:00:00+04:00",
     LIVE_URL: "/live/",
     PRIVATE_BOOKING_URL: "https://api.leadconnectorhq.com/widget/booking/T5FW8VnbAbvoi3C1zAuA",
