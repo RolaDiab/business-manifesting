@@ -174,7 +174,7 @@
   // Show the next Group Manifesting session: each date stays until its call ends (9 PM Dubai). Rola 2026-12-07.
   (function () {
     var S = [["2026-12-08T21:00:00+04:00", "December 8"], ["2026-12-29T21:00:00+04:00", "December 29"],
-      ["2027-01-19T21:00:00+04:00", "January 19"], ["2027-02-02T21:00:00+04:00", "February 2"]];
+      ["2027-01-12T21:00:00+04:00", "January 12"], ["2027-02-02T21:00:00+04:00", "February 2"]];
     var next = S.filter(function (x) { return Date.now() < Date.parse(x[0]); })[0] || S[S.length - 1];
     if (next[1] === "December 8") return;
     var d = document.querySelector("#save-seat .ns-date"); if (d) d.textContent = "Tuesday, " + next[1];
@@ -183,7 +183,7 @@
     });
   })();
   </script>
-  <script src="/site.js?v=43"></script>
+  <script src="/site.js?v=44"></script>
   <script src="/nav.js?v=1"></script>
 </body>
 </html>
