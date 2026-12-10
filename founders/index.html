@@ -81,6 +81,53 @@
     .f-small { max-width: 760px; margin: 0 auto; padding: 0 22px 40px; text-align: center; font-size: 13px; color: rgba(255,255,255,.55); }
     @media (max-width: 860px) { .f-offer { grid-template-columns: 1fr; } }
     @media (max-width: 600px) { .f-ba-row { grid-template-columns: 1fr; } .f-ba-head { display: none; } .f-ba-row .was { padding-bottom: 4px; } .f-ba-row .now { padding-top: 4px; } .f-card { padding: 26px 20px; } }
+    /* IMPACT self-check */
+  .impact { background: radial-gradient(900px 520px at 78% 45%, rgba(255,255,255,.06), transparent 70%); color: rgba(255,255,255,.88); padding: 96px 0; }
+    .impact .wrap { max-width: 1180px; margin: 0 auto; padding: 0 22px; }
+    .impact-grid { display: grid; grid-template-columns: .85fr 1.25fr; gap: 56px; align-items: center; }
+    .impact .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #F2C75C; margin: 0 0 14px; }
+    .impact h2 { color: #fff; font-weight: 900; letter-spacing: -0.035em; font-size: clamp(34px, 4.2vw, 50px); line-height: 1.12; margin: 0 0 22px; }
+    .impact h2 em { color: #F2C75C; font-style: normal; }
+    .impact .lede { font-size: 18px; line-height: 1.7; margin: 0 0 22px; max-width: 460px; }
+    .impact .small { font-size: 14px; color: rgba(255,255,255,.7); margin: 0; }
+
+    .ic-panel { background: linear-gradient(160deg, rgba(255,255,255,.10), rgba(255,255,255,.03)); border: 1px solid rgba(232,196,104,.28); border-radius: 24px; padding: 38px 40px 32px; box-shadow: 0 30px 70px rgba(8,20,45,.35), inset 0 1px 0 rgba(255,255,255,.08); }
+    .ic-panel h3 { color: #fff; font-weight: 800; letter-spacing: -0.02em; font-size: 28px; margin: 0 0 6px; }
+    .ic-panel .sub { font-size: 15px; color: rgba(255,255,255,.72); margin: 0 0 28px; }
+    #ic-tag { color: #F2C75C; font-weight: 600; }
+    .ic-row { margin-bottom: 20px; }
+    .ic-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 2px; }
+    .ic-desc { margin: 0 0 10px 30px; font-size: 13.5px; line-height: 1.45; color: rgba(255,255,255,.66); max-width: 92%; }
+    .ic-letter { font-weight: 900; font-size: 20px; color: #F2C75C; width: 18px; }
+    .ic-name { font-size: 16px; font-weight: 600; color: #fff; letter-spacing: .2px; }
+    .ic-val { margin-left: auto; font-weight: 800; font-size: 20px; color: #fff; }
+    .ic-val small { font-weight: 400; font-size: 13px; color: rgba(255,255,255,.5); }
+    .ic-track { position: relative; height: 16px; border-radius: 999px; background:
+        repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), rgba(255,255,255,.10) calc(10% - 1px) 10%),
+        rgba(255,255,255,.08); }
+    .ic-fill { position: absolute; inset: 0 auto 0 0; width: 50%; border-radius: 999px;
+               background: linear-gradient(90deg, #B8892A, #D9AE4E 40%, #F2C75C 75%, #F7E7B8);
+               box-shadow: 0 0 18px rgba(232,196,104,.45); transition: width .25s ease; }
+    .ic-fill::after { content: ""; position: absolute; right: -11px; top: 50%; width: 26px; height: 26px; transform: translateY(-50%);
+               border-radius: 50%; background: #FFF6DC; border: 4px solid #F2C75C; box-shadow: 0 4px 12px rgba(0,0,0,.3); }
+    .ic-row.low .ic-fill { background: linear-gradient(90deg, #6F86B3, #A9BADB); box-shadow: 0 0 18px rgba(169,186,219,.35); }
+    .ic-row.low .ic-fill::after { border-color: #A9BADB; background: #EEF2FA; }
+    .ic-row.low .ic-name::after { content: "Start here"; margin-left: 10px; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+               color: #21457A; background: #C9D5EC; padding: 3px 8px; border-radius: 999px; vertical-align: 2px; }
+    .ic-track input { position: absolute; left: 0; right: 0; top: -12px; bottom: -12px; width: 100%; margin: 0; opacity: 0; cursor: pointer; }
+    .ic-track:focus-within { outline: 3px solid #F2C75C; outline-offset: 6px; }
+    .ic-result { margin-top: 26px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.14); }
+    .ic-result p { margin: 0; font-size: 16px; line-height: 1.6; color: #fff; }
+    .ic-result strong { color: #F2C75C; }
+    .impact .btn { display: inline-block; background: #F2C75C; color: #21457A; font-weight: 700; font-size: 16px; padding: 14px 28px; border-radius: 999px; text-decoration: none; }
+    .impact .btn:hover { background: #F0D284; text-decoration: none; }
+    .impact .btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+    @media (max-width: 920px) {
+      .impact-grid { grid-template-columns: 1fr; gap: 40px; }
+      .ic-panel { padding: 28px 22px 24px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .ic-fill { transition: none; } }
   </style>
 </head>
 <body class="dark-page founders">
@@ -193,6 +240,28 @@
     </div>
   </section>
 
+  <!-- 6b. IMPACT self-check -->
+  <section class="impact" id="impact" aria-labelledby="impact-title">
+    <div class="wrap impact-grid">
+      <div>
+        <p class="eyebrow">The IMPACT check</p>
+        <h2 id="impact-title">Engineered conviction <em>is the difference.</em></h2>
+        <p class="lede">It's what separates founders who hit their goals in record time from founders who stall for years.</p>
+        <p class="lede">Conviction runs on seven levers. We clear the energy that's weighing on you, remove the limiting beliefs and end the inner conflict, so your mind and body finally want the same thing. Engineer all seven and the gains compound: creeping doubt loses its grip, and your timeline gets shorter.</p>
+        <p class="small">The IMPACT framework, from The Conviction Code&trade;.</p>
+      </div>
+  
+      <div class="ic-panel">
+        <h3>Where's your conviction today?</h3>
+        <p class="sub"><span id="ic-tag">Shown: an example founder.</span> Drag each bar to rate yourself from 1 to 10. Takes 30 seconds.</p>
+        <div id="ic-rows"></div>
+        <div class="ic-result">
+          <a class="btn" href="#investment">Join the Founders Group</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- 7. Proof -->
   <section class="testimonials" id="proof">
     <p class="eyebrow">Proof</p>
@@ -293,6 +362,50 @@
   <footer class="foot">Business Manifesting &copy; 2026 &nbsp;·&nbsp; <a href="/privacy/">Privacy</a> &nbsp;·&nbsp; <a href="/terms/">Terms</a></footer>
   <script>(function(){var v=document.getElementById("kash-video");if(!v)return;function go(){if(!v.controls){v.removeAttribute("role");v.controls=true;v.play();}}v.addEventListener("click",go);v.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}});})();</script>
 
+  <script>
+(function () {
+  var areas = [
+    ['I', 'Intention',     'Ensure your goals are truly yours, aligned with your values and not borrowed from others.'],
+    ['I', 'Identity',      'Become the founder who already has it, in how you think, decide and lead.'],
+    ['M', 'Meaning',       'Six ways to build intrinsic motivation, so the meaning outweighs the moment.'],
+    ['P', 'Practices',     'Daily practices that keep you clear and consistent when it gets busy.'],
+    ['A', 'Alignment',     'When your mind says yes and your body says no. Clear the beliefs and energy holding you back.'],
+    ['C', 'Communication', 'The internal and external conversations most founders miss, which remove friction and speed up results.'],
+    ['T', 'Trust',         'Trust yourself to act when creeping doubt shows up, before it slows you down.']
+  ];
+  var start = [8, 6, 7, 4, 6, 5, 3];
+  var rows = document.getElementById('ic-rows');
+
+  areas.forEach(function (a, i) {
+    var row = document.createElement('div');
+    row.className = 'ic-row';
+    row.innerHTML =
+      '<div class="ic-head"><span class="ic-letter" aria-hidden="true">' + a[0] + '</span>' +
+      '<label class="ic-name" for="ic-' + i + '">' + a[1] + '</label>' +
+      '<span class="ic-val"></span></div>' +
+      '<p class="ic-desc" id="ic-d' + i + '">' + a[2] + '</p>' +
+      '<div class="ic-track"><div class="ic-fill"></div>' +
+      '<input type="range" id="ic-' + i + '" min="1" max="10" step="1" value="' + start[i] + '"' +
+      ' aria-describedby="ic-d' + i + '"></div>';
+    rows.appendChild(row);
+  });
+
+  var touched = false;
+  function update() {
+    var inputs = rows.querySelectorAll('input');
+    var min = 11, minIdx = 0;
+    inputs.forEach(function (inp, i) {
+      var v = +inp.value, row = inp.closest('.ic-row');
+      row.querySelector('.ic-fill').style.width = (v * 10) + '%';
+      row.querySelector('.ic-val').innerHTML = v + '<small> / 10</small>';
+      if (v < min) { min = v; minIdx = i; }
+    });
+    inputs.forEach(function (inp, i) { inp.closest('.ic-row').classList.toggle('low', i === minIdx); });
+  }
+  rows.addEventListener('input', function () { touched = true; document.getElementById('ic-tag').textContent = 'Shown: your answers.'; update(); });
+  update();
+})();
+</script>
   <script src="/nav.js?v=1"></script>
 <script>
 /* Founders price steps: $3,500 (seats 1-10), $4,500 (seats 11-20), then $5,000. founders/tier.json is updated by
