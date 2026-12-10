@@ -96,7 +96,8 @@
     .ic-panel .sub { font-size: 15px; color: rgba(255,255,255,.72); margin: 0 0 28px; }
     #ic-tag { color: #F2C75C; font-weight: 600; }
     .ic-row { margin-bottom: 20px; }
-    .ic-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 9px; }
+    .ic-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 2px; }
+    .ic-desc { margin: 0 0 10px 30px; font-size: 13.5px; line-height: 1.45; color: rgba(255,255,255,.66); max-width: 92%; }
     .ic-letter { font-weight: 900; font-size: 20px; color: #F2C75C; width: 18px; }
     .ic-name { font-size: 16px; font-weight: 600; color: #fff; letter-spacing: .2px; }
     .ic-val { margin-left: auto; font-weight: 800; font-size: 20px; color: #fff; }
@@ -252,7 +253,7 @@
         <p class="sub"><span id="ic-tag">Shown: an example founder.</span> Drag each bar to rate yourself from 1 to 10. Takes 30 seconds.</p>
         <div id="ic-rows"></div>
         <div class="ic-result">
-          <a class="btn" data-fg="buy" href="https://link.fastpaydirect.com/payment-link/6b0feba221a48a3872d2b496">Join the Founders Group · $3,500</a>
+          <a class="btn" href="#investment">Join the Founders Group</a>
         </div>
       </div>
     </div>
@@ -364,13 +365,13 @@
   <script>
 (function () {
   var areas = [
-    ['I', 'Intention',     'How clearly you know what you are building toward.'],
-    ['I', 'Identity',      'Who you believe you are as a founder.'],
-    ['M', 'Meaning',       'Why this goal matters to you.'],
-    ['P', 'Practices',     'What you do every day to stay clear.'],
-    ['A', 'Alignment',     'Whether your goals, energy and actions point the same way.'],
-    ['C', 'Communication', 'Whether people hear what you already know.'],
-    ['T', 'Trust',         'Trust in yourself when doubt shows up.']
+    ['I', 'Intention',     'Ensure your goals are truly yours, aligned with your values and not borrowed from others.'],
+    ['I', 'Identity',      'Become the founder who already has it, in how you think, decide and lead.'],
+    ['M', 'Meaning',       'Six ways to build intrinsic motivation, so the meaning outweighs the moment.'],
+    ['P', 'Practices',     'Daily practices that keep you clear and consistent when it gets busy.'],
+    ['A', 'Alignment',     'When your mind says yes and your body says no. Clear the beliefs and energy holding you back.'],
+    ['C', 'Communication', 'The internal and external conversations most founders miss, which remove friction and speed up results.'],
+    ['T', 'Trust',         'Trust yourself to act when creeping doubt shows up, before it slows you down.']
   ];
   var start = [8, 6, 7, 4, 6, 5, 3];
   var rows = document.getElementById('ic-rows');
@@ -382,9 +383,10 @@
       '<div class="ic-head"><span class="ic-letter" aria-hidden="true">' + a[0] + '</span>' +
       '<label class="ic-name" for="ic-' + i + '">' + a[1] + '</label>' +
       '<span class="ic-val"></span></div>' +
+      '<p class="ic-desc" id="ic-d' + i + '">' + a[2] + '</p>' +
       '<div class="ic-track"><div class="ic-fill"></div>' +
       '<input type="range" id="ic-' + i + '" min="1" max="10" step="1" value="' + start[i] + '"' +
-      (a[2] ? ' aria-description="' + a[2] + '"' : '') + '></div>';
+      ' aria-describedby="ic-d' + i + '"></div>';
     rows.appendChild(row);
   });
 
