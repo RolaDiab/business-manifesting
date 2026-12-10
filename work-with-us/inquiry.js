@@ -20,6 +20,7 @@
       first_name: form.first_name.value.trim(),
       last_name: form.last_name.value.trim(),
       email: form.email.value.trim(),
+      phone: form.phone.value.trim().slice(0, 30),
       company: form.company.value.trim(),
       interest: form.interest.value,
       message: form.message.value.trim()
@@ -27,6 +28,7 @@
     var err = !v.first_name ? "Please add your first name." :
       !v.last_name ? "Please add your last name." :
       !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email) ? "Please add a valid email." :
+      (!/^\+?[\d\s().-]+$/.test(v.phone) || v.phone.replace(/\D/g, "").length < 7 || v.phone.replace(/\D/g, "").length > 15) ? "Please add your mobile number, with your country code." :
       !v.company ? "Please add your company." :
       !v.interest ? "Please choose what you're interested in." : "";
     errorEl.textContent = err;
@@ -41,7 +43,7 @@
       body: JSON.stringify({
         templateName: "application-submission",
         templateData: {
-          name: v.first_name + " " + v.last_name, email: v.email, phone: "", role: v.company,
+          name: v.first_name + " " + v.last_name, email: v.email, phone: v.phone, role: v.company,
           message: "WORK WITH US INQUIRY from businessmanifesting.com\nInterested in: " + v.interest + "\n\n" + (v.message || "No message")
         }
       }),
@@ -51,7 +53,7 @@
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        first_name: v.first_name, last_name: v.last_name, email: v.email, company_name: v.company,
+        first_name: v.first_name, last_name: v.last_name, email: v.email, phone: v.phone, company_name: v.company,
         interest: v.interest, message: v.message, source: "businessmanifesting.com/work-with-us",
         tags: "work-with-us-inquiry"
       }),

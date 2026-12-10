@@ -135,7 +135,7 @@
         '<label class="fld">Last name<input id="last_name" autocomplete="family-name" maxlength="60" value="' + esc(v.last_name) + '"></label></div>' +
         '<label class="fld">Title and company<input id="title" autocomplete="organization-title" maxlength="120" placeholder="e.g. Founder &amp; CEO, Atlas Group" value="' + esc(v.title) + '"></label>' +
         '<label class="fld">Email<input id="email" type="email" autocomplete="email" maxlength="255" value="' + esc(v.email) + '"></label>' +
-        '<label class="fld">Phone (optional)<input id="phone" type="tel" autocomplete="tel" maxlength="40" value="' + esc(v.phone) + '"></label>' +
+        '<label class="fld">Mobile number<input id="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40" placeholder="+1 555 000 0000" value="' + esc(v.phone) + '"></label>' +
         '<div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;"><label>Website<input id="website" type="text" tabindex="-1" autocomplete="off"></label></div>' +
         '<div class="nav-row"><button class="go" id="next" type="button">Continue</button></div>' +
         '<p class="small">Used only to reply to you. See our <a href="/privacy/" target="_blank" rel="noopener">Privacy Policy</a>.</p>';
@@ -175,6 +175,7 @@
         if (!v.last_name) return render("Please add your last name.");
         if (!v.title) return render("Please add your title and company.");
         if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.email)) return render("Please add a valid email.");
+        if (!/^\+?[\d\s().-]+$/.test(v.phone) || v.phone.replace(/\D/g, "").length < 7 || v.phone.replace(/\D/g, "").length > 15) return render("Please add your mobile number, with your country code.");
       } else if (q.type === "text") {
         v[q.key] = document.getElementById("txt").value.trim().slice(0, 300);
         if (!v[q.key]) return render(q.key === "win" ? "Please share your one win." : "Please add a short answer.");

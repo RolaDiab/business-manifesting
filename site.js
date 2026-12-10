@@ -29,6 +29,13 @@
   var params = new URLSearchParams(location.search);
   var source = params.get("utm_source") || (document.referrer ? new URL(document.referrer).hostname : "direct");
 
+  // Loose phone check: 7 to 15 digits, optional leading +, common separators.
+  function validPhone(p) {
+    if (!p || !/^\+?[\d\s().-]+$/.test(p)) return false;
+    var d = p.replace(/\D/g, "").length;
+    return d >= 7 && d <= 15;
+  }
+
   function send(v, list, hook) {
     var jobs = [];
     jobs.push(fetch(CONFIG.EMAIL_FUNCTION_URL, {
@@ -37,7 +44,7 @@
       body: JSON.stringify({
         templateName: "application-submission",
         templateData: {
-          name: v.first_name + " " + v.last_name, email: v.email, phone: "", role: "Not given",
+          name: v.first_name + " " + v.last_name, email: v.email, phone: v.phone, role: "Not given",
           message: (list === "live" ? "LIVE LIST" : list === "live-register" ? "GROUP MANIFESTING " + GM_LABEL + " REGISTRATION" : list.toUpperCase() + " WAITLIST") + " signup from businessmanifesting.com" + location.pathname + ". Source: " + source + "."
         }
       }),
@@ -48,7 +55,7 @@
       jobs.push(fetch(hook, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ first_name: v.first_name, last_name: v.last_name, email: v.email, list: list, utm_source: source, tags: list === "live" ? "manifesting-live" : list === "live-register" ? "manifesting-live," + GM_TAG : list + "-waitlist" }),
+        body: JSON.stringify({ first_name: v.first_name, last_name: v.last_name, email: v.email, phone: v.phone, sms_consent: v.sms_consent ? "yes" : "no", list: list, utm_source: source, tags: list === "live" ? "manifesting-live" : list === "live-register" ? "manifesting-live," + GM_TAG : list + "-waitlist" }),
         keepalive: true
       }).catch(function () {}));
     }
@@ -81,13 +88,31 @@
     trap.style.cssText = "position:absolute;left:-9999px;width:1px;height:1px;opacity:0;";
     form.appendChild(trap);
 
+    // Mobile number (required on every signup, Rola 2026-12-10) and an optional SMS consent box.
+    // Added here so every .signup form on the site gets them without editing each page.
+    if (!form.phone) {
+      var phone = document.createElement("input");
+      phone.name = "phone"; phone.type = "tel"; phone.placeholder = "Mobile number";
+      phone.autocomplete = "tel"; phone.inputMode = "tel"; phone.maxLength = 30; phone.required = true;
+      phone.setAttribute("aria-label", "Mobile number");
+      form.email.insertAdjacentElement("afterend", phone);
+      form.querySelector(".line").classList.add("has-phone");
+    }
+    if (!form.sms_consent) {
+      var sms = document.createElement("label");
+      sms.className = "consent";
+      sms.innerHTML = '<input name="sms_consent" type="checkbox"> Optional: text me reminders about calls and events I book with Rola Diab. Message frequency varies. Msg and data rates may apply. Reply STOP to opt out, HELP for help.';
+      form.consent.closest("label").insertAdjacentElement("afterend", sms);
+    }
+
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      var v = { first_name: form.first_name.value.trim(), last_name: form.last_name.value.trim(), email: form.email.value.trim() };
+      var v = { first_name: form.first_name.value.trim(), last_name: form.last_name.value.trim(), email: form.email.value.trim(), phone: form.phone.value.trim().slice(0, 30), sms_consent: form.sms_consent.checked };
       errorEl.textContent = "";
       if (!v.first_name) { errorEl.textContent = "Please add your first name."; return; }
       if (!v.last_name) { errorEl.textContent = "Please add your last name."; return; }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) { errorEl.textContent = "Please add a valid email."; return; }
+      if (!validPhone(v.phone)) { errorEl.textContent = "Please add your mobile number, with your country code."; return; }
       if (!form.consent.checked) { errorEl.textContent = "Please tick the box so we can send you updates."; return; }
 
       var btn = form.querySelector("button");
