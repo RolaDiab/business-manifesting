@@ -21,7 +21,7 @@
     SEAT_BOOKING_ENDS: "2026-12-08T21:00:00+04:00",
     LIVE_URL: "/live/",
     PRIVATE_BOOKING_URL: "https://api.leadconnectorhq.com/widget/booking/T5FW8VnbAbvoi3C1zAuA",
-    // Founders Group call = round-robin "Founders Call (Team Rola Diab)" (Aksskc..., 45 min): Renas high priority,
+    // Founders Group call = round-robin "Founders Call (Team Rola Diab)" (Aksskc..., 30 min): Renas high priority,
     // Rola low priority, so Renas gets the booking and Rola only takes slots he can't (Rola 2026-12-09).
     // Under $150K come here; $150K+ go to Rola's Discovery Call (PRIVATE_BOOKING_URL).
     GROUP_BOOKING_URL: "https://api.leadconnectorhq.com/widget/booking/Aksskc55ApK7MruslxTg",
@@ -277,7 +277,7 @@
     if (route === "private") {
       html += '<p class="q-step">Application received</p>' +
         '<h2 class="q-title">You\'re a fit, ' + name + '.</h2>' +
-        '<p class="q-help">Choose a time for your call with Rola. 45 minutes, by video. We&rsquo;ll look at what you want to create and the best way to work together.</p>' +
+        '<p class="q-help">Choose a time for your call with Rola. 30 minutes, by video. We&rsquo;ll look at what you want to create and the best way to work together.</p>' +
         '<div class="cal live"><iframe src="' + withYou(CONFIG.PRIVATE_BOOKING_URL) + '" title="Book your call with Rola" loading="lazy"></iframe></div>' +
         '<p class="small">Calendar not loading? <a href="' + withYou(CONFIG.PRIVATE_BOOKING_URL) + '" target="_blank" rel="noopener">Open it in a new tab</a>. If you don\'t book today, Rola will follow up by email.</p>';
     } else {
@@ -285,7 +285,7 @@
         '<h2 class="q-title">Thank you, ' + name + '.</h2>' +
         (route === "group"
           ? '<p class="q-help">You\'re invited to a short call about the Founders Group.</p>' +
-            '<div class="card"><p class="eyebrow">Your invitation</p><h3>The Founders Group</h3><p>Twelve weeks of live coaching with Rola, with a small group of founders.</p><p>Choose a time for a 45-minute call with Rola\'s team to see if it\'s right for you.</p><a class="btn" id="group-call" href="' + withYou(CONFIG.GROUP_BOOKING_URL) + '" target="_blank" rel="noopener">Choose your time</a></div>' +
+            '<div class="card"><p class="eyebrow">Your invitation</p><h3>The Founders Group</h3><p>Twelve weeks of live coaching with Rola, with a small group of founders.</p><p>Choose a time for a 30-minute call with Rola\'s team to see if it\'s right for you.</p><a class="btn" id="group-call" href="' + withYou(CONFIG.GROUP_BOOKING_URL) + '" target="_blank" rel="noopener">Choose your time</a></div>' +
             '<p class="q-help">While you wait, here\'s a beautiful place to begin.</p>'
           : '<p class="q-help">Here\'s a beautiful place to begin, at your own pace.</p>') +
         '<div class="card"><p class="eyebrow">Begin today</p><h3>Ground &amp; Clear</h3><p>A 15-minute guided practice to ground your energy and clear the energy that may not be serving you.</p><a class="btn" href="' + CONFIG.GROUND_CLEAR_URL + '?utm_source=apply">See Ground &amp; Clear</a></div>' +
