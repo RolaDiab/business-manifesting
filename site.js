@@ -1,5 +1,6 @@
 // Waitlist forms. Each .signup block carries data-list ("summit", "circle", "live"...). Each signup:
-// (1) lead alert email to Rola via the convictioncode.com email system (Lovable Cloud),
+// (1) GHL contact (below). No alert email to Rola for list signups: they are mailing list joins, not
+//     applications (Rola 2026-12-11). The alert email is only a backup for a list with no GHL webhook.
 // (2) GHL, only for lists that have their own webhook in GHL_WEBHOOKS (or a data-webhook on the block).
 //     Lists without an entry send nothing to GHL, so one list never flows into another list's workflow.
 (function () {
@@ -31,7 +32,7 @@
 
   function send(v, list, hook) {
     var jobs = [];
-    jobs.push(fetch(CONFIG.EMAIL_FUNCTION_URL, {
+    if (!hook) jobs.push(fetch(CONFIG.EMAIL_FUNCTION_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json", "apikey": CONFIG.PUBLIC_KEY, "Authorization": "Bearer " + CONFIG.PUBLIC_KEY },
       body: JSON.stringify({
