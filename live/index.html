@@ -186,7 +186,7 @@
   // When every date has passed, the page shows "Next date coming soon" and signs people up to the invitation list. Rola 2026-12-09.
   (function () {
     var S = [["2026-12-08T21:00:00+04:00", "December 8"], ["2026-12-29T21:00:00+04:00", "December 29"],
-      ["2027-01-12T21:00:00+04:00", "January 12"], ["2027-02-02T21:00:00+04:00", "February 2"]];
+      ["2027-01-19T21:00:00+04:00", "January 19"], ["2027-02-02T21:00:00+04:00", "February 2"]];
     var STATIC = "December 29"; // the date written into the HTML above
     var next = S.filter(function (x) { return Date.now() < Date.parse(x[0]); })[0];
     var box = document.getElementById("save-seat");
@@ -215,7 +215,7 @@
     swap("Register for " + STATIC, function () { return "Get the next invitation"; });
   })();
   </script>
-  <script src="/site.js?v=46"></script>
+  <script src="/site.js?v=47"></script>
   <script src="/nav.js?v=1"></script>
 </body>
 </html>
