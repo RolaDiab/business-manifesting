@@ -20,9 +20,9 @@
     PUBLIC_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp5b25waXNrY3BvaXdoa2d4ZGpwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Njg2NTM0MDgsImV4cCI6MjA4NDIyOTQwOH0.2AdGgTflahS0Y_jO66BmH4b8n5PwDp-0wtQPtFPh_BI"
   };
 
-  // Group Manifesting session schedule: each date takes registrations until its call ends (9 PM Dubai). Rola 2026-12-07.
+  // Group Manifesting session schedule: each date takes registrations until its call ends (9 PM Dubai). Rola 2026-12-07. Jan session is Jan 19, tag live-register-jan19 to match the GHL Jan 19 flow (2026-12-13).
   var GM_SESSIONS = [["2026-12-08T21:00:00+04:00", "dec8", "DEC 8"], ["2026-12-29T21:00:00+04:00", "dec29", "DEC 29"],
-    ["2027-01-12T21:00:00+04:00", "jan12", "JAN 12"], ["2027-02-02T21:00:00+04:00", "feb2", "FEB 2"]];
+    ["2027-01-19T21:00:00+04:00", "jan19", "JAN 19"], ["2027-02-02T21:00:00+04:00", "feb2", "FEB 2"]];
   var GM_NOW = GM_SESSIONS.filter(function (x) { return Date.now() < Date.parse(x[0]); })[0] || ["", "next", "NEXT"]; // no date set yet
   var GM_TAG = "live-register-" + GM_NOW[1];
   var GM_LABEL = GM_NOW[2];
