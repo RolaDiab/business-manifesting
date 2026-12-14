@@ -100,6 +100,7 @@ var q=new URLSearchParams(location.search),k=(q.get('pillar')||'').trim().toLowe
 if(P[k]){document.getElementById('qpl').style.display='block';}
 document.getElementById('qpn').textContent=p[0];document.getElementById('qhl').textContent=p[1];document.getElementById('qsl').textContent=p[2];
 var now=Date.now(),t=parseInt(q.get('t'),10),sv=0;if(!(t>0&&t<=now))t=0;try{sv=parseInt(localStorage.getItem('bm_offer_start'),10)||0;}catch(e){}
+var lf=parseFloat(q.get('left'));if(!t&&!sv&&lf>0&&lf<4){t=now-(4-lf)*36e5;}
 var st=(t&&sv)?Math.min(t,sv):(t||sv||now);try{localStorage.setItem('bm_offer_start',String(st));}catch(e){}
 var end=st+4*36e5;function z(n){return String(n).padStart(2,'0')}
 function tick(){var s=Math.max(0,Math.floor((end-Date.now())/1e3));if(s===0){expire();}document.getElementById('qhh').textContent=z(Math.floor(s/3600));document.getElementById('qmm').textContent=z(Math.floor(s%3600/60));document.getElementById('qss').textContent=z(s%60);}
