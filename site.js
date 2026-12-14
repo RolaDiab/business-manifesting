@@ -13,7 +13,7 @@
       // GHL workflows "Summit / Certification / Conviction Code Waitlist (website)": create the contact
       // and tag it summit-waitlist, certification-waitlist or conviction-code-waitlist. Added 2026-11-24.
       summit: "https://services.leadconnectorhq.com/hooks/lEqWwjtkibEh35SiVbMP/webhook-trigger/IiSaMJXdkUMH7yfxpHHC",
-      certification: "https://services.leadconnectorhq.com/hooks/lEqWwjtkibEh35SiVbMP/webhook-trigger/r9iv16c7F3WiXc5kL03S",
+      certification: "https://services.leadconnectorhq.com/hooks/lEqWwjtkibEh35SiVbMP/webhook-trigger/JCii2HvfuyKnglZYaxj4",
       "conviction-code": "https://services.leadconnectorhq.com/hooks/lEqWwjtkibEh35SiVbMP/webhook-trigger/JwCiLPwT6DBNWZeC9Oh8"
     },
     EMAIL_FUNCTION_URL: "https://zyonpiskcpoiwhkgxdjp.supabase.co/functions/v1/send-transactional-email",
