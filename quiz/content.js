@@ -21,12 +21,12 @@ window.QUIZ = {
   // Self-paced CLEAR Method on Whop. Leave empty while the Whop product is hidden; the results
   // page shows the CLEAR link only when this is set. Live URL: https://whop.com/rola-diab-218e/clear-method-rola-diab
   CLEAR_URL: "",
-  // 24-hour quiz offer: Ground & Clear $25, or Ground & Clear + The CLEAR Method bundle $197.
+  // 4-hour quiz offer: Ground & Clear $25, or Ground & Clear + The CLEAR Method bundle $197.
   // GHL payment links (buyer flows trigger on these products). Clock starts when the quiz is finished.
   OFFER_GC_URL: "https://link.fastpaydirect.com/payment-link/6afb0b7b906a8b62055d6d5c",
   OFFER_BUNDLE_URL: "https://link.fastpaydirect.com/payment-link/6b1d6637cedefd674988dc58",
   OFFER_PAGE: "https://businessmanifesting.com/offer/",
-  OFFER_HOURS: 24,
+  OFFER_HOURS: 4,
   CLEAR_PRICE: "$297",
   CLEAR_REGULAR_PRICE: "$497",
   // Event codes for the "Have a code?" field. Stored as SHA-256 of the uppercase code so the code

@@ -349,7 +349,8 @@ h1, h2, .result-hero h1 { letter-spacing: -0.01em; }
 .qo-ended { display: none; }
 body.qo-over .qo-timed .btn, body.qo-over .qo-live, body.qo-over .qoffer .qo-timer { display: none; }
 body.qo-over .qo-ended { display: inline; }
-body.qo-over .qo-timed { opacity: .55; }
+body.qo-over .qo-timed { display: none; }
+body.qo-over .qo-cards { justify-content: center; }
 .qo-pop { position: fixed; inset: 0; background: rgba(8,22,42,.78); display: flex; align-items: center; justify-content: center; padding: 18px; z-index: 50; }
 .qo-pop-box { position: relative; background: var(--deep-blue); color: #fff; border: 2px solid var(--gold); border-radius: 18px; max-width: 460px; width: 100%; padding: 30px 24px 16px; text-align: center; box-shadow: 0 24px 60px rgba(0,0,0,.45); max-height: 92vh; overflow: auto; }
 .qo-pop-box h2 { font-size: 1.7rem; margin: 0 0 14px; color: #fff; }
