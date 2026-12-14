@@ -948,3 +948,8 @@ html, body { overflow-x: clip; }
 .home-video { padding: 56px 24px 8px; text-align: center; }
 .home-video video { display: block; width: 100%; max-width: 920px; height: auto; aspect-ratio: 16 / 9; margin: 0 auto; border-radius: 18px; background: #0d2748; box-shadow: 0 18px 50px rgba(18,51,92,.22); }
 .t-video video::cue { font-size: 15px; line-height: 1.3; }
+
+/* Private clearings callout in the energy band (2026-12-14). */
+.dark-page .hook p.clear-callout { color: #fff; font-size: 21px; margin-top: 24px; }
+.dark-page .hook p.clear-callout strong { color: #F2C75C; }
+.energy-band .cta-row { justify-content: center; }
