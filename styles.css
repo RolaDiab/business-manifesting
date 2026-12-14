@@ -398,7 +398,7 @@ body.dark-page { background: #12335C; color: #fff; }
 .dark-page .hook h2 { font-size: clamp(40px, 6vw, 72px); max-width: 1000px; }
 .dark-page .hook p:not(.eyebrow) { color: rgba(255,255,255,0.75); }
 .dark-page .chain { max-width: none; background: #12335C; padding-left: max(22px, calc((100vw - 1024px) / 2)); padding-right: max(22px, calc((100vw - 1024px) / 2)); }
-.dark-page .chain li { background: #25497F; border: 1px solid rgba(255,255,255,0.08); }
+.dark-page .chain li { background: #234167; border: 1px solid rgba(255,255,255,0.08); }
 .dark-page .chain h3 { color: #F2C75C; }
 .dark-page .chain p { color: rgba(255,255,255,0.72); }
 .dark-page .chain span { color: #fff; opacity: 0.85; }
@@ -406,10 +406,10 @@ body.dark-page { background: #12335C; color: #fff; }
 .dark-page .home-programs, .dark-page #platform { background: #12335C; }
 .dark-page .formats-band h2 { font-size: clamp(36px, 5vw, 64px); }
 .dark-page .formats-note, .dark-page .band-lede { color: rgba(255,255,255,0.72); }
-.dark-page .program-card, .dark-page .format-card { background: #25497F; border: 1px solid rgba(255,255,255,0.08); }
+.dark-page .program-card, .dark-page .format-card { background: #234167; border: 1px solid rgba(255,255,255,0.08); }
 .dark-page .program-card > p:not(.num), .dark-page .format-card p:not(.num) { color: rgba(255,255,255,0.72); }
 .dark-page .num { color: #F2C75C; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; font-size: 12px; }
-.dark-page .program-flag { background: #25497F; border-color: rgba(242,199,92,0.55); }
+.dark-page .program-flag { background: #234167; border-color: rgba(242,199,92,0.55); }
 .dark-page .program-flag h3 { color: #fff; }
 .dark-page .program-card .btn, .dark-page .program-card button, .dark-page .cert-band button { background: #F2C75C; color: #0F2544; }
 .dark-page .program-card .btn:hover, .dark-page .program-card button:hover, .dark-page .cert-band button:hover { background: #F7D67E; }
@@ -444,7 +444,7 @@ body.dark-page { background: #12335C; color: #fff; }
 .dark-page .formats-band { background: #12335C; }
 .dark-page .format-card h3 { color: #fff; }
 .dark-page .offers { background: #12335C; max-width: none; padding-left: max(22px, calc((100vw - 1024px) / 2)); padding-right: max(22px, calc((100vw - 1024px) / 2)); }
-.dark-page .offer { background: #25497F; border: 1px solid rgba(255,255,255,0.08); }
+.dark-page .offer { background: #234167; border: 1px solid rgba(255,255,255,0.08); }
 .dark-page .offer h2 { color: #fff; }
 .dark-page .offer p:not(.num):not(.eyebrow):not(.error):not(.done-line) { color: rgba(255,255,255,0.75); }
 .dark-page .statement, .dark-page .start { background: #12335C; }
@@ -452,7 +452,7 @@ body.dark-page { background: #12335C; color: #fff; }
 .dark-page .apply-center p, .dark-page .apply-alt { color: rgba(255,255,255,0.75); }
 .dark-page .apply-wrap h1, .dark-page .apply-wrap h2 { color: #fff; }
 .dark-page .apply-form label, .dark-page .apply-form legend { color: #fff; }
-.dark-page .apply-form .opt { background: #25497F; border-color: rgba(255,255,255,0.15); color: #fff; }
+.dark-page .apply-form .opt { background: #234167; border-color: rgba(255,255,255,0.15); color: #fff; }
 .dark-page .apply-form .opt:has(input:checked) { background: #2D5592; border-color: #F2C75C; }
 .dark-page .apply-form .opt input { accent-color: #F2C75C; }
 .dark-page .apply-form button { background: #F2C75C; color: #0F2544; }
@@ -503,7 +503,7 @@ h1, h2, .proof-strip p { text-wrap: balance; }
 }
 
 /* One lighter blue everywhere, sampled from the roladiab.com hero haze (2026-11-08). */
-:root { --page-blue: #1F4C80; --page-blue-rgb: 31,76,128; }
+:root { --page-blue: #12335C; --page-blue-rgb: 18,51,92; }
 body.dark-page, .dark-page .home-hero.full, .dark-page .proof-strip, .dark-page .hook, .dark-page .chain, .dark-page .testimonials,
 .dark-page .home-programs, .dark-page #platform, .dark-page .cert-band, .dark-page .pillars, .dark-page .host, .dark-page .feature,
 .dark-page .feature-soft, .dark-page .formats-band, .dark-page .offers, .dark-page .statement, .dark-page .start, .dark-page .foot { background: var(--page-blue); }
@@ -522,7 +522,7 @@ body.dark-page, .dark-page .home-hero.full, .dark-page .proof-strip, .dark-page 
   .dark-page .home-hero.full .split-photo::after { background: linear-gradient(0deg, rgba(var(--page-blue-rgb),0.5) 0%, rgba(var(--page-blue-rgb),0) 30%); }
 }
 /* A bit lighter across the site (2026-11-08). */
-:root { --page-blue: #285B94; --page-blue-rgb: 40,91,148; }
+:root { --page-blue: #12335C; --page-blue-rgb: 18,51,92; }
 .dark-page .hero-dark:not(.home-hero), .dark-page .closing { background: radial-gradient(110% 80% at 50% 0%, #4A82C2 0%, var(--page-blue) 70%); }
 .dark-page .home-hero.full .split-photo img { filter: brightness(1.2); }
 
@@ -560,7 +560,7 @@ body.dark-page, .dark-page .home-hero.full, .dark-page .proof-strip, .dark-page 
 .marquee-track { background: var(--page-blue); }
 
 /* Base blue = roladiab.com hero blue (Rola, 2026-11-08). One level across the site. */
-:root { --page-blue: #16406C; --page-blue-rgb: 22,64,108; }
+:root { --page-blue: #12335C; --page-blue-rgb: 18,51,92; }
 .dark-page .hero-dark:not(.home-hero), .dark-page .closing { background: radial-gradient(110% 80% at 50% 0%, #2A5F96 0%, var(--page-blue) 70%); }
 .dark-page .home-hero.full .split-photo img { filter: none; }
 .dark-page .home-hero.full .split-photo::before { background: linear-gradient(90deg, rgba(var(--page-blue-rgb),0.94) 0%, rgba(var(--page-blue-rgb),0.85) 30%, rgba(var(--page-blue-rgb),0.4) 55%, rgba(var(--page-blue-rgb),0) 78%); }
