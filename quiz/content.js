@@ -22,7 +22,7 @@ window.QUIZ = {
   // (GoHighLevel, from rola@roladiab.com; workflow "Quiz Leads from quiz.convictioncode.com" sends
   // only when the webhook carries results_via = "ghl"). Change this one value to switch; never both.
   // Do not use the old LOVABLE_RESULTS_EMAIL key: older cached app.js files read it.
-  RESULTS_SENDER: "lovable",
+  RESULTS_SENDER: "ghl",
   // Test address always takes the GHL path, so a live test proves the switch before it is flipped.
   RESULTS_TEST_EMAIL: "rola+test@roladiab.com",
   // Self-paced CLEAR Method on Whop. Leave empty while the Whop product is hidden; the results
