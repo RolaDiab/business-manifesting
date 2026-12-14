@@ -1,6 +1,6 @@
 /* One-question-per-screen application (2026-12-01). */
 [hidden] { display: none !important; }
-.q-wrap { min-height: 100vh; background:#21457A; color:#fff; padding: 28px 22px 60px; }
+.q-wrap { min-height: 100vh; background:#12335C; color:#fff; padding: 28px 22px 60px; }
 .q-inner { max-width: 560px; margin: 0 auto; }
 .q-top { display:flex; align-items:center; justify-content:space-between; font-size:14px; color:rgba(255,255,255,.75); margin-bottom:10px; }
 .q-top .mark { color:#fff; font-size:15px; }
