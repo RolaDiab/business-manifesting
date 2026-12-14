@@ -356,6 +356,7 @@ html { scroll-padding-top: 64px; }
 .cards-4 h3 { font-size: 22px; }
 .cert-band { padding-bottom: 112px; }
 .cert-band .signup { margin-top: 32px; }
+.cert-band .line button { grid-column: 1 / -1; } /* phone box makes 4 fields: button gets its own full row (2026-12-14) */
 @media (max-width: 900px) {
   .chain { grid-template-columns: 1fr 1fr; }
   .chain li::after { display: none; }

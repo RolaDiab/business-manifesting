@@ -49,7 +49,7 @@
       jobs.push(fetch(hook, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ first_name: v.first_name, last_name: v.last_name, email: v.email, list: list, utm_source: source, tags: list === "live" ? "manifesting-live" : list === "live-register" ? "manifesting-live," + GM_TAG : list + "-waitlist" }),
+        body: JSON.stringify({ first_name: v.first_name, last_name: v.last_name, email: v.email, phone: v.phone, list: list, utm_source: source, tags: list === "live" ? "manifesting-live" : list === "live-register" ? "manifesting-live," + GM_TAG : list + "-waitlist" }),
         keepalive: true
       }).catch(function () {}));
     }
@@ -84,11 +84,13 @@
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      var v = { first_name: form.first_name.value.trim(), last_name: form.last_name.value.trim(), email: form.email.value.trim() };
+      var v = { first_name: form.first_name.value.trim(), last_name: form.last_name.value.trim(), email: form.email.value.trim(), phone: form.phone ? form.phone.value.trim().slice(0, 40) : "" };
       errorEl.textContent = "";
       if (!v.first_name) { errorEl.textContent = "Please add your first name."; return; }
       if (!v.last_name) { errorEl.textContent = "Please add your last name."; return; }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) { errorEl.textContent = "Please add a valid email."; return; }
+      // Phone is required on any form that can lead to a call with the team (Rola 2026-12-14). Lists without a phone box skip this.
+      if (form.phone && (v.phone.match(/\d/g) || []).length < 7) { errorEl.textContent = "Please add your phone number, with your country code."; return; }
       if (!form.consent.checked) { errorEl.textContent = "Please tick the box so we can send you updates."; return; }
 
       var btn = form.querySelector("button");
