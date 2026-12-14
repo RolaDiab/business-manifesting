@@ -463,7 +463,8 @@
         keepalive: true
       }).catch(function () {});
     };
-    jobs.push(sendEmail("quiz-results", g.email, emailData));
+    // Results email: Lovable sends it until GHL takes over (set LOVABLE_RESULTS_EMAIL false in content.js).
+    if (Q.LOVABLE_RESULTS_EMAIL !== false) jobs.push(sendEmail("quiz-results", g.email, emailData));
     jobs.push(sendEmail("quiz-lead-notification", null, Object.assign({}, emailData, {
       firstName: g.first_name + " " + g.last_name, email: g.email, role: (state.profile.role || "") + (state.profile.urgency ? " | Wants to change: " + state.profile.urgency : ""),
       utmSource: sourceLabel(), utmMedium: utm.utm_medium, utmCampaign: utm.utm_campaign
@@ -481,6 +482,10 @@
       Q.PILLARS.forEach(function (p, i) { payload[p] = s.pct[i]; });
       // Full breakdown for the contact's "Quiz Results" field, shown in Discovery Call invites.
       if (window.QUIZ_NOTES) payload.quiz_summary = window.QUIZ_NOTES.quiz(points, resultUrl(code));
+      // Finished results email for the GHL "Send Email" step (from rola@roladiab.com).
+      if (window.QUIZ_RESULTS_EMAIL) {
+        try { var em = window.QUIZ_RESULTS_EMAIL(emailData); payload.results_subject = em.subject; payload.results_html = em.html; } catch (e) {}
+      }
       jobs.push(fetch(Q.GHL_WEBHOOK_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
