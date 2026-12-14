@@ -286,18 +286,14 @@
   }
   function offerBand(pillar, st) {
     return '<section class="qoffer" id="qoffer"><div class="wrap narrow center">' +
-      '<p class="eyebrow">A one-time offer, just for you</p>' +
-      '<div class="qo-timer" aria-live="off"><span data-qo="h">04</span><i>:</i><span data-qo="m">00</span><i>:</i><span data-qo="s">00</span></div>' +
+      '<p class="eyebrow">Your first step</p>' +
       '<p class="qo-sub">Your result shows ' + cap(pillar) + ' is the pillar slowing you down. The fix doesn\'t start with more effort. It starts with clearing.</p>' +
       '<div class="qo-cards">' +
         '<div class="qo-card"><p class="qo-lab">The foundation</p><h3>Ground &amp; Clear</h3><div class="qo-pr">$25</div>' +
           '<p>Clear the energy you\'re carrying that may not be yours. Guided audio, 15 minutes.</p>' +
-          '<a class="btn btn-ghost" href="' + esc(Q.OFFER_GC_URL) + '" data-act="offer-gc">Get Ground &amp; Clear for $25</a></div>' +
-        '<div class="qo-card best qo-timed"><p class="qo-lab">Best value · next 4 hours</p><h3>Ground &amp; Clear + The CLEAR Method™</h3><div class="qo-pr">$197 <s>$322</s></div>' +
-          '<p>Clear the energy first. Then clear the limiting belief sitting in your body, so your mind says yes and your body says yes too.</p>' +
-          '<a class="btn btn-gold" href="' + esc(Q.OFFER_BUNDLE_URL) + '" data-act="offer-bundle">Get both for $197</a></div>' +
+          '<a class="btn btn-gold" href="' + esc(Q.OFFER_GC_URL) + '" data-act="offer-gc">Get Ground &amp; Clear for $25</a></div>' +
       '</div>' +
-      '<p class="qo-note"><span class="qo-live">The $197 price ends when the timer hits zero. </span><span class="qo-ended">The $197 bundle offer has ended.</span> <a href="' + esc(offerPageUrl(pillar, st)) + '">See the full offer</a></p>' +
+      '<p class="qo-note"><a href="' + esc(offerPageUrl(pillar, st)) + '">Learn more about Ground &amp; Clear</a></p>' +
     '</div></section>';
   }
   function offerPopup(pillar) {
@@ -308,7 +304,7 @@
       '<div class="qo-timer"><span data-qo="h">04</span><i>:</i><span data-qo="m">00</span><i>:</i><span data-qo="s">00</span></div>' +
       '<p>For the next 4 hours only, get Ground &amp; Clear plus The CLEAR Method™ for $197 instead of $322. Or start with Ground &amp; Clear for $25.</p>' +
       '<a class="btn btn-gold" href="' + esc(Q.OFFER_BUNDLE_URL) + '" data-act="offer-bundle">Get both for $197</a>' +
-      '<a class="btn btn-ghost" href="' + esc(Q.OFFER_GC_URL) + '" data-act="offer-gc">Get Ground &amp; Clear for $25</a>' +
+      '<a class="btn btn-gold" href="' + esc(Q.OFFER_GC_URL) + '" data-act="offer-gc">Get Ground &amp; Clear for $25</a>' +
       '<button class="btn btn-link" data-qo-close>No thanks, show my results</button>' +
     '</div></div>';
   }
@@ -329,7 +325,7 @@
     }
     tick();
     offerTimer = setInterval(tick, 1000);
-    if (fresh && offerLeft(st)) {
+    if (false && fresh && offerLeft(st)) { // pop-up off: Dec 14, bundle retired
       setTimeout(function () {
         if (!document.getElementById("qoffer") || document.querySelector(".qo-pop")) return;
         document.body.insertAdjacentHTML("beforeend", offerPopup(pillar));
