@@ -198,9 +198,9 @@
 .hero-x .h-cta .vary-note { margin: 8px 0 0; font-size: 12px; color: rgba(255,255,255,0.5); }
 
 /* Brand-blue theme, no plum (2026-12-01). Opt-in with body.blue: Get Over Your Ex, Ground & Clear. */
-.sp.blue { --plum: #172F55; background: var(--plum); }
-.sp.blue .nav { background: rgba(23,47,85,0.86); }
-.sp.blue .hero-x { background: radial-gradient(80% 70% at 70% 10%, #2B5590 0%, var(--plum) 70%); }
+.sp.blue { --plum: #12335C; background: var(--plum); }
+.sp.blue .nav { background: rgba(18,51,92,0.86); }
+.sp.blue .hero-x { background: radial-gradient(80% 70% at 70% 10%, #16406C 0%, var(--plum) 70%); }
 .sp.blue .navy { background: #12335C; }
-.sp.blue .finalx { background: radial-gradient(90% 120% at 50% 0%, #2B5590 0%, var(--plum) 70%); }
-@media (max-width: 640px) { .sp.blue .buybar { background: rgba(23,47,85,0.94); } }
+.sp.blue .finalx { background: radial-gradient(90% 120% at 50% 0%, #16406C 0%, var(--plum) 70%); }
+@media (max-width: 640px) { .sp.blue .buybar { background: rgba(18,51,92,0.94); } }
