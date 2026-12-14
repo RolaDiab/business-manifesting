@@ -468,7 +468,8 @@
     // The GHL workflow only sends when the webhook says results_via = "ghl", so the two never both send.
     var em = null;
     if (window.QUIZ_RESULTS_EMAIL) { try { em = window.QUIZ_RESULTS_EMAIL(emailData); } catch (e) { em = null; } }
-    var ghlSendsResults = Q.RESULTS_SENDER === "ghl" && !!Q.GHL_WEBHOOK_URL && !!(em && em.html && em.subject);
+    var isTest = !!Q.RESULTS_TEST_EMAIL && String(g.email || "").toLowerCase() === Q.RESULTS_TEST_EMAIL;
+    var ghlSendsResults = (Q.RESULTS_SENDER === "ghl" || isTest) && !!Q.GHL_WEBHOOK_URL && !!(em && em.html && em.subject);
     if (!ghlSendsResults) jobs.push(sendEmail("quiz-results", g.email, emailData));
     jobs.push(sendEmail("quiz-lead-notification", null, Object.assign({}, emailData, {
       firstName: g.first_name + " " + g.last_name, email: g.email, role: (state.profile.role || "") + (state.profile.urgency ? " | Wants to change: " + state.profile.urgency : ""),

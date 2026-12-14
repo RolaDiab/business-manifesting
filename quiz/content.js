@@ -23,6 +23,8 @@ window.QUIZ = {
   // only when the webhook carries results_via = "ghl"). Change this one value to switch; never both.
   // Do not use the old LOVABLE_RESULTS_EMAIL key: older cached app.js files read it.
   RESULTS_SENDER: "lovable",
+  // Test address always takes the GHL path, so a live test proves the switch before it is flipped.
+  RESULTS_TEST_EMAIL: "rola+test@roladiab.com",
   // Self-paced CLEAR Method on Whop. Leave empty while the Whop product is hidden; the results
   // page shows the CLEAR link only when this is set. Live URL: https://whop.com/rola-diab-218e/clear-method-rola-diab
   CLEAR_URL: "",
