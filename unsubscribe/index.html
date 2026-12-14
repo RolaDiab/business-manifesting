@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/favicon.ico?v=3" sizes="any">
+  <link rel="icon" href="/favicon.png?v=2" type="image/png" sizes="192x192">
+  <title>Email preferences | Business Manifesting</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#21457A">
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; color: #2B2B2B; background: #FAF7F0; line-height: 1.6; font-size: 16px; min-height: 100vh; display: flex; flex-direction: column; }
+    .top { background: #21457A; padding: 18px 16px; text-align: center; }
+    .top a { color: #F2C75C; text-decoration: none; font-weight: 600; font-size: 15px; letter-spacing: .02em; }
+    main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 48px 16px; }
+    .card { max-width: 440px; width: 100%; background: #fff; border: 1px solid #E6E0D2; border-radius: 20px; padding: 36px 28px; text-align: center; }
+    .eyebrow { color: #9A7B35; font-weight: 600; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 10px; }
+    h1 { color: #21457A; font-size: 26px; font-weight: 700; margin-bottom: 14px; }
+    p { color: #3A3A3C; }
+    p + p { margin-top: 10px; }
+    .btn { display: inline-block; margin-top: 24px; border: 0; cursor: pointer; padding: 15px 32px; border-radius: 999px; font: 700 15px "Inter", sans-serif; color: #21457A; background: #F2C75C; background-image: linear-gradient(100deg, #D8962A 0%, #F2C75C 30%, #FFF1C2 50%, #F2C75C 70%, #D8962A 100%); box-shadow: 0 6px 24px rgba(242,199,92,0.35); text-decoration: none; }
+    .btn[disabled] { opacity: .6; cursor: default; }
+    .home { display: inline-block; margin-top: 18px; color: #21457A; font-size: 14px; }
+    [hidden] { display: none !important; }
+    .foot { text-align: center; color: #6E6E73; font-size: 13px; padding: 20px 16px 32px; }
+    .foot a { color: #6E6E73; }
+  </style>
+</head>
+<body>
+  <div class="top"><a href="/">Business Manifesting</a></div>
+  <main>
+    <div class="card">
+      <p class="eyebrow">Email preferences</p>
+      <div data-s="loading"><h1>One moment</h1><p>Checking your link.</p></div>
+      <div data-s="ready" hidden>
+        <h1>Unsubscribe?</h1>
+        <p>You'll stop getting emails from Business Manifesting by Rola Diab.</p>
+        <button class="btn" id="confirm" type="button">Confirm unsubscribe</button>
+      </div>
+      <div data-s="done" hidden><h1>You're unsubscribed</h1><p>You won't get these emails anymore.</p><a class="home" href="/">Back to Business Manifesting</a></div>
+      <div data-s="invalid" hidden><h1>This link has expired</h1><p>It may have been used already.</p><p>Reply to any of our emails and we'll take care of it.</p><a class="home" href="/">Back to Business Manifesting</a></div>
+      <div data-s="error" hidden><h1>That didn't go through</h1><p>Please try again in a minute, or reply to any of our emails and we'll take care of it.</p></div>
+    </div>
+  </main>
+  <div class="foot">Business Manifesting by Rola Diab &middot; <a href="/privacy/">Privacy</a></div>
+  <script>
+  (function () {
+    var FN = "https://zyonpiskcpoiwhkgxdjp.supabase.co/functions/v1/handle-email-unsubscribe";
+    var KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp5b25waXNrY3BvaXdoa2d4ZGpwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Njg2NTM0MDgsImV4cCI6MjA4NDIyOTQwOH0.2AdGgTflahS0Y_jO66BmH4b8n5PwDp-0wtQPtFPh_BI";
+    var token = new URLSearchParams(location.search).get("token");
+    function show(s) { document.querySelectorAll("[data-s]").forEach(function (el) { el.hidden = el.getAttribute("data-s") !== s; }); }
+    if (!token) { show("invalid"); return; }
+    fetch(FN + "?token=" + encodeURIComponent(token), { headers: { apikey: KEY } })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (x) {
+        if (!x.ok) return show("invalid");
+        if (x.d.valid === false && x.d.reason === "already_unsubscribed") return show("done");
+        show(x.d.valid ? "ready" : "invalid");
+      })
+      .catch(function () { show("invalid"); });
+    document.getElementById("confirm").addEventListener("click", function () {
+      var b = this; b.disabled = true; b.textContent = "One moment";
+      fetch(FN, { method: "POST", headers: { "Content-Type": "application/json", apikey: KEY }, body: JSON.stringify({ token: token }) })
+        .then(function (r) { return r.json(); })
+        .then(function (d) { show(d.success || d.reason === "already_unsubscribed" ? "done" : "error"); })
+        .catch(function () { show("error"); });
+    });
+  })();
+  </script>
+</body>
+</html>
