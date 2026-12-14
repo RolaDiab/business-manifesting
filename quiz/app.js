@@ -292,7 +292,7 @@
       '<div class="qo-cards">' +
         '<div class="qo-card"><p class="qo-lab">The foundation</p><h3>Ground &amp; Clear</h3><div class="qo-pr">$25</div>' +
           '<p>Clear the energy you\'re carrying that may not be yours. Guided audio, 15 minutes.</p>' +
-          '<a class="btn btn-navy" href="' + esc(Q.OFFER_GC_URL) + '" data-act="offer-gc">Get Ground &amp; Clear for $25</a></div>' +
+          '<a class="btn btn-ghost" href="' + esc(Q.OFFER_GC_URL) + '" data-act="offer-gc">Get Ground &amp; Clear for $25</a></div>' +
         '<div class="qo-card best qo-timed"><p class="qo-lab">Best value · next 24 hours</p><h3>Ground &amp; Clear + The CLEAR Method™</h3><div class="qo-pr">$197 <s>$322</s></div>' +
           '<p>Clear the energy first. Then clear the limiting belief sitting in your body, so your mind says yes and your body says yes too.</p>' +
           '<a class="btn btn-gold" href="' + esc(Q.OFFER_BUNDLE_URL) + '" data-act="offer-bundle">Get both for $197</a></div>' +
@@ -305,10 +305,10 @@
       '<button class="qo-x" data-qo-close aria-label="Close">×</button>' +
       '<p class="eyebrow dark">Your results are ready. One more thing.</p>' +
       '<h2>Start clearing ' + cap(pillar) + ' today</h2>' +
-      '<div class="qo-timer dark"><span data-qo="h">24</span><i>:</i><span data-qo="m">00</span><i>:</i><span data-qo="s">00</span></div>' +
+      '<div class="qo-timer"><span data-qo="h">24</span><i>:</i><span data-qo="m">00</span><i>:</i><span data-qo="s">00</span></div>' +
       '<p>For the next 24 hours, get Ground &amp; Clear plus The CLEAR Method™ for $197 instead of $322. Or start with Ground &amp; Clear for $25.</p>' +
       '<a class="btn btn-gold" href="' + esc(Q.OFFER_BUNDLE_URL) + '" data-act="offer-bundle">Get both for $197</a>' +
-      '<a class="btn btn-navy" href="' + esc(Q.OFFER_GC_URL) + '" data-act="offer-gc">Get Ground &amp; Clear for $25</a>' +
+      '<a class="btn btn-ghost" href="' + esc(Q.OFFER_GC_URL) + '" data-act="offer-gc">Get Ground &amp; Clear for $25</a>' +
       '<button class="btn btn-link" data-qo-close>No thanks, show my results</button>' +
     '</div></div>';
   }
