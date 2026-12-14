@@ -201,6 +201,6 @@
 .sp.blue { --plum: #172F55; background: var(--plum); }
 .sp.blue .nav { background: rgba(23,47,85,0.86); }
 .sp.blue .hero-x { background: radial-gradient(80% 70% at 70% 10%, #2B5590 0%, var(--plum) 70%); }
-.sp.blue .navy { background: #21457A; }
+.sp.blue .navy { background: #12335C; }
 .sp.blue .finalx { background: radial-gradient(90% 120% at 50% 0%, #2B5590 0%, var(--plum) 70%); }
 @media (max-width: 640px) { .sp.blue .buybar { background: rgba(23,47,85,0.94); } }

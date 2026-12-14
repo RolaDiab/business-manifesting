@@ -3,7 +3,7 @@
 .sp.cc { --plum: #172F55; --navy: #0F2544; background: var(--plum); }
 .cc .nav { background: rgba(23,47,85,0.86); }
 .cc .hero-x { background: radial-gradient(80% 70% at 70% 10%, #2B5590 0%, var(--plum) 70%); }
-.cc .navy { background: #21457A; }
+.cc .navy { background: #12335C; }
 .cc .finalx { background: radial-gradient(90% 120% at 50% 0%, #2B5590 0%, var(--plum) 70%); }
 .cc .foot, .cc .foot a { background: var(--plum); }
 .cc .buybar { background: rgba(23,47,85,0.94); }
