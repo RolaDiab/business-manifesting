@@ -272,6 +272,78 @@
       '</div></section>';
   }
 
+  // ---------- 24-hour Ground & Clear offer ----------
+  var OFFER_KEY = "bm_offer_start";
+  function offerStart(fresh) {
+    var st = 0;
+    try { st = parseInt(localStorage.getItem(OFFER_KEY), 10) || 0; } catch (e) {}
+    if (!st && fresh) { st = Date.now(); try { localStorage.setItem(OFFER_KEY, String(st)); } catch (e) {} }
+    return st;
+  }
+  function offerLeft(st) { return Math.max(0, st + (Q.OFFER_HOURS || 24) * 36e5 - Date.now()); }
+  function offerPageUrl(pillar, st) {
+    return Q.OFFER_PAGE + "?pillar=" + encodeURIComponent(pillar) + "&t=" + st + "&utm_source=quiz-results";
+  }
+  function offerBand(pillar, st) {
+    return '<section class="qoffer" id="qoffer"><div class="wrap narrow center">' +
+      '<p class="eyebrow">A one-time offer, just for you</p>' +
+      '<div class="qo-timer" aria-live="off"><span data-qo="h">24</span><i>:</i><span data-qo="m">00</span><i>:</i><span data-qo="s">00</span></div>' +
+      '<p class="qo-sub">Your result shows ' + cap(pillar) + ' is the pillar slowing you down. The fix doesn\'t start with more effort. It starts with clearing.</p>' +
+      '<div class="qo-cards">' +
+        '<div class="qo-card"><p class="qo-lab">The foundation</p><h3>Ground &amp; Clear</h3><div class="qo-pr">$25</div>' +
+          '<p>Clear the energy you\'re carrying that may not be yours. Guided audio, 15 minutes.</p>' +
+          '<a class="btn btn-navy" href="' + esc(Q.OFFER_GC_URL) + '" data-act="offer-gc">Get Ground &amp; Clear for $25</a></div>' +
+        '<div class="qo-card best qo-timed"><p class="qo-lab">Best value · next 24 hours</p><h3>Ground &amp; Clear + The CLEAR Method™</h3><div class="qo-pr">$197 <s>$322</s></div>' +
+          '<p>Clear the energy first. Then clear the limiting belief sitting in your body, so your mind says yes and your body says yes too.</p>' +
+          '<a class="btn btn-gold" href="' + esc(Q.OFFER_BUNDLE_URL) + '" data-act="offer-bundle">Get both for $197</a></div>' +
+      '</div>' +
+      '<p class="qo-note"><span class="qo-live">The $197 price ends when the timer hits zero. </span><span class="qo-ended">The $197 bundle offer has ended.</span> <a href="' + esc(offerPageUrl(pillar, st)) + '">See the full offer</a></p>' +
+    '</div></section>';
+  }
+  function offerPopup(pillar) {
+    return '<div class="qo-pop" role="dialog" aria-modal="true" aria-label="Your 24-hour offer"><div class="qo-pop-box">' +
+      '<button class="qo-x" data-qo-close aria-label="Close">×</button>' +
+      '<p class="eyebrow dark">Your results are ready. One more thing.</p>' +
+      '<h2>Start clearing ' + cap(pillar) + ' today</h2>' +
+      '<div class="qo-timer dark"><span data-qo="h">24</span><i>:</i><span data-qo="m">00</span><i>:</i><span data-qo="s">00</span></div>' +
+      '<p>For the next 24 hours, get Ground &amp; Clear plus The CLEAR Method™ for $197 instead of $322. Or start with Ground &amp; Clear for $25.</p>' +
+      '<a class="btn btn-gold" href="' + esc(Q.OFFER_BUNDLE_URL) + '" data-act="offer-bundle">Get both for $197</a>' +
+      '<a class="btn btn-navy" href="' + esc(Q.OFFER_GC_URL) + '" data-act="offer-gc">Get Ground &amp; Clear for $25</a>' +
+      '<button class="btn btn-link" data-qo-close>No thanks, show my results</button>' +
+    '</div></div>';
+  }
+  var offerTimer = null;
+  function wireOffer(st, pillar, fresh) {
+    if (offerTimer) clearInterval(offerTimer);
+    function z(n) { return String(n).padStart(2, "0"); }
+    function tick() {
+      var left = offerLeft(st), sec = Math.floor(left / 1000);
+      document.querySelectorAll('[data-qo="h"]').forEach(function (e) { e.textContent = z(Math.floor(sec / 3600)); });
+      document.querySelectorAll('[data-qo="m"]').forEach(function (e) { e.textContent = z(Math.floor(sec % 3600 / 60)); });
+      document.querySelectorAll('[data-qo="s"]').forEach(function (e) { e.textContent = z(sec % 60); });
+      if (!left) {
+        document.body.classList.add("qo-over");
+        var p = document.querySelector(".qo-pop"); if (p) p.remove();
+        clearInterval(offerTimer);
+      }
+    }
+    tick();
+    offerTimer = setInterval(tick, 1000);
+    if (fresh && offerLeft(st)) {
+      setTimeout(function () {
+        if (!document.getElementById("qoffer") || document.querySelector(".qo-pop")) return;
+        document.body.insertAdjacentHTML("beforeend", offerPopup(pillar));
+        track("offer_popup");
+        var pop = document.querySelector(".qo-pop");
+        pop.addEventListener("click", function (e) {
+          if (e.target === pop || e.target.hasAttribute("data-qo-close")) { pop.remove(); }
+          else if (e.target.closest("[data-act^=offer]")) { track(e.target.closest("[data-act]").getAttribute("data-act")); }
+        });
+        tick();
+      }, 2500);
+    }
+  }
+
   var justFinished = false;
   function renderResult(name, points) {
     var fresh = justFinished;
@@ -333,12 +405,15 @@
             '<p class="promo-msg" aria-live="polite"></p></details>' : '') +
       '</div></div></section>';
 
+    var offerPillar = Q.PILLARS[s.blocks[0]];
+    var offerSt = Q.OFFER_GC_URL ? offerStart(fresh) : 0;
+    var offerOn = !!offerSt;
     app.innerHTML =
       '<section class="result-hero"><div class="wrap result-grid">' +
         '<div><p class="eyebrow">' + (name ? esc(name) + "'s" : "Your") + ' Results</p><h1>Your Performance Score</h1>' +
         '<p class="hero-note">Scored across 7 pillars of performance.</p></div>' +
         '<div class="score-card"><div class="score">' + s.overall + '%</div><div class="bar"><div class="fill" style="width:' + s.overall + '%"></div></div><div class="tier">' + esc(s.tier) + '</div></div>' +
-      '</div></section>' +
+      '</div></section>' + (offerOn ? offerBand(offerPillar, offerSt) : '') +
       '<section class="band"><div class="wrap narrow prose">' + (fresh ? '<p class="mail-note">A copy of your results is on its way to your inbox. Don\'t see it? Check your Promotions or Spam folder.</p>' : '') + tierBlocks + '</div></section>' +
       '<section class="band alt"><div class="wrap narrow"><h2>' + blocksTitle + '</h2><p class="sub">' + blocksSub + '</p>' + blocks +
         cta(s.overall >= 100 ? "Ready to go even further?" : "Ready to get your missing " + (100 - s.overall) + "% back?") + '</div></section>' + offer +
@@ -353,6 +428,8 @@
         '<div class="share"><button class="btn btn-ghost" data-act="copy" data-url="' + esc(resultUrl(code)) + '">Copy link to my results</button></div>' +
         '<p class="contact">Follow Rola: <a href="https://www.instagram.com/rolaspeaks/" target="_blank" rel="noopener">Instagram @rolaspeaks</a> · <a href="https://www.youtube.com/@Rolaspeaks" target="_blank" rel="noopener">YouTube @Rolaspeaks</a></p>' +
       '</div></section>' + footer();
+    document.body.classList.remove("qo-over");
+    if (offerOn) wireOffer(offerSt, offerPillar, fresh);
   }
 
   // ---------- Lead delivery ----------
@@ -448,6 +525,7 @@
     else if (act === "restart") { state = { step: 0, answers: [], profile: state.profile || {}, gate: state.gate }; save(); route(); }
     else if (act === "home") { go(-1); }
     else if (act === "clear") { track("clear_click"); }
+    else if (act === "offer-gc" || act === "offer-bundle") { track(act); }
     else if (act === "back") {
       if (state.step === 0) { state.gate.done = false; go(0); }
       else go(state.step - 1);
