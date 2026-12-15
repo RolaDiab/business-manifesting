@@ -30,7 +30,9 @@ window.QUIZ = {
   CLEAR_URL: "",
   // Quiz offer: Ground & Clear $25, then a one-time CLEAR Method add-on ($225) on /offer/next/.
   // GHL payment links (buyer flows trigger on these products). Clock starts when the quiz is finished.
-  OFFER_GC_URL: "https://link.fastpaydirect.com/payment-link/6b1fcc4e2904a980b8887d02",
+  // Dec 15: offer hidden on Rola's call ("Don't let that offer after the quiz show up").
+  // Results only, then education. To bring it back: https://link.fastpaydirect.com/payment-link/6b1fcc4e2904a980b8887d02
+  OFFER_GC_URL: "",
   OFFER_BUNDLE_URL: "",
   OFFER_PAGE: "https://businessmanifesting.com/offer/",
   OFFER_HOURS: 4,
