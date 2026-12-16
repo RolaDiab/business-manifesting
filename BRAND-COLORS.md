@@ -22,11 +22,15 @@ Light surfaces: ink #1D1D1F, muted #6E6E73, soft bg #F5F5F7, line #D2D2D7
 Links on white pages ...................... #0F2544
 Fonts: headings Archivo (800/900), body Inter.
 
-Email header image: businessmanifesting.com/email/brand/header-band.png (bg #12335C since Dec 14).
+Email header (Rola, Dec 16: "this is the header, everything should look like this"): band #21457A, the
+transparent Business Manifesting wordmark centered (360x48 at 600 wide, 26px padding top and bottom),
+rounded top corners from the 18px email card. Image: businessmanifesting.com/email/brand/header-band.png
+(1200x200, band #21457A). GHL custom value {{custom_values.brand_header}} holds the same header in HTML.
+Email buttons: gold #F2C75C pill, navy #0F2544 text, no underline. Never navy buttons.
 
 ## Old colors: replace on sight
 
-#21457A  old site blue (was the page blue; now only a dead layer)   -> #12335C (background) or #0F2544 (text on light/gold)
+#21457A  old site blue: still replace on the WEBSITE. Exception: it IS the email header band (see above).
 #25497F  old card blue                                                -> #234167
 #1F4C80, #285B94, #2A5590, #2C5590, #223F69  older blue drafts      -> #12335C / #16406C
 #192F53, #152442                                                      -> #12335C (bg) / #0F2544 (text)
