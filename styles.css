@@ -958,6 +958,11 @@ html, body { overflow-x: clip; }
 @media (min-width: 901px) and (min-aspect-ratio: 1/1) {
   .home-hero.full .split-photo img, .dark-page .home-hero.full .split-photo img { object-fit: contain; object-position: right bottom; }
 }
+/* Caption sits in the empty stage to the right of her feet, measured from the photo itself (photo is 3:2, right-bottom aligned) */
+@media (min-width: 901px) and (min-aspect-ratio: 1/1) {
+  .home-hero.full .split-photo { container-type: size; }
+  .home-hero.full .hero-name { --pw: min(100cqw, 150cqh); --ph: min(100cqh, 66.667cqw); right: calc(var(--pw) * 0.015); bottom: calc(var(--ph) * 0.075); width: calc(var(--pw) * 0.185); max-width: none; }
+}
 .hero-name { position: absolute; z-index: 2; right: 2.5vw; bottom: 34%; max-width: 230px; margin: 0; text-align: left; color: #fff; text-shadow: 0 2px 14px rgba(13, 39, 72, 0.85); }
 .hero-name strong { display: block; font-size: 24px; font-weight: 700; letter-spacing: 0.01em; }
 .hero-name span { display: block; margin-top: 6px; font-size: 12px; font-weight: 600; line-height: 1.45; letter-spacing: 0.12em; text-transform: uppercase; color: #F2C75C; }
