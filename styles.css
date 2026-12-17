@@ -953,3 +953,13 @@ html, body { overflow-x: clip; }
 .dark-page .hook p.clear-callout { color: #fff; font-size: 21px; margin-top: 24px; }
 .dark-page .hook p.clear-callout strong { color: #F2C75C; }
 .energy-band .cta-row { justify-content: center; }
+
+/* Name caption on the home hero photo */
+.hero-name { position: absolute; z-index: 2; left: 72%; bottom: 7%; transform: translateX(-50%); margin: 0; text-align: center; color: #fff; text-shadow: 0 2px 14px rgba(13, 39, 72, 0.85); white-space: nowrap; }
+.hero-name strong { display: block; font-size: 22px; font-weight: 700; letter-spacing: 0.01em; }
+.hero-name span { display: block; margin-top: 2px; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #F2C75C; }
+@media (max-width: 900px), (max-aspect-ratio: 1/1) {
+  .hero-name { left: auto; right: 16px; bottom: 12px; transform: none; text-align: right; }
+  .hero-name strong { font-size: 17px; }
+  .hero-name span { font-size: 10px; }
+}
