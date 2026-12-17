@@ -963,3 +963,6 @@ html, body { overflow-x: clip; }
   .hero-name strong { font-size: 17px; }
   .hero-name span { font-size: 10px; }
 }
+
+/* Home: center the buttons in the two program cards */
+.home-programs .program-card > .btn { align-self: center; }
