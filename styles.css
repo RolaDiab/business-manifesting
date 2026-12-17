@@ -969,3 +969,15 @@ html, body { overflow-x: clip; }
 
 /* Home: center the buttons in the two program cards */
 .home-programs .program-card > .btn { align-self: center; }
+
+/* Slimmer logo strips (Rola, 2026-12-17) */
+.trust-row { padding: 10px 0 12px; }
+.trust-row + .trust-row { margin-top: 10px; }
+.trust-label, .trust-label:not(:first-child) { margin: 0 0 4px; }
+.marquee-set img:not(.wide), .marquee-set img.big { height: 54px; max-width: 170px; }
+.marquee-set img.wide { height: 28px; }
+@media (max-width: 560px) {
+  .trust-row { padding: 8px 0 10px; }
+  .marquee-set img:not(.wide), .marquee-set img.big { height: 42px; }
+  .marquee-set img.wide { height: 24px; }
+}
