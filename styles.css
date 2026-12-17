@@ -990,3 +990,8 @@ html, body { overflow-x: clip; }
 /* About: pull quote in Rola's story */
 .longform blockquote { margin: 28px 0; padding: 4px 0 4px 22px; border-left: 3px solid #E8C468; }
 .longform blockquote p { margin: 0; font-size: clamp(22px, 2.4vw, 28px); line-height: 1.35; font-weight: 700; color: #F2C75C; }
+
+/* What is business manifesting: gold accents in the text */
+.gold-accents ul li strong, .gold-accents .def strong { color: #F2C75C; }
+.gold-accents h3, .dark-page .gold-accents h3 { color: #F2C75C; }
+.gold-accents .def { border-left: 3px solid #E8C468; padding-left: 20px; }
