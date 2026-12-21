@@ -85,6 +85,11 @@ button[disabled] { opacity: 0.6; cursor: wait; }
 
 .foot { text-align: center; font-size: 12px; color: var(--muted); padding: 28px 22px 40px; border-top: 1px solid rgba(0,0,0,0.06); }
 .foot a { color: var(--muted); }
+.foot-social { display: flex; justify-content: center; gap: 22px; margin: 0 0 14px; }
+.foot .foot-social a { color: #9A7B35; display: inline-flex; padding: 6px; border-radius: 50%; transition: color .2s, transform .2s; }
+.foot .foot-social a:hover, .foot .foot-social a:focus-visible { color: #0F2544; transform: translateY(-1px); }
+.dark-page .foot .foot-social a { color: #E8C468; }
+.dark-page .foot .foot-social a:hover, .dark-page .foot .foot-social a:focus-visible { color: #fff; }
 
 @media (max-width: 760px) {
   .hero { padding: 64px 16px 64px; }
