@@ -71,14 +71,14 @@
       sentences(ins[0]).forEach(function (s) { b += p(esc(s)); });
       b += p("This week, try this:");
       sentences(ins[1]).forEach(function (s) { b += p(esc(s)); });
-      b += p("Then hit reply and tell me what you noticed.");
-      b += p("I read every reply.");
     }
-    b += '<p style="margin:30px 0 0;font-family:' + FONT + ';font-size:17px;font-weight:600;color:' + TEXT_NAVY + ';">Make success inevitable,</p>';
-    b += '<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>' +
-      '<td style="padding:14px 16px 0 0;vertical-align:middle;"><img src="' + SITE + '/email/brand/rola-headshot.jpg" alt="Rola Diab" width="64" height="64" style="display:block;width:64px;height:64px;border-radius:50%;border:2px solid ' + GOLD + ';"></td>' +
-      '<td style="padding:14px 0 0;vertical-align:middle;"><p style="margin:0;font-family:' + FONT + ';font-size:18px;font-weight:600;color:' + TEXT_NAVY + ';">Rola Diab</p>' +
-      '<p style="margin:0;font-family:' + FONT + ';font-size:13px;line-height:1.5;color:' + GOLD_TEXT + ';">Advisor to leaders and founders<br>Where Manifesting Meets Performance Science</p></td></tr></table>';
+    b += p('If you\'d like to learn how to clear your energy, <a href="' + SITE + '/products/ground-and-clear/" style="color:' + NAVY + ';font-weight:bold;text-decoration:underline;">click here for Ground &amp; Clear</a>.');
+    b += '<p style="margin:30px 0 0;font-family:Georgia,\'Times New Roman\',serif;font-size:19px;color:' + NAVY + ';">Make success inevitable,</p>';
+    b += '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:12px 0 0;"><tr>' +
+      '<td width="78" valign="middle" style="padding:0 14px 0 0;width:64px;"><img src="https://files.leadconnectorhq.com/file/6b2182b508b5b4cd19a5a501/rola-round-photo.jpg" width="64" height="64" alt="Rola Diab" style="display:block;width:64px;height:64px;border:0;border-radius:50%;"></td>' +
+      '<td valign="middle" style="font-family:Arial,Helvetica,sans-serif;"><p style="margin:0;font-family:Georgia,\'Times New Roman\',serif;font-size:17px;font-weight:bold;color:' + NAVY + ';">Rola Diab</p>' +
+      '<p style="margin:3px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#555555;">Advisor to Founders and Leaders</p>' +
+      '<p style="margin:4px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:14px;color:' + NAVY + ';"><a href="https://roladiab.com" style="color:' + NAVY + ';text-decoration:none;">roladiab.com</a> <span style="color:' + GOLD + ';">|</span> <a href="' + SITE + '" style="color:' + NAVY + ';text-decoration:none;">BusinessManifesting.com</a></p></td></tr></table>';
     b += '<div style="height:24px;line-height:24px;font-size:0;">&nbsp;</div>';
     b += ps("P.S. Save this email.");
     b += ps("Your results link is the only copy of your results.");
