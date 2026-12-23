@@ -2,7 +2,8 @@
   "use strict";
   // Application for working with Rola (rebuilt 2026-12-01, approved flow in the ReLearn podcast session).
   // Five screens. Routes:
-  //   call with Rola = $150K+ (any format, any timing; Rola 2026-12-03)
+  //   call with Rola = $150K+ (any format except "On my own", any timing; Rola 2026-12-03)
+  //   call with Liv  = $150K+ who chose "On my own for now, with guided practices" (Rola 2026-12-23)
   //   Founders Group = under $150K who chose 1:1, group or either, any timing (Rola 2026-12-03): Founders Group call invite
   //                    (calendar OCjut..., Rola 2026-12-04), then Ground & Clear + Group Manifesting Live, then the Founders Group emails.
   //   own pace      = under $150K who chose "On my own" -> Ground & Clear + Group Manifesting Live
@@ -21,6 +22,8 @@
     SEAT_BOOKING_ENDS: "2026-12-08T21:00:00+04:00",
     LIVE_URL: "/live/",
     PRIVATE_BOOKING_URL: "https://api.leadconnectorhq.com/widget/booking/T5FW8VnbAbvoi3C1zAuA",
+    // $150K+ who chose "On my own ... guided practices" get Liv's calendar, not Rola's (Rola 2026-12-23).
+    LIV_BOOKING_URL: "https://api.leadconnectorhq.com/widget/booking/g5iAYzRSxAPP5qpDPmKf",
     // Founders Group call = round-robin "Founders Call (Renas or Liv)" (77aDO..., 30 min), replacing
     // "Founders Call (Team Rola Diab)" (Rola 2026-12-13).
     // Under $150K come here; $150K+ go to Rola's Discovery Call (PRIVATE_BOOKING_URL).
@@ -195,7 +198,7 @@
     var opts = function (k) { var q = Q.filter(function (q) { return q.key === k; })[0]; return q ? q.opts : []; };
     var rev = opts("revenue").indexOf(v.revenue), fmt = opts("format").indexOf(v.format), when = opts("start").indexOf(v.start);
     var qualified = rev >= 1; // $150K+ gets a call whatever the timing, "exploring" included (Rola 2026-12-03)
-    if (qualified) return "private";
+    if (qualified) return fmt === 3 ? "liv" : "private"; // "On my own" goes to Liv (Rola 2026-12-23)
     if (fmt === 3) return "own-pace"; // only "On my own"; anyone who asked to work with Rola goes to the group (Rola 2026-12-03)
     return "group";                                 // everyone else is invited to Founders Group (Founders call: Renas first, Rola if he is full)
   }
@@ -204,7 +207,7 @@
     return [
       "APPLICATION from businessmanifesting.com",
       BOOKED ? "ALREADY BOOKED A CALL. The form alone would have routed them to:" : null,
-      "ROUTE: " + (route === "private" ? "Call with Rola (shown the calendar)." + (v.format ? " Wants: " + v.format : "") : route === "group" ? "Founders Group (shown the Founders Group call calendar + Founders Group emails)" : "Own pace (Ground & Clear + Group Manifesting Live)"),
+      "ROUTE: " + (route === "liv" ? "Call with Liv (shown Liv's calendar). Wants: " + v.format : route === "private" ? "Call with Rola (shown the calendar)." + (v.format ? " Wants: " + v.format : "") : route === "group" ? "Founders Group (shown the Founders Group call calendar + Founders Group emails)" : "Own pace (Ground & Clear + Group Manifesting Live)"),
       "",
       "Title and company: " + v.title,
       FOUNDERS ? "FROM THE FOUNDERS PAGE" : null,
@@ -281,6 +284,12 @@
         '<p class="q-help">Choose a time for your call with Rola. 30 minutes, by video. We&rsquo;ll look at what you want to create and the best way to work together.</p>' +
         '<div class="cal live"><iframe src="' + withYou(CONFIG.PRIVATE_BOOKING_URL) + '" title="Book your call with Rola" loading="lazy"></iframe></div>' +
         '<p class="small">Calendar not loading? <a href="' + withYou(CONFIG.PRIVATE_BOOKING_URL) + '" target="_blank" rel="noopener">Open it in a new tab</a>. If you don\'t book today, Rola will follow up by email.</p>';
+    } else if (route === "liv") {
+      html += '<p class="q-step">Application received</p>' +
+        '<h2 class="q-title">You\'re a fit, ' + name + '.</h2>' +
+        '<p class="q-help">Choose a time for your call with Liv, from Rola\'s team. 30 minutes, by video. You&rsquo;ll talk about what you want to create and the best way to begin.</p>' +
+        '<div class="cal live"><iframe src="' + withYou(CONFIG.LIV_BOOKING_URL) + '" title="Book your call with Liv" loading="lazy"></iframe></div>' +
+        '<p class="small">Calendar not loading? <a href="' + withYou(CONFIG.LIV_BOOKING_URL) + '" target="_blank" rel="noopener">Open it in a new tab</a>.</p>';
     } else {
       html += '<p class="q-step">Application received</p>' +
         '<h2 class="q-title">Thank you, ' + name + '.</h2>' +
