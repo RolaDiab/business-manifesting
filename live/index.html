@@ -42,6 +42,9 @@
     .next-session .line button { grid-column: 1 / -1; }
     .next-session .consent { text-align: left; }
     @media (max-width: 760px) { .next-session .line { grid-template-columns: 1fr; } }
+    /* Closing form: phone box makes 4 fields, so the button sits centered on its own row (Rola 2026-12-23) */
+    .closing .line button { grid-column: 1 / -1; justify-self: center; min-width: 315px; margin-top: 6px; }
+    @media (max-width: 760px) { .closing .line button { justify-self: stretch; min-width: 0; } }
     .live-host { max-width: 900px; margin: 0 auto; padding: 96px 22px; display: flex; gap: 44px; align-items: center; flex-wrap: wrap; justify-content: center; }
     .live-host img { width: 280px; max-width: 100%; border-radius: 18px; border: 2px solid #F2C75C; }
     .live-host .txt { flex: 1; min-width: 260px; }
@@ -169,6 +172,7 @@
           <input name="first_name" type="text" placeholder="First name" autocomplete="given-name" aria-label="First name" required>
           <input name="last_name" type="text" placeholder="Last name" autocomplete="family-name" aria-label="Last name" required>
           <input name="email" type="email" placeholder="Email" autocomplete="email" aria-label="Email" required>
+          <input name="phone" type="tel" placeholder="Phone, with country code" autocomplete="tel" aria-label="Phone" maxlength="40" required>
           <button type="submit">Send me the invitation</button>
         </div>
         <label class="consent"><input name="consent" type="checkbox" required> Email me the Group Manifesting Live invitations. Unsubscribe anytime. <a href="/privacy/" target="_blank" rel="noopener">Privacy Policy</a></label>
