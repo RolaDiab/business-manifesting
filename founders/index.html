@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Archivo:wdth,wght@100..125,700..900&display=swap">
-  <link rel="stylesheet" href="/styles.css?v=125">
+  <link rel="stylesheet" href="/styles.css?v=128">
   <style>
     /* Founders page only. Everything else comes from the shared site styles. No italics anywhere. */
     .founders * { font-style: normal; }
@@ -122,8 +122,9 @@
                color: #0F2544; background: #C9D5EC; padding: 2px 7px; border-radius: 999px; vertical-align: 2px; }
     .ic-track input { position: absolute; left: 0; right: 0; top: -10px; bottom: -10px; width: 100%; margin: 0; opacity: 0; cursor: pointer; }
     .ic-track:focus-within { outline: 3px solid #F2C75C; outline-offset: 5px; }
-    .impact .btn { display: inline-block; background: #F2C75C; color: #0F2544; font-weight: 700; font-size: 15px; padding: 12px 24px; border-radius: 999px; text-decoration: none; }
-    .impact .btn:hover { background: #F0D284; text-decoration: none; }
+    .impact .btn { display: inline-block; background: linear-gradient(100deg, #D8962A 0%, #F2C75C 30%, #FFF1C2 50%, #F2C75C 70%, #D8962A 100%); background-size: 250% 100%; animation: radiant 6s ease-in-out infinite; color: #0F2544; font-weight: 700; font-size: 15px; padding: 12px 24px; border-radius: 999px; text-decoration: none; }
+    .impact .btn:hover { filter: brightness(1.06); text-decoration: none; }
+    @media (prefers-reduced-motion: reduce) { .impact .btn { animation: none; } }
     .impact .btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 
     @media (max-width: 920px) {

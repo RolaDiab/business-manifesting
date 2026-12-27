@@ -456,8 +456,9 @@ body.dark-page { background: #12335C; color: #fff; }
 .dark-page .apply-form .opt { background: #234167; border-color: rgba(255,255,255,0.15); color: #fff; }
 .dark-page .apply-form .opt:has(input:checked) { background: #2D5592; border-color: #F2C75C; }
 .dark-page .apply-form .opt input { accent-color: #F2C75C; }
-.dark-page .apply-form button { background: #F2C75C; color: #0F2544; }
-.dark-page .apply-form button:hover { background: #F7D67E; }
+.dark-page .apply-form button { background: linear-gradient(100deg, #D8962A 0%, #F2C75C 30%, #FFF1C2 50%, #F2C75C 70%, #D8962A 100%); background-size: 250% 100%; animation: radiant 6s ease-in-out infinite; color: #0F2544; }
+.dark-page .apply-form button:hover { filter: brightness(1.06); }
+@media (prefers-reduced-motion: reduce) { .dark-page .apply-form button { animation: none; } }
 .dark-page .inquiry-form select { border-color: transparent; }
 .dark-page .foot { background: #12335C; color: rgba(255,255,255,0.55); border-top-color: rgba(255,255,255,0.08); }
 .dark-page .foot a { color: rgba(255,255,255,0.7); }
@@ -988,5 +989,5 @@ html, body { overflow-x: clip; }
 }
 
 /* About: pull quote in Rola's story */
-.longform blockquote { margin: 28px 0; padding: 4px 0 4px 22px; border-left: 3px solid #E8C468; }
+.longform blockquote { margin: 28px 0; padding: 4px 0 4px 22px; border-left: 3px solid #F2C75C; }
 .longform blockquote p { margin: 0; font-size: clamp(22px, 2.4vw, 28px); line-height: 1.35; font-weight: 700; color: #F2C75C; }

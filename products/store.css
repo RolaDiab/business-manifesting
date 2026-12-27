@@ -12,8 +12,9 @@
 .sc-promise { margin: 0 0 22px; font-size: 16px; line-height: 1.5; color: #3A3A3F; }
 .sc-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 16px; border-top: 1px solid var(--line); }
 .sc-price { font-family: "Archivo", "Inter", sans-serif; font-weight: 900; font-size: 26px; color: var(--navy); }
-.sc-go { margin-left: auto; font-size: 15px; font-weight: 700; color: var(--navy); background: #F2C75C; padding: 10px 16px; border-radius: 980px; white-space: nowrap; }
-.store-card:hover .sc-go { background: #F6D47A; }
+.sc-go { margin-left: auto; font-size: 15px; font-weight: 700; color: var(--navy); background: linear-gradient(100deg, #D8962A 0%, #F2C75C 30%, #FFF1C2 50%, #F2C75C 70%, #D8962A 100%); background-size: 250% 100%; animation: radiant 6s ease-in-out infinite; padding: 10px 16px; border-radius: 980px; white-space: nowrap; }
+.store-card:hover .sc-go { filter: brightness(1.06); }
+@media (prefers-reduced-motion: reduce) { .sc-go { animation: none; } }
 .store-guide { max-width: 860px; margin: 72px auto 0; text-align: center; }
 .dark-page .store-guide h2 { font-family: "Archivo", "Inter", sans-serif; font-weight: 900; font-stretch: 112%; font-variation-settings: "wdth" 112; letter-spacing: -0.02em; font-size: clamp(28px, 3.6vw, 40px); color: #fff; margin: 0 0 24px; }
 .sg-rows { display: grid; gap: 10px; text-align: left; }
@@ -55,5 +56,5 @@
 .sb-foot { margin-top: auto; display: flex; align-items: center; gap: 12px; padding-top: 16px; border-top: 1px solid var(--line); }
 .sb-price { font-family: "Archivo", "Inter", sans-serif; font-weight: 900; font-size: 26px; color: var(--navy); }
 .sb-price s { font-size: 17px; font-weight: 700; color: #8A8A90; margin-left: 6px; }
-.sb-card:hover .sc-go { background: #F6D47A; }
+.sb-card:hover .sc-go { filter: brightness(1.06); }
 @media (max-width: 980px) { .sb-grid { grid-template-columns: 1fr; max-width: 620px; margin: 0 auto; } }
