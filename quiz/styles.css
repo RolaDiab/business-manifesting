@@ -244,15 +244,18 @@ h1 { font-size: clamp(2.3rem, 5.6vw, 3.9rem); }
 h2 { font-size: clamp(1.8rem, 4.2vw, 2.6rem); }
 h3, h4 { font-weight: 800; letter-spacing: -0.02em; color: #fff; }
 a { color: var(--gold); }
-.gold { color: var(--gold-bright); }
+/* Same moving gold as the main site (2026-12-27) */
+@keyframes radiant { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
+.gold { background: linear-gradient(100deg, #D8962A 0%, #F2C75C 30%, #FFF1C2 50%, #F2C75C 70%, #D8962A 100%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; animation: radiant 6s ease-in-out infinite; -webkit-box-decoration-break: clone; box-decoration-break: clone; padding-bottom: 0.06em; }
 .eyebrow, .eyebrow.dark { color: var(--gold); font-size: .75rem; letter-spacing: .18em; }
 .hero .eyebrow { display: inline-block; border: 1px solid rgba(242,199,92,0.6); border-radius: 980px; padding: 7px 14px; }
 
 /* Buttons: gold with navy text, like the site */
 .btn { font-weight: 700; }
-.btn-gold { background: var(--gold); color: #0F2544; box-shadow: 0 8px 24px rgba(242,199,92,.25); }
-.btn-gold:hover { background: #F7D67E; }
-.btn-navy { background: var(--gold); color: #0F2544; }
+.btn-gold { background: linear-gradient(100deg, #D8962A 0%, #F2C75C 30%, #FFF1C2 50%, #F2C75C 70%, #D8962A 100%); background-size: 250% 100%; animation: radiant 6s ease-in-out infinite; color: #0F2544; box-shadow: 0 8px 24px rgba(242,199,92,.25); }
+.btn-gold:hover, .btn-navy:hover { background: linear-gradient(100deg, #D8962A 0%, #F2C75C 30%, #FFF1C2 50%, #F2C75C 70%, #D8962A 100%); background-size: 250% 100%; animation: radiant 6s ease-in-out infinite; filter: brightness(1.06); }
+.btn-navy { background: linear-gradient(100deg, #D8962A 0%, #F2C75C 30%, #FFF1C2 50%, #F2C75C 70%, #D8962A 100%); background-size: 250% 100%; animation: radiant 6s ease-in-out infinite; color: #0F2544; }
+@media (prefers-reduced-motion: reduce) { .gold, .btn-gold, .btn-gold:hover, .btn-navy, .btn-navy:hover { animation: none; } }
 .btn-ghost { color: #fff; }
 .btn-link { color: var(--soft-text); }
 
