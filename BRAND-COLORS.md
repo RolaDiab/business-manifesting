@@ -12,7 +12,7 @@ Every button in every email is the gold shine, never flat:
     background-color:#F2C75C;background-image:linear-gradient(100deg,#D8962A 0%,#F2C75C 30%,#FFF1C2 50%,#F2C75C 70%,#D8962A 100%);color:#0F2544;border-radius:999px
 
 The flat background-color is only the fallback for old Windows Outlook. A button with no background-image gradient (and no shine image) is a fail.
-No muted gold in emails: #9A7B35, #957C41, #B8892A, #A0885C are not used for email text. Use #12335C.
+No muted gold in emails: #9A7B35, #957C41, #B8892A, #A0885C are not used anywhere: website, emails or documents. Use #12335C on light backgrounds and #F2C75C on blue.
 Checking colour codes is not enough: render the email and compare its buttons with the website.
 
 ## Current colors
@@ -27,7 +27,7 @@ Gold button gradient (left to right) ..... #D8962A, #F2C75C, #FFF1C2, #F2C75C, #
 Bright gold highlight (bold words) ....... #FFC21A
 Text on gold buttons ...................... #0F2544
 Text on blue ............................. #FFFFFF (secondary: #BDC6D1, = white 72%)
-Gold text on white (eyebrows) ............ #9A7B35
+Gold text on white ........................ NONE. Use #12335C.
 Light surfaces: ink #1D1D1F, muted #6E6E73, soft bg #F5F5F7, line #D2D2D7
 Links on white pages ...................... #0F2544
 Fonts: headings Archivo (800/900), body Inter.
@@ -43,8 +43,8 @@ Email header image: businessmanifesting.com/email/brand/header-band.png (bg #123
 #0F2544 AS A BACKGROUND (headers, bands, page bg)                     -> #12335C
    (#0F2544 is CORRECT as text on gold buttons and dark text on white; do not flag it there)
 #E8C468, #EBC96D  old flat golds                                      -> #F2C75C
-#B8892A  old dark gold                                                -> #D8962A (gradient end) or #9A7B35 (gold text on white)
-#957C41  old eyebrow gold                                             -> #9A7B35
+#B8892A  old dark gold                                                -> #D8962A (gradient end only) or #12335C (text)
+#957C41  old eyebrow gold                                             -> #12335C
 #C62828 / red, warning colors: never in her reports (her rule).
 
 ## Grep pattern for checkers

@@ -3,7 +3,7 @@
   --navy-2: #16406C;
   --navy-3: #0D2748;
   --gold: #EFC24C;
-  --gold-dark: #AB8221;
+  --gold-dark: #12335C;
   --ivory: #F7F5F0;
   --ivory-2: #F6F3EF;
   --ink: #1F1F24;
@@ -298,7 +298,7 @@ textarea:focus, input:focus { outline: 2px solid var(--gold); border-color: tran
 .score-card { background: #fff; color: #0F2544; }
 .score { color: #0F2544; font-weight: 900; letter-spacing: -0.04em; }
 .score-card .bar { background: #E6E9EF; }
-.tier { color: #9A7B35; font-weight: 800; }
+.tier { color: #12335C; font-weight: 800; }
 .result-hero h1 { font-weight: 900; letter-spacing: -0.04em; }
 .block { background: var(--card); border-color: var(--card-line); }
 .block-n { background: var(--gold); color: #0F2544; font-weight: 800; }
