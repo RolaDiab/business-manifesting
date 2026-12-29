@@ -30,36 +30,53 @@
   var params = new URLSearchParams(location.search);
   var source = params.get("utm_source") || (document.referrer ? new URL(document.referrer).hostname : "direct");
 
-  function send(v, list, hook) {
-    var jobs = [];
-    if (!hook) jobs.push(fetch(CONFIG.EMAIL_FUNCTION_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "apikey": CONFIG.PUBLIC_KEY, "Authorization": "Bearer " + CONFIG.PUBLIC_KEY },
-      body: JSON.stringify({
-        templateName: "application-submission",
-        templateData: {
-          name: v.first_name + " " + v.last_name, email: v.email, phone: "", role: "Not given",
-          message: (list === "live" ? "LIVE LIST" : list === "live-register" ? "GROUP MANIFESTING " + GM_LABEL + " REGISTRATION" : list.toUpperCase() + " WAITLIST") + " signup from businessmanifesting.com" + location.pathname + ". Source: " + source + "."
-        }
-      }),
-      keepalive: true
-    }).catch(function () {}));
-
-    if (hook) {
-      jobs.push(fetch(hook, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ first_name: v.first_name, last_name: v.last_name, email: v.email, phone: v.phone, list: list, utm_source: source, tags: list === "live" ? "manifesting-live" : list === "live-register" ? "manifesting-live," + GM_TAG : list + "-waitlist" }),
-        keepalive: true
-      }).catch(function () {}));
-    }
-    return Promise.race([Promise.all(jobs), new Promise(function (r) { setTimeout(r, 4000); })]);
+  // POST that resolves true only when the server answered 2xx. A blocked, failed or timed out request is false.
+  function post(url, headers, body, keepalive) {
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer = ctl && setTimeout(function () { ctl.abort(); }, 8000);
+    return fetch(url, { method: "POST", headers: headers, body: body, keepalive: keepalive, signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { clearTimeout(timer); return r.ok; }, function () { clearTimeout(timer); return false; });
   }
 
-  // Bot filter. Flagged signups still see the success screen, but nothing is sent.
+  function emailTeam(v, message) {
+    return post(CONFIG.EMAIL_FUNCTION_URL,
+      { "Content-Type": "application/json", "apikey": CONFIG.PUBLIC_KEY, "Authorization": "Bearer " + CONFIG.PUBLIC_KEY },
+      JSON.stringify({
+        templateName: "application-submission",
+        templateData: { name: v.first_name + " " + v.last_name, email: v.email, phone: v.phone || "", role: "Not given", message: message }
+      }), true);
+  }
+
+  // Resolves true only when the sign-up is confirmed received. Success is never shown otherwise (Rola 2026-12-29:
+  // people saw "You're registered" and got nothing).
+  function send(v, list, hook) {
+    var what = (list === "live" ? "LIVE LIST" : list === "live-register" ? "GROUP MANIFESTING " + GM_LABEL + " REGISTRATION" : list.toUpperCase() + " WAITLIST") + " signup from businessmanifesting.com" + location.pathname + ". Source: " + source + ".";
+    if (!hook) return emailTeam(v, what);
+    var headers = { "Content-Type": "application/json" };
+    var body = JSON.stringify({ first_name: v.first_name, last_name: v.last_name, email: v.email, phone: v.phone, list: list, utm_source: source, tags: list === "live" ? "manifesting-live" : list === "live-register" ? "manifesting-live," + GM_TAG : list + "-waitlist" });
+    // Second try without keepalive, for browsers that refuse it.
+    return post(hook, headers, body, true)
+      .then(function (ok) { return ok || post(hook, headers, body, false); })
+      .then(function (ok) {
+        // Backup copy of a sign-up that did not save, so it can be added by hand and sent its link.
+        if (!ok) emailTeam(v, "SIGN-UP DID NOT SAVE. Add this person and send their link. " + what);
+        return ok;
+      });
+  }
+
+  function showProblem(errorEl, list) {
+    var seat = list === "live-register";
+    errorEl.textContent = (seat ? "Your seat isn't saved yet." : "Your sign-up isn't saved yet.") + " Please tap the button again. Still stuck? Email ";
+    var a = document.createElement("a");
+    a.href = "mailto:support@roladiab.com"; a.textContent = "support@roladiab.com";
+    a.style.color = "inherit"; a.style.textDecoration = "underline";
+    errorEl.appendChild(a);
+    errorEl.appendChild(document.createTextNode(seat ? " and we'll send your link." : " and we'll add you."));
+  }
+
+  // Bot filter. Flagged signups are not sent and never see the success screen.
   var loadedAt = Date.now();
   function looksLikeBot(v, form) {
-    if (form.website && form.website.value) return true;                 // hidden trap field filled
     if (Date.now() - loadedAt < 3000) return true;                        // submitted inhumanly fast
     // Split on anything but letters, so "O'Brien-LeBlanc" is checked as O, Brien, LeBlanc.
     // Random case mix only: "McDonald" and ALL-CAPS names pass, "OaVUampAcyq" does not.
@@ -77,10 +94,13 @@
     var hook = block.getAttribute("data-webhook") || CONFIG.GHL_WEBHOOKS[list] || "";
 
     var trap = document.createElement("input");
-    trap.type = "text"; trap.name = "website"; trap.tabIndex = -1; trap.autocomplete = "off";
+    // A meaningless name and ignore flags, so autofill and password managers leave it empty.
+    trap.type = "text"; trap.name = "bm_hp"; trap.tabIndex = -1; trap.autocomplete = "off";
+    trap.setAttribute("data-1p-ignore", ""); trap.setAttribute("data-lpignore", "true"); trap.setAttribute("data-bwignore", "");
     trap.setAttribute("aria-hidden", "true");
     trap.style.cssText = "position:absolute;left:-9999px;width:1px;height:1px;opacity:0;";
     form.appendChild(trap);
+    var trapped = false;
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -93,10 +113,19 @@
       if (form.phone && (v.phone.match(/\d/g) || []).length < 7) { errorEl.textContent = "Please add your phone number, with your country code."; return; }
       if (!form.consent.checked) { errorEl.textContent = "Please tick the box so we can send you updates."; return; }
 
+      // Hidden trap filled: stop once and empty it, so a person whose browser filled it gets through on the next tap.
+      if (trap.value) {
+        trap.value = "";
+        if (!trapped) { trapped = true; showProblem(errorEl, list); return; }
+      }
+      if (looksLikeBot(v, form)) { showProblem(errorEl, list); return; }
+
       var btn = form.querySelector("button");
+      var label = btn.textContent;
       btn.disabled = true;
       btn.textContent = "Saving your spot...";
-      (looksLikeBot(v, form) ? Promise.resolve() : send(v, list, hook)).then(function () {
+      send(v, list, hook).then(function (ok) {
+        if (!ok) { btn.disabled = false; btn.textContent = label; showProblem(errorEl, list); return; }
         block.querySelector(".done-name").textContent = v.first_name;
         form.hidden = true;
         block.querySelector(".done").hidden = false;
