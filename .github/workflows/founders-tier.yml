@@ -1,25 +1,35 @@
 name: Founders price tier
 on:
   schedule:
-    - cron: "*/10 * * * *"   # every 10 minutes
+    - cron: "*/10 * * * *"   # GitHub often delays this by hours, so each run keeps checking by itself
   workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths: [".github/workflows/founders-tier.yml"]
 permissions:
   contents: write
 concurrency: founders-tier
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
-      - name: Read seats left from GoHighLevel
+      - name: Check seats left every 2 minutes and publish a new price step
         env:
           GHL_TOKEN: ${{ secrets.GHL_TOKEN }}
-        run: python3 .github/scripts/founders_tier.py
-      - name: Publish if the tier changed
         run: |
-          if ! git diff --quiet founders/tier.json; then
-            git config user.name "founders-tier-bot"
-            git config user.email "founders-tier-bot@users.noreply.github.com"
-            git commit -am "Founders page: price tier now $(cat founders/tier.json)"
-            git push
-          fi
+          git config user.name "founders-tier-bot"
+          git config user.email "founders-tier-bot@users.noreply.github.com"
+          end=$((SECONDS + 20400))
+          while [ "$SECONDS" -lt "$end" ]; do
+            git pull -q --rebase origin main || true
+            if python3 .github/scripts/founders_tier.py; then
+              if ! git diff --quiet founders/tier.json; then
+                git commit -qam "Founders page: price tier now $(cat founders/tier.json)"
+                git push -q || { git pull -q --rebase origin main && git push -q; }
+              fi
+            fi
+            if grep -q '"tier": 3' founders/tier.json; then break; fi
+            sleep 120
+          done

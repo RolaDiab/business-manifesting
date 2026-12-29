@@ -184,7 +184,7 @@
           "name": "How much time does it take?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "About 3 hours a week. A 90-minute live call every Tuesday from February 9, plus Group Manifesting sessions with the group, a short guided practice and one real-world assignment. Every call is recorded."
+            "text": "About 3 hours a week. A 90-minute live call every Tuesday from February 9 at 8 PM Dubai, plus Group Manifesting sessions with the group, a short guided practice and one real-world assignment. Every call is recorded."
           }
         },
         {
@@ -222,7 +222,7 @@
     <p class="lede f-lede"><span>Bridging performance science and energetics.</span><span>For founders: 12 weeks live with Rola Diab.</span><span>Develop the 7 pillars of a peak-performing manifestor.</span><span>Clear the limiting beliefs blocking your success, so your brain and your energy expect it.</span></p>
     <a class="btn btn-gold-cta" data-fg="buy" href="https://link.fastpaydirect.com/payment-link/6b0feba221a48a3872d2b496">Join the Founders Group</a>
     <p class="f-alt">Not sure yet? <a href="/coaching/apply/?utm_source=founders">Book a call</a></p>
-    <p class="meta">Starts Tuesday, February 9, 2027<br><span data-fg="meta">Founding price: $3,500, paid in full. 10 seats only, then $4,500.</span></p>
+    <p class="meta">Starts Tuesday, February 9, 2027<br>Every Tuesday: 8 PM Dubai &middot; 4 PM London &middot; 11 AM EST &middot; 8 AM PST<br><span style="font-size:13px;opacity:.75">One hour later in the US and London once clocks change in March.</span><br><span data-fg="meta">Founding price: $3,500, paid in full. 10 seats only, then $4,500.</span></p>
     <p class="fine">Trusted by leaders at KPMG, Bloomberg and Mindvalley.</p>
   </header>
 
@@ -398,7 +398,7 @@
         <div class="f-stack">
           <p class="f-label" data-fg="label">First 10 founders</p>
           <div class="f-row" data-fg="bonus"><span>Founding bonus: a private one-to-one session with Rola</span><b>Bonus</b></div>
-          <div class="f-row"><span data-fg="row">$3,500, paid in full. Then $4,500 for seats 11&ndash;20, then $5,000.</span><b data-fg="rowb">$3,500</b></div>
+          <div class="f-row"><span data-fg="row">$3,500, paid in full. Then $4,500 for seats 11&ndash;20, then $5,500.</span><b data-fg="rowb">$3,500</b></div>
           <div class="f-row"><span data-fg="srow">Prefer to split it? $4,000 in 2 monthly payments of $2,000.</span><b data-fg="srowb">2 &times; $2,000</b></div>
         </div>
         <a class="btn" data-fg="buy" href="https://link.fastpaydirect.com/payment-link/6b0feba221a48a3872d2b496" data-tier="Group">Join the Founders Group</a>
@@ -419,7 +419,7 @@
     <h2>Questions, answered</h2>
     <h3>Is this for me?</h3><p>Yes, if you&rsquo;re a founder or business owner, at any stage, who knows what to do and feels something holding you back. No, if you want a sales or marketing course or guaranteed income.</p>
     <h3>Is this spiritual or scientific?</h3><p>Both, on purpose. The performance side is built on neuroscience and behavioral psychology. The energy side is clearing work you feel in your body. Each makes the other stronger.</p>
-    <h3>How much time does it take?</h3><p>About 3 hours a week. A 90-minute live call every Tuesday from February 9, plus Group Manifesting sessions with the group, a short guided practice and one real-world assignment. Every call is recorded.</p>
+    <h3>How much time does it take?</h3><p>About 3 hours a week. A 90-minute live call every Tuesday from February 9 at 8 PM Dubai, plus Group Manifesting sessions with the group, a short guided practice and one real-world assignment. Every call is recorded.</p>
     <h3>What if it isn&rsquo;t right for me?</h3><p>Come to our first two live calls, and fully submit your homework from the first call. If it isn&rsquo;t right for you, tell us within 24 hours of the second call, and you get a full refund.</p>
     <h3>I&rsquo;d rather work one-to-one.</h3><p>Private 1:1 advisory is a separate offer. <a href="/coaching/apply/">Apply for 1:1 advisory here</a>.</p>
   </section>
@@ -495,7 +495,7 @@
     2:{buy:['Join the Founders Group',L+'6b16f7a369d7f15863abf554'],split:SPLIT,
        meta:'Seats 11&ndash;20: $4,500, paid in full',label:'Seats 11&ndash;20',
        full:'Ready? Join now: $4,500, paid in full, for seats 11&ndash;20. Not sure yet? Book a 30-minute call with our team first.',
-       row:'Seats 11&ndash;20: $4,500, paid in full. Then $5,000.',rowb:'$4,500',
+       row:'Seats 11&ndash;20: $4,500, paid in full. Then $5,500.',rowb:'$4,500',
        srow:'Prefer to split it? $5,000 in 2 monthly payments of $2,500.',srowb:'2 &times; $2,500',
        lede:'Seats 11&ndash;20 join at $4,500, paid in full.',bonus:''},
     3:{buy:['Join the Founders Group',L+'6b16f7bf5655bbe50c8cdb7c'],split:['$5,500 in 2 payments',L+'6b17aa1d5655bbe50c8cde88'],
@@ -505,8 +505,10 @@
        srow:'Prefer to split it? $5,500 in 2 monthly payments of $2,750.',srowb:'2 &times; $2,750',
        lede:'Join at $5,000, paid in full, or $5,500 in 2 payments of $2,750.',bonus:''}
   };
-  fetch('/founders/tier.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
-    var t=T[d&&d.tier]; if(!t) return;
+  // Read the site copy and the repository copy, and use the higher step, so a switch shows even before the site rebuilds.
+  function tier(u){ return fetch(u+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){return (d&&d.tier)||1}).catch(function(){return 1}); }
+  Promise.all([tier('/founders/tier.json'), tier('https://raw.githubusercontent.com/RolaDiab/business-manifesting/main/founders/tier.json')]).then(function(v){
+    var t=T[Math.max(v[0],v[1])]; if(!t) return;
     document.querySelectorAll('[data-fg]').forEach(function(el){
       var k=el.getAttribute('data-fg'), v=t[k]; if(v==null) return;
       if(v===''){ el.style.display='none'; return; }
