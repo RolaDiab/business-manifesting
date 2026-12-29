@@ -33,7 +33,7 @@
 .sp .lead { font-size: clamp(19px, 2vw, 22px); line-height: 1.5; margin: 22px 0 0; max-width: 720px; }
 .sp .ivory { background: var(--ivory); color: #2B2B2B; }
 .sp .ivory h2 { color: var(--navy); }
-.sp .ivory .kicker { color: #9A7B35; }
+.sp .ivory .kicker { color: #12335C; }
 .sp .dark { background: var(--plum); color: #fff; }
 .sp .dark .lead { color: rgba(255,255,255,0.82); }
 .sp .navy { background: #12335C; color: #fff; }
@@ -103,7 +103,7 @@
 .sp .faq details { border-bottom: 1px solid #E2DACA; padding: 20px 0; }
 .sp .faq summary { cursor: pointer; list-style: none; position: relative; padding-right: 36px; font-size: 19px; font-weight: 600; color: var(--navy); }
 .sp .faq summary::-webkit-details-marker { display: none; }
-.sp .faq summary::after { content: "+"; position: absolute; right: 6px; top: -4px; font-size: 28px; font-weight: 400; color: #9A7B35; }
+.sp .faq summary::after { content: "+"; position: absolute; right: 6px; top: -4px; font-size: 28px; font-weight: 400; color: #12335C; }
 .sp .faq details[open] summary::after { content: "\2212"; }
 .sp .faq details p { margin: 12px 0 0; font-size: 17px; line-height: 1.55; color: #3A3A3F; }
 .sp .faq-head { text-align: center; }
@@ -142,7 +142,7 @@
 /* Offer stack + price panel */
 .sp .white { background: #fff; color: #2B2B2B; }
 .sp .white h2 { color: var(--navy); }
-.sp .white .kicker { color: #9A7B35; }
+.sp .white .kicker { color: #12335C; }
 .sp .offerx .stack { background: #fff; border: 1px solid #EAE3D2; border-radius: 30px; padding: 48px 44px; box-shadow: 0 24px 60px rgba(15,37,68,0.08); }
 .sp .offerx .stack h2 { max-width: 720px; }
 .sp .offerx .tile { background: var(--ivory); border-color: #EFE8D8; }
@@ -160,7 +160,7 @@
   .sp .pb-left, .sp .pb-right { width: 100%; text-align: center; }
   .sp .pb-access { margin-left: auto !important; margin-right: auto !important; }
 }
-.sp p.kicker { color: var(--gold); } .sp .ivory p.kicker, .sp .white p.kicker { color: #9A7B35; }
+.sp p.kicker { color: var(--gold); } .sp .ivory p.kicker, .sp .white p.kicker { color: #12335C; }
 
 /* Hero stacks on tablets and phones: headline, then cover, then the buy button */
 @media (max-width: 900px) {
