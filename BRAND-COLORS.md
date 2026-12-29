@@ -5,6 +5,16 @@ Source of truth is the live site, businessmanifesting.com (repo RolaDiab/busines
 Read from the RENDERED site (computed styles), not the top of styles.css: the file stacks overrides, and its early layers still showed the old blue until Dec 14.
 Last read from the live site: 2026-12-14 ~10:35 UTC. If the site changes, update this file first, then everything else.
 
+## Email buttons and email gold (Dec 29, 2026). This overrides any flat-gold line below.
+
+Every button in every email is the gold shine, never flat:
+
+    background-color:#F2C75C;background-image:linear-gradient(100deg,#D8962A 0%,#F2C75C 30%,#FFF1C2 50%,#F2C75C 70%,#D8962A 100%);color:#0F2544;border-radius:999px
+
+The flat background-color is only the fallback for old Windows Outlook. A button with no background-image gradient (and no shine image) is a fail.
+No muted gold in emails: #9A7B35, #957C41, #B8892A, #A0885C are not used for email text. Use #12335C.
+Checking colour codes is not enough: render the email and compare its buttons with the website.
+
 ## Current colors
 
 Dark blue, page/email background ........ #12335C

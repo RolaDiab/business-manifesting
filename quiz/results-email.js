@@ -4,7 +4,7 @@
    Same content as the old Lovable "quiz-results" template. One sentence per paragraph. */
 (function () {
   var SITE = "https://businessmanifesting.com";
-  var NAVY = "#12335C", TEXT_NAVY = "#0F2544", GOLD = "#F2C75C", GOLD_TEXT = "#9A7B35";
+  var NAVY = "#12335C", TEXT_NAVY = "#0F2544", GOLD = "#F2C75C", GOLD_TEXT = "#12335C";
   var INK = "#1D1D1F", MUTED = "#6E6E73", LINE = "#D2D2D7", SOFT = "#F5F5F7";
   var FONT = "Inter,-apple-system,BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif";
   var HEAD = "Archivo,Inter,-apple-system,'Helvetica Neue',Arial,sans-serif";
