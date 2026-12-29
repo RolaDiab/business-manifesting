@@ -991,3 +991,16 @@ html, body { overflow-x: clip; }
 /* About: pull quote in Rola's story */
 .longform blockquote { margin: 28px 0; padding: 4px 0 4px 22px; border-left: 3px solid #F2C75C; }
 .longform blockquote p { margin: 0; font-size: clamp(22px, 2.4vw, 28px); line-height: 1.35; font-weight: 700; color: #F2C75C; }
+
+/* Desktop menu has seven links: tighten it on narrower screens so it stays on one line */
+@media (min-width: 761px) and (max-width: 1000px) {
+  .nav-inner { padding: 0 14px; }
+  .nav-links { gap: 11px; }
+  .nav-links a { font-size: 11.5px; white-space: nowrap; }
+  .mark { font-size: 15px; white-space: nowrap; }
+}
+@media (min-width: 761px) and (max-width: 860px) {
+  .nav-links { gap: 8px; }
+  .nav-links a { font-size: 11px; }
+  .mark { font-size: 14px; }
+}
