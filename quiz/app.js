@@ -155,7 +155,7 @@
           '<p class="eyebrow">The Performance Blocks Assessment</p>' +
           '<h1>Are you ready to make <span class="gold">success inevitable</span>?</h1>' +
           '<p class="tagline">Success isn\'t luck. It\'s engineered across 7 pillars. In 4 minutes, find the one holding you back.</p>' +
-          '<p class="lead">About 4 minutes. Free. Instant results.</p>' +
+          '<p class="lead">About 4 minutes. Complimentary. Instant results.</p>' +
           '<div class="cta-row"><button class="btn btn-gold" data-act="start">' + (resume ? "Continue My Assessment" : "Answer the 21 Questions") + '</button>' +
           (resume ? '<button class="btn btn-ghost" data-act="restart">Start over</button>' : "") + '</div>' +
           '<p class="fine">Built on neuroscience and performance research.</p>' +
@@ -195,7 +195,7 @@
       '<section class="final"><div class="wrap narrow center">' +
         '<h2>You\'ve already proven you can win.</h2>' +
         '<p class="tagline">Now find out why it stopped feeling like winning.</p>' +
-        '<p>21 questions. About 4 minutes. Free, with instant results.</p>' +
+        '<p>21 questions. About 4 minutes. Complimentary, with instant results.</p>' +
         '<button class="btn btn-gold" data-act="start">Answer the 21 Questions</button>' +
       '</div></section>' +
       footer();
@@ -420,7 +420,7 @@
         '<h2>Your results won\'t change themselves.</h2>' +
         '<p>Apply for a private Discovery Call and leave with a clear first move.</p>' +
         '<a class="btn btn-gold" href="' + applyUrl + '">Apply for a Discovery Call</a>' + clearLink +
-        '<p class="self-paced">Not ready for one-to-one yet? Start with <a href="https://businessmanifesting.com/products/ground-and-clear/?utm_source=quiz-results" target="_blank" rel="noopener">Ground &amp; Clear</a> ($25), or <a href="https://businessmanifesting.com/live/?utm_source=quiz-results" target="_blank" rel="noopener">join my free monthly live session</a>.</p>' +
+        '<p class="self-paced">Not ready for one-to-one yet? Start with <a href="https://businessmanifesting.com/products/ground-and-clear/?utm_source=quiz-results" target="_blank" rel="noopener">Ground &amp; Clear</a> ($25), or <a href="https://businessmanifesting.com/live/?utm_source=quiz-results" target="_blank" rel="noopener">join my complimentary monthly live session</a>.</p>' +
         '<div class="share"><button class="btn btn-ghost" data-act="copy" data-url="' + esc(resultUrl(code)) + '">Copy link to my results</button></div>' +
         '<p class="contact">Follow Rola: <a href="https://www.instagram.com/rolaspeaks/" target="_blank" rel="noopener">Instagram @rolaspeaks</a> · <a href="https://www.youtube.com/@Rolaspeaks" target="_blank" rel="noopener">YouTube @Rolaspeaks</a></p>' +
       '</div></section>' + footer();
