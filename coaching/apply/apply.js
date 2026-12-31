@@ -16,10 +16,10 @@
     GHL_APPLY_WEBHOOK_URL: "https://services.leadconnectorhq.com/hooks/lEqWwjtkibEh35SiVbMP/webhook-trigger/633d54ae-a15e-4aad-8d4c-8012b2ca2626",
     // GHL "Group Manifesting - sign-ups" workflow. SEAT_TAGS sends the contact down its "book the seat" branch.
     // One-click booking only runs until SEAT_BOOKING_ENDS. After that the button opens /live/, so nobody is booked
-    // into a past session. At the Jan 7 switchover: update SEAT_TAGS and SEAT_BOOKING_ENDS together with site.js.
+    // into a past session. When a new date is added, update SEAT_TAGS and SEAT_BOOKING_ENDS together with site.js.
     GHL_SEAT_WEBHOOK_URL: "https://services.leadconnectorhq.com/hooks/lEqWwjtkibEh35SiVbMP/webhook-trigger/dc7d083d-9973-4ae2-9729-8179e7d9ff19",
     SEAT_TAGS: "manifesting-live,live-register-" + ([["2026-12-08T21:00:00+04:00","dec8"],["2026-12-29T21:00:00+04:00","dec29"],["2027-01-19T21:00:00+04:00","jan19"],["2027-02-02T21:00:00+04:00","feb2"]].filter(function (x) { return Date.now() < Date.parse(x[0]); })[0] || [0,"next"])[1], // next Group Manifesting session (Rola 2026-12-07)
-    SEAT_BOOKING_ENDS: "2026-12-08T21:00:00+04:00",
+    SEAT_BOOKING_ENDS: "2027-02-02T21:00:00+04:00",
     LIVE_URL: "/live/",
     PRIVATE_BOOKING_URL: "https://api.leadconnectorhq.com/widget/booking/T5FW8VnbAbvoi3C1zAuA",
     // $150K+ who chose "On my own ... guided practices" get Liv's calendar, not Rola's (Rola 2026-12-23).
@@ -299,7 +299,7 @@
             '<p class="q-help">While you wait, here\'s a beautiful place to begin.</p>'
           : '<p class="q-help">Here\'s a beautiful place to begin, at your own pace.</p>') +
         '<div class="card"><p class="eyebrow">Begin today</p><h3>Ground &amp; Clear</h3><p>A 15-minute guided practice to ground your energy and clear the energy that may not be serving you.</p><a class="btn" href="' + CONFIG.GROUND_CLEAR_URL + '?utm_source=apply">See Ground &amp; Clear</a></div>' +
-        '<div class="card"><p class="eyebrow">' + (route === "group" ? 'Also for you' : 'Your invitation') + '</p><h3>Group Manifesting Live</h3><p>Join Rola live, with your group, as she holds the vision with you.' + (route === "group" ? ' Rola will also share what\'s coming next for founders.' : '') + '</p>' + (seatOpen() ? '<button class="btn ghost" id="seat" type="button">Save my seat</button>' : '<a class="btn ghost" href="' + CONFIG.LIVE_URL + '?utm_source=apply">Save my seat</a>') + '<p id="seat-done" class="small" hidden>Your seat is saved for the next session. Your confirmation and Zoom link come by email.</p></div>' +
+        '<div class="card"><p class="eyebrow">' + (route === "group" ? 'Also for you' : 'Your invitation') + '</p><h3>Group Manifesting Live</h3><p>Join Rola live, with your group, as she holds the vision with you.' + (route === "group" ? ' Rola will also share what\'s coming next for founders.' : '') + '</p>' + (seatOpen() ? '<button class="btn ghost" id="seat" type="button">Save my seat</button>' : '<a class="btn ghost" href="' + CONFIG.LIVE_URL + '?utm_source=apply">Save my seat</a>') + '<p id="seat-done" class="small" hidden>Your seat is saved for the next session. <a href="/live/seat/">See your Zoom link</a>. It is also on its way by email.</p></div>' +
         '<p class="small">You\'ll hear from Rola by email over the next few days. If your situation is different from what you shared, simply reply to that email. Rola reads every one.</p>';
     }
     root.innerHTML = '<div class="q-inner">' + html + '</div>';
