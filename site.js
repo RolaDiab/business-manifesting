@@ -154,7 +154,7 @@
         form.hidden = true;
         var done = block.querySelector(".done");
         done.hidden = false;
-        if (list === "live-register" && GM_ZOOM) showZoom(done);
+        if ((list === "live-register" || list === "live") && GM_ZOOM) showZoom(done);
       });
     });
   });
