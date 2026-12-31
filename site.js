@@ -22,10 +22,34 @@
 
   // Group Manifesting session schedule: each date takes registrations until its call ends (9 PM Dubai). Rola 2026-12-07. Jan session is Jan 19, tag live-register-jan19 to match the GHL Jan 19 flow (2026-12-13).
   var GM_SESSIONS = [["2026-12-08T21:00:00+04:00", "dec8", "DEC 8"], ["2026-12-29T21:00:00+04:00", "dec29", "DEC 29"],
-    ["2027-01-19T21:00:00+04:00", "jan19", "JAN 19"], ["2027-02-02T21:00:00+04:00", "feb2", "FEB 2"]];
+    ["2027-01-19T21:00:00+04:00", "jan19", "JAN 19", "aHR0cHM6Ly91czAyd2ViLnpvb20udXMvai84OTAwMjU1NzMyNj9wd2Q9bko4YlJEdm9zR2dGRU1iSUZ4RFQwR21acVZXTm9QLjE="],
+    ["2027-02-02T21:00:00+04:00", "feb2", "FEB 2", "aHR0cHM6Ly91czAyd2ViLnpvb20udXMvai84MjQ1ODY4OTg0ND9wd2Q9VnplajlHcnIzYlprWnFSM2hXYzlZcVRnQThoMUYzLjE="]];
   var GM_NOW = GM_SESSIONS.filter(function (x) { return Date.now() < Date.parse(x[0]); })[0] || ["", "next", "NEXT"]; // no date set yet
   var GM_TAG = "live-register-" + GM_NOW[1];
   var GM_LABEL = GM_NOW[2];
+  // The session's Zoom link, shown on the success screen so nobody depends on the email arriving (Rola 2026-12-31:
+  // people had trouble getting in). Add it (base64) with each new date, matching the GHL flow's "Join on Zoom" link.
+  var GM_ZOOM = GM_NOW[3] ? atob(GM_NOW[3]) : "";
+
+  function showZoom(done) {
+    function add(tag, text, style) {
+      var el = document.createElement(tag);
+      el.textContent = text;
+      el.style.cssText = style;
+      done.appendChild(el);
+      return el;
+    }
+    var line = "color:#fff;max-width:520px;margin:16px auto 0;line-height:1.5;";
+    add("p", "Here is your Zoom link. Save it now, so you have it on the day.", line);
+    var btn = add("a", "Join on Zoom", "margin-top:16px;");
+    btn.className = "btn btn-gold-cta"; btn.href = GM_ZOOM; btn.target = "_blank"; btn.rel = "noopener";
+    var p = add("p", "", line + "word-break:break-all;font-size:14px;");
+    var a = document.createElement("a");
+    a.href = GM_ZOOM; a.textContent = GM_ZOOM; a.target = "_blank"; a.rel = "noopener";
+    a.style.cssText = "color:#fff;text-decoration:underline;";
+    p.appendChild(a);
+    add("p", "Please keep your camera on for the whole session. It's how we connect as a group. If your camera is off, we'll have to remove you, and we'd much rather have you with us.", line);
+  }
 
   var params = new URLSearchParams(location.search);
   var source = params.get("utm_source") || (document.referrer ? new URL(document.referrer).hostname : "direct");
@@ -128,7 +152,9 @@
         if (!ok) { btn.disabled = false; btn.textContent = label; showProblem(errorEl, list); return; }
         block.querySelector(".done-name").textContent = v.first_name;
         form.hidden = true;
-        block.querySelector(".done").hidden = false;
+        var done = block.querySelector(".done");
+        done.hidden = false;
+        if (list === "live-register" && GM_ZOOM) showZoom(done);
       });
     });
   });
