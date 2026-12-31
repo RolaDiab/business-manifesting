@@ -51,6 +51,19 @@
     add("p", "Please keep your camera on for the whole session. It's how we connect as a group. If your camera is off, we'll have to remove you, and we'd much rather have you with us.", line);
   }
 
+  // /live/seat/: the "Get my Zoom link" button in emails lands here. Shows the next session's link, no form.
+  var seatNow = document.getElementById("seat-now");
+  if (seatNow) {
+    var seatDate = document.getElementById("seat-date");
+    if (GM_ZOOM) {
+      seatDate.textContent = new Date(GM_NOW[0]).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", timeZone: "Asia/Dubai" });
+      showZoom(seatNow);
+    } else {
+      seatDate.textContent = "Next date coming soon";
+      seatDate.nextElementSibling.textContent = "Your link arrives by email as soon as the date is set.";
+    }
+  }
+
   var params = new URLSearchParams(location.search);
   var source = params.get("utm_source") || (document.referrer ? new URL(document.referrer).hostname : "direct");
 
