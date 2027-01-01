@@ -60,11 +60,30 @@
     if (GM_ZOOM) {
       seatDate.textContent = new Date(GM_NOW[0]).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", timeZone: "Asia/Dubai" });
       showZoom(seatNow);
-      window.location.replace(GM_ZOOM);
+      saveSeatThenGo();
     } else {
       seatDate.textContent = "Next date coming soon";
       seatDate.nextElementSibling.textContent = "Your link arrives by email as soon as the date is set.";
     }
+  }
+
+  // An email button can pass the reader's address as /live/seat/#e=their@email. Tapping it then saves their seat,
+  // so the reminders reach them, before going on to Zoom. The address stays after the # (never sent to the web
+  // server) and is taken out of the address bar at once. Without it, the page just goes to Zoom.
+  function saveSeatThenGo() {
+    var match = /(?:^#|&)e=([^&]*)/.exec(window.location.hash);
+    var email = "";
+    if (match) {
+      try { email = decodeURIComponent(match[1]).trim(); } catch (e) {} // decodeURIComponent keeps "+" in addresses
+      window.history.replaceState(null, "", location.pathname + location.search);
+    }
+    var gone = false;
+    function go() { if (!gone) { gone = true; window.location.replace(GM_ZOOM); } }
+    if (!/^[^\s@{}]+@[^\s@{}]+\.[^\s@{}]+$/.test(email)) { go(); return; }
+    setTimeout(go, 2500); // never keep anyone from the meeting
+    post(CONFIG.GHL_WEBHOOKS["live-register"], { "Content-Type": "application/json" },
+      JSON.stringify({ email: email, list: "live-register", utm_source: "email-join", tags: "manifesting-live," + GM_TAG }), true)
+      .then(go, go);
   }
 
   var params = new URLSearchParams(location.search);
