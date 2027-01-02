@@ -73,7 +73,7 @@
 
     <div class="next-session" id="save-seat">
       <p class="eyebrow">Next session</p>
-      <p class="ns-date">Tuesday, January 19</p>
+      <p class="ns-date">Thursday, January 21</p>
       <p class="ns-times">8pm Dubai &nbsp;·&nbsp; 4pm London &nbsp;·&nbsp; 11am New York &nbsp;·&nbsp; 8am Los Angeles</p>
       <div class="signup" data-list="live-register">
         <form novalidate>
@@ -81,7 +81,7 @@
             <input name="first_name" type="text" placeholder="First name" autocomplete="given-name" aria-label="First name" required>
             <input name="last_name" type="text" placeholder="Last name" autocomplete="family-name" aria-label="Last name" required>
             <input name="email" type="email" placeholder="Email" autocomplete="email" aria-label="Email" required>
-            <button type="submit">Register for January 19</button>
+            <button type="submit">Register for January 21</button>
           </div>
           <label class="consent"><input name="consent" type="checkbox" required> Email me my Zoom link and reminders for Group Manifesting Live. Unsubscribe anytime. <a href="/privacy/" target="_blank" rel="noopener">Privacy Policy</a></label>
           <p class="error" role="alert"></p>
@@ -172,7 +172,7 @@
           <input name="last_name" type="text" placeholder="Last name" autocomplete="family-name" aria-label="Last name" required>
           <input name="email" type="email" placeholder="Email" autocomplete="email" aria-label="Email" required>
           <input name="phone" type="tel" placeholder="Phone, with country code" autocomplete="tel" aria-label="Phone" maxlength="40" required>
-          <button type="submit">Register for January 19</button>
+          <button type="submit">Register for January 21</button>
         </div>
         <label class="consent"><input name="consent" type="checkbox" required> Email me my Zoom link and reminders for Group Manifesting Live. Unsubscribe anytime. <a href="/privacy/" target="_blank" rel="noopener">Privacy Policy</a></label>
         <p class="error" role="alert"></p>
@@ -191,8 +191,8 @@
   // When every date has passed, the page shows "Next date coming soon" and signs people up to the invitation list. Rola 2026-12-09.
   (function () {
     var S = [["2026-12-08T21:00:00+04:00", "December 8"], ["2026-12-29T21:00:00+04:00", "December 29"],
-      ["2027-01-19T21:00:00+04:00", "January 19"], ["2027-02-02T21:00:00+04:00", "February 2"]];
-    var STATIC = "January 19"; // the date written into the HTML above
+      ["2027-01-21T21:00:00+04:00", "January 21"], ["2027-02-02T21:00:00+04:00", "February 2"]];
+    var STATIC = "January 21"; // the date written into the HTML above
     var next = S.filter(function (x) { return Date.now() < Date.parse(x[0]); })[0];
     var box = document.getElementById("save-seat");
     function swap(from, to) {
@@ -202,7 +202,7 @@
     }
     if (next) {
       if (next[1] === STATIC) return;
-      box.querySelector(".ns-date").textContent = "Tuesday, " + next[1];
+      box.querySelector(".ns-date").textContent = new Date(next[0]).toLocaleDateString("en-US", { weekday: "long", timeZone: "Asia/Dubai" }) + ", " + next[1];
       swap(STATIC, function (t) { return t.replace(STATIC, next[1]); });
       return;
     }
@@ -221,7 +221,7 @@
     swap("Register for " + STATIC, function () { return "Get the next invitation"; });
   })();
   </script>
-  <script src="/site.js?v=52"></script>
+  <script src="/site.js?v=56"></script>
   <script src="/nav.js?v=1"></script>
 <!-- "Ask a question" chat box (GoHighLevel) -->
 <script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6b1d44d5cf38713c42078f84"></script>
